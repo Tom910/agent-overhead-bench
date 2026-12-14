@@ -50,7 +50,8 @@ function containerInvocation(opts: AdapterRunOpts): ContainerInvocation {
   ].join("\n");
   return {
     image: "aob-codex:s2",
-    toolVersion: "codex-cli 0.149.1",
+    toolVersion: opts.condition === "pinned" && opts.model === "deepseek/deepseek-v4.1-flash-1214"
+      ? "codex-cli 0.177.4" : "codex-cli 0.149.1",
     versionArgv: ["codex", "--version"],
     workdir: opts.workspaceDir,
     env: {

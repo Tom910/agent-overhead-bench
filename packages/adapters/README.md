@@ -45,3 +45,23 @@ The exact versions, protocol dialects, and deviations are recorded in
 `plans/s2-evidence/`. The pinned model approval is recorded in
 `plans/s2-decision-record.md`; source review and the official run remain open.
 This document does not assert an official provider run.
+
+## DeepSeek V4.1 Flash 1214 refresh
+
+For pinned `deepseek/deepseek-v4.1-flash-1214` runs, supply the reviewed
+[task images](../../images/flash-1214/README.md) through the runner's task
+environment. The original S2 images contain earlier versions. The container
+version probe runs before the first provider request.
+
+| CLI | Version | Proxy API |
+| --- | --- | --- |
+| Pi | 1.10.0 | Chat Completions |
+| Codex | 0.177.4 | Responses |
+| Hermes Agent | 1.0.4 | Chat Completions |
+| Oh My Pi (OMP) | 19.6.1 | Chat Completions |
+| Claude Code | 2.1.347 | Messages |
+
+OMP uses the isolated Pi home and a separate models.yml file. The headless
+command disables repository context, skills and extensions. Claude Code runs
+separately with web search disabled. Version pins describe the requested
+configuration. They do not establish protocol eligibility or a verified result.

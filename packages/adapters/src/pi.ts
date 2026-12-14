@@ -12,13 +12,19 @@ import type { Adapter, AdapterRunOpts, ContainerInvocation } from "./types.js";
  * pinned model is declared explicitly so pi never resolves a different one.
  */
 function settings(opts: AdapterRunOpts): string {
+  // The approved endpoint's capacities, not a per-request token budget. An
+  // id-only custom model otherwise gets Pi's generic 128k/16,384 defaults.
+  // The S4 refresh records the provider and model pin.
+  const capacity = opts.condition === "pinned" && ["deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash-1017", "deepseek/deepseek-v4.1-flash-1214"].includes(opts.model)
+    ? { contextWindow: 1048576, maxTokens: 393216 }
+    : {};
   return `${JSON.stringify({
     providers: {
       aob: {
         baseUrl: `${opts.proxyUrl}/v1`,
         api: "openai-completions",
         apiKey: opts.env.OPENROUTER_API_KEY ?? "",
-        models: [{ id: opts.model }],
+        models: [{ id: opts.model, ...capacity }],
       },
     },
   }, null, 2)}\n`;
@@ -31,7 +37,8 @@ function invocation(opts: AdapterRunOpts): ContainerInvocation {
   const promptPath = `${home}/prompt.txt`;
   return {
     image: "aob-pi:s2",
-    toolVersion: "0.73.1",
+    toolVersion: opts.condition === "pinned" && opts.model === "deepseek/deepseek-v4.1-flash-1214"
+      ? "1.10.0" : "0.73.1",
     versionArgv: ["pi", "--version"],
     workdir: opts.workspaceDir,
     env: {

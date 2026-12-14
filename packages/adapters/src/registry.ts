@@ -1,3 +1,4 @@
+import { ompAdapter } from "./omp.js";
 import { ConfigError } from "@aob/contracts";
 import { claudeCodeAdapter } from "./claude-code.js";
 import { codexAdapter } from "./codex.js";
@@ -21,6 +22,7 @@ const adapters: Record<string, Adapter> = {
   aider: aiderAdapter,
   opencode: opencodeAdapter,
   cline: clineAdapter,
+  omp: ompAdapter,
   pi: piAdapter,
   qwen: qwenAdapter,
 };

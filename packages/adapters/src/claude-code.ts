@@ -45,7 +45,8 @@ function containerInvocation(opts: AdapterRunOpts): ContainerInvocation {
   }
   return {
     image: "aob-claude-code:s2",
-    toolVersion: "2.1.246",
+    toolVersion: opts.condition === "pinned" && opts.model === "deepseek/deepseek-v4.1-flash-1214"
+      ? "2.1.347" : "2.1.246",
     versionArgv: ["claude", "--version"],
     workdir: opts.workspaceDir,
     user: hostUser(),

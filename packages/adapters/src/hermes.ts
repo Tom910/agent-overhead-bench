@@ -17,7 +17,8 @@ function containerInvocation(opts: AdapterRunOpts): ContainerInvocation {
   const home = join(opts.workspaceDir, ".aob-home");
   return {
     image: "aob-hermes:s2",
-    toolVersion: "Hermes Agent v0.20.5",
+    toolVersion: opts.condition === "pinned" && opts.model === "deepseek/deepseek-v4.1-flash-1214"
+      ? "Hermes Agent v1.0.4" : "Hermes Agent v0.20.5",
     versionArgv: ["hermes", "--version"],
     workdir: opts.workspaceDir,
     env: {
