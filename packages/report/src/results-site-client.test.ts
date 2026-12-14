@@ -97,3 +97,16 @@ it("falls back from stale URL choices and resets population, task, reference and
   expect(app.get("confidence-baseline").value).toBe(app.panels[0].baseline);
   expect(app.get("results-body").innerHTML).toContain("cline"); expect(app.get("results-body").innerHTML).toContain("codex");
 });
+
+it("links duration, pass rate and cost in the active population and restores the axis", () => {
+  const app = client();
+  app.change("chart-metric", "time");
+  expect(app.get("chart").innerHTML).toContain("MEDIAN AGENT TIME (MIN)");
+  expect(app.get("board").innerHTML).toContain("board-row");
+  expect(app.get("board").innerHTML).not.toMatch(/NaN|undefined/);
+  expect(app.url().searchParams.get("cost")).toBe("time");
+  app.change("chart-metric", "benchmark");
+  app.move(-1);
+  expect(app.get("chart-metric").value).toBe("time");
+  expect(app.get("axis-name").textContent).toBe("median agent time");
+});

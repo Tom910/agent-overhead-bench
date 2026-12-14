@@ -45,7 +45,7 @@ it("generates current views from one source and preserves README content", () =>
   expect(() => f.run(true)).toThrow(/stale/);
   expect(readFileSync(join(f.root, "README.md"), "utf8")).toContain("stale");
   f.run(); f.run(true);
-  expect(readFileSync(join(f.root, "site/index.html"), "utf8")).toContain("side by side.</span>");
+  expect(readFileSync(join(f.root, "site/index.html"), "utf8")).toContain("Same model. Different agents.");
   const readme = readFileSync(join(f.root, "README.md"), "utf8");
   expect(readme).toContain("All harnesses combined:"); expect(readme).toContain("Avg cost / task"); expect(readme).toContain("Whole benchmark");
   expect(readme).toContain("200/200"); expect(readme).toContain("62.5%");

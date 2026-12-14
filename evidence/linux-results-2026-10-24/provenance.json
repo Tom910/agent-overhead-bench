@@ -26,14 +26,14 @@
     "decision-cards.json": "sha256:95c4485554d33d2106f8e69dd15e2828236da40dd78e79f1eb23d2d2e06fe387",
     "diagnostics.json": "sha256:afb7717a6ad9308e6a68cdf62a1cbfd05f00c0d3510e14dc0c5a32a0322716fb",
     "extra-attempts.json": "sha256:19198777df4994e6ebf098e64de54a853ced25c67535806eea28d10f1c16891a",
-    "index.html": "sha256:72a7942bd8ad4486a3d738ad28c2c18c29614e9567c8754e4a2ffad25c48c7fa",
+    "index.html": "sha256:ff1aa638ae8e58d38ac45a5bb876ae3ead6ad907a19a2bdfc65a2c7de842d08f",
     "native-evidence.json": "sha256:25020676c958116a567e08640b7612709f62cdf6fb22778e12f0cdb3757d0eeb",
     "report.html": "sha256:be8759bcc3c64dd4ec7c480760094a4ce800f24eef9cc1e0b5b3ff0346e777da",
     "summary.json": "sha256:839eea3f4d13bf60efea502dc1506f1035d093680e6ce7c611628903b6a9dc4e",
     "source.json": "sha256:df6381aaa6b6b53ef0d9e0cd3f344cbe101a142a48721d1691e2aaad7c654dee",
     "cline-workflow-audit.json": "sha256:1383d088c1359c8e7f2c661ec85528448092665fec246773b6377f0c925a721c",
-    "report.json": "sha256:d1711fa8075b6da7624517d4a5a9f3463c640ef1836c39b45db4c8673c4e4a22"
+    "report.json": "sha256:4e19f8c042e0cf4eccaea847b222131079b425fe0d29a382b8cf03e4170c0bd6"
   },
   "source_sha256": "sha256:df6381aaa6b6b53ef0d9e0cd3f344cbe101a142a48721d1691e2aaad7c654dee",
-  "site_index_sha256": "sha256:28c292eb17a4b7d2be71f83127742bd9d46eb09bb2971e82c16a81d2a159a1f4"
+  "site_index_sha256": "sha256:ee427a284a94c402907fe8746013ee7fd30eea1a3f0578bc509d689b7c8bd9e8"
 }
