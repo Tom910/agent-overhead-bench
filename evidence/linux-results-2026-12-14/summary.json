@@ -1252,5 +1252,7 @@
       "cost": 0.05457998999999999,
       "requests": 39
     }
-  ]
+  ],
+  "selected_slots": 64,
+  "expected_slots": 64
 }

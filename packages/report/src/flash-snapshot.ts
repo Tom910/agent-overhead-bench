@@ -17,12 +17,12 @@ const versions = new Map([
 ]);
 const approved = {
   "analysis.json": "sha256:d98bbb2a77a38919d96cf06c53de2dd891185778417dd1e8de51b2952cba339f",
-  "summary.json": "sha256:0f0e3c981a1383f3f9b22ce27dbc18f5f8a90874fd0a14a9e1c858b513ee0115",
+  "summary.json": "sha256:f84f5d96085203fb9d1c6596887fc455c0950b417ba1ffaa10ce7936cc7a657c",
 };
 type Slot = { run_id: string; harness: string; version: string; task: string; rep: number; outcome: string;
   run_sha256: string; events_sha256: string; native_sha256: string; reward: number; requests: number;
   verifier: string; agent_image: string; base: string; cost: number; host: string; price_book: string };
-type Summary = { slots: Slot[]; as_of: string; official_release: boolean; model: string; regime: string; price_book: string;
+type Summary = { selected_slots: number; expected_slots: number; slots: Slot[]; as_of: string; official_release: boolean; model: string; regime: string; price_book: string;
   lineage: { manifest_sha256: string; repository: string; revision: string; source_adapter: string; source_dataset: string;
     review: { source_reviewed: boolean; reference_results_verified: boolean; maintainer_signed_off: boolean;
       calibration_complete: boolean; reviewed_task_ids: string[] } } };
@@ -43,7 +43,7 @@ export function checkFlashSlots(data: AnalysisExport, summary: Summary) {
   const byId = new Map(slots.map(s => [s.run_id, s]));
   const pending = new Set(review.reviewed_task_ids.flatMap(task =>
     [...versions.keys()].flatMap(tool => [0, 1].map(rep => JSON.stringify([task, tool, rep])))));
-  check(pending.size === 64 && byId.size === 64 && slots.length === 64 && data.attempts.length === 64, "incomplete matrix");
+  check(summary.expected_slots === 64 && summary.selected_slots === slots.length && pending.size === 64 && byId.size === 64 && slots.length === 64 && data.attempts.length === 64, "incomplete matrix");
   const tasks = new Map<string, string>(), images = new Map<string, string>();
   for (const a of data.attempts) {
     const s = byId.get(a.run_id);

@@ -4,14 +4,16 @@ Measure where coding-agent CLIs spend time and money: model calls, harness work,
 and tools. Explore pass rates, token usage, cache rates and reference costs from
 the completed Linux collection below.
 
-This is a descriptive snapshot, not a capabilities leaderboard or the frozen v1
-dataset. See [METHODOLOGY.md](./METHODOLOGY.md) for measurement boundaries.
+This is a descriptive snapshot, not a capabilities leaderboard. It is not the frozen v1 dataset.
+See [METHODOLOGY.md](./METHODOLOGY.md) for measurement boundaries.
 Official v1 results are unpublished until the v1 dataset ships.
 
 <!-- CURRENT-CAMPAIGN:START -->
 ## DeepSeek V4.1 Flash 1214 · 64 runs
 
 [Explore the interactive results](https://tom910.github.io/agent-overhead-bench/) · [October snapshot](https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-10-24)
+
+Collection is complete for the four-CLI comparison on `deepseek/deepseek-v4.1-flash-1214` (64/64 attempts).
 
 Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied. The verifier recorded 54 passes and 10 failures. Claude Code ran separately with web search disabled. It passed three tasks before the credit guard stopped the fourth. We excluded this incomplete series.
 
@@ -22,9 +24,9 @@ Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host
 | omp @ omp/19.6.1 | 12/16 | 75.0% | $0.065 | 5.1 min | 98.1% |
 | pi @ 1.10.0 | 15/16 | 93.8% | $0.051 | 4.3 min | 97.7% |
 
-The estimated cost for the 64 runs was **$6.884 at fixed reference rates**. Actual charges vary by UTC window. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
+Reference cost for the 64 runs was **$6.884**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
 
-[Evidence and reproduction](evidence/linux-results-2026-12-14/README.md) · [Detailed analysis](evidence/linux-results-2026-12-14/analysis.md)
+[Evidence and reproduction](evidence/linux-results-2026-12-14/README.md) · [Detailed analysis](evidence/linux-results-2026-12-14/analysis.md) · [September mixed-host snapshot](evidence/nonclaude-results-2026-09-14/README.md)
 <!-- CURRENT-CAMPAIGN:END -->
 
 ## Earlier local fixture pilot

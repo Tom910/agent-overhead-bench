@@ -39,11 +39,13 @@ export function flashViews(c: CurrentCampaign) {
 
 [Explore the interactive results](${page}) · [October snapshot](${history})
 
+Collection is complete for the four-CLI comparison on \`${MODEL_1214}\` (64/64 attempts).
+
 ${schedule} The verifier recorded ${passed} passes and ${attempts.length - passed} failures. ${scope}
 
 ${table}
 
-The estimated cost for the 64 runs was **$${total.toFixed(3)} at fixed reference rates**. Actual charges vary by UTC window. The table includes failed runs. ${limits}`;
+Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. ${limits}`;
   const readme = `# Agent Overhead Bench
 
 ${intro}
@@ -81,7 +83,7 @@ export function publishFlash(root: string, c: CurrentCampaign, check: boolean) {
   if (source.split(start).length !== 2 || source.split(end).length !== 2 || source.indexOf(start) >= source.indexOf(end)) {
     throw new ConfigError("Expected one ordered pair of README markers");
   }
-  const block = `${start}\n${intro}\n\n[Evidence and reproduction](evidence/${c.dataset}/README.md) · [Detailed analysis](evidence/${c.dataset}/analysis.md)\n${end}`;
+  const block = `${start}\n${intro}\n\n[Evidence and reproduction](evidence/${c.dataset}/README.md) · [Detailed analysis](evidence/${c.dataset}/analysis.md) · [September mixed-host snapshot](evidence/nonclaude-results-2026-09-14/README.md)\n${end}`;
   function emit(file: string, data: string) {
     if (existsSync(file) && !lstatSync(file).isFile()) throw new ConfigError("Unexpected report target " + file);
     if (check) {

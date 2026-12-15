@@ -1,4 +1,4 @@
-# Methodology
+# METHODOLOGY
 
 ## December 2026 snapshot
 
@@ -33,8 +33,7 @@ Claude Code 2.1.347 ran separately with web search disabled. It passed cattrs,
 true-myth and happy-dom. The credit guard stopped ink-grid before grading.
 These observations do not cover all tasks and have no aggregate comparison.
 Four pre-inference setup failures across Pi and Hermes are also excluded.
-The December collection is a descriptive snapshot. The official v1 freeze
-remains pending.
+The December collection is a descriptive snapshot. The official v1 results archive remains unpublished pending the freeze.
 
 ## September 2026 comparison and verification revision
 
