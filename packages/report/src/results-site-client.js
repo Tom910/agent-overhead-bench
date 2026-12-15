@@ -134,6 +134,9 @@
     $("results-body").innerHTML = rows.map(row => `<tr><th scope="row">${dot(row.id)} ${esc(row.label)}<small>${row.pass_display.passed}/${row.selected} ${row.pass_display.estimated ? "estimated passes" : "passes"}</small></th>${data.metrics.map(m => { const score = m.key === "pass" ? row.pass_display.score : row.scores[m.key]; const best = score === 100; return `<td data-label="${esc(m.label)}"><span class="value">${esc(row.display[m.key])}</span>${m.key === "pass" && row.pass_estimate ? `<small class="pass-estimate">estimated</small>` : ""}<span class="score ${best ? "best" : ""}">${scoreText(score)}</span>${score === null ? "" : `<span class="track" aria-hidden="true"><span class="${best ? "best" : ""}" style="width:${Math.max(0,Math.min(100,score))}%"></span></span>`}</td>`; }).join("")}</tr>`).join("");
     $("total-note").textContent = view.total + (visible.size < harnesses.length ? " Total includes hidden harnesses." : "");
     document.querySelectorAll("[data-sort]").forEach(button => { button.parentElement.setAttribute("aria-sort",button.dataset.sort === sort ? ascending ? "ascending" : "descending" : "none"); button.querySelector("span").textContent = button.dataset.sort === sort ? ascending ? "↑" : "↓" : "↕"; });
+    document.querySelectorAll("[data-separate-scope]").forEach(el => {
+      el.hidden = Number(el.dataset.separateScope) !== viewIndex;
+    });
     renderChart(rows);
     renderTimes(rows);
     renderConfidence();

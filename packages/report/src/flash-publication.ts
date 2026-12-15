@@ -8,44 +8,79 @@ import { MODEL_1214, REFERENCE_1214_BOOK } from "./reference-pricing.js";
 import { buildPublishedReport, renderPublishedReport, reportOverviewRows } from "./report-document.js";
 import { renderAnalysisHtml, renderAnalysisMarkdown } from "./analysis-render.js";
 import { CONFIDENCE_METHOD, pairwiseConfidence } from "./comparison-confidence.js";
+import { buildSiteData } from "./results-site.js";
 import { buildDecisionSiteData } from "./validated-campaign-registry.js";
 
 const history = "https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-10-24";
 const schedule = "Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied.";
 const limits = "Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.";
-const scope = "Claude Code ran separately with web search disabled. It passed three tasks before the credit guard stopped the fourth. We excluded this incomplete series.";
+const scope = "Claude Code ran later, by itself, with web search disabled. Its results are separate from the four-CLI comparison.";
 const bootstrap = "Four setup attempts ended before inference during runner setup, version checks, entrypoint setup and Hermes home permission checks. They have no task grade.";
 const page = "https://tom910.github.io/agent-overhead-bench/";
+
+type SiteRow = ReturnType<typeof buildSiteData>["views"][number]["rows"][number];
+function markdownTable(rows: SiteRow[]) {
+  return ["| CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |",
+    "| --- | ---: | ---: | ---: | ---: | ---: |", ...rows.map(r =>
+      `| ${r.label} | ${r.passes}/${r.selected} | ${r.display.pass} | ${r.display.cost} | ${(r.time.median! / 60000).toFixed(1)} min | ${r.display.cache} |`)].join("\n");
+}
+
+function separateCard(site: ReturnType<typeof buildSiteData>) {
+  const rows = site.views.map((view, i) => {
+    const r = view.rows[0]!;
+    return `<dl data-separate-scope="${i}"${i ? " hidden" : ""}>
+      <div><dt>Native passes</dt><dd>${r.passes}/${r.selected} · ${r.display.pass}</dd></div>
+      <div><dt>Mean cost / task</dt><dd>${r.display.cost}</dd></div>
+      <div><dt>Median time</dt><dd>${(r.time.median! / 60000).toFixed(1)} min</dd></div>
+      <div><dt>Median cache rate</dt><dd>${r.display.cache}</dd></div>
+    </dl>`;
+  });
+  return `<section id="separate-series" aria-labelledby="separate-heading">
+    <div><h3 id="separate-heading">Claude Code 2.1.347</h3>
+    <p>Separate run · Web search off · <a href="data/claude-analysis.json">Data</a> · <a href="data/claude-summary.json">Grades</a></p></div>
+    ${rows.join("")}</section>`;
+}
 
 export function flashViews(c: CurrentCampaign) {
   if (c.dataset !== FLASH_DATASET) throw new ConfigError("Invalid Flash report source");
   const { analysis, diagnostics, publication } = c, attempts = analysis.attempts;
+  if (!publication.separate) throw new ConfigError("Claude results missing");
+  const separate = buildSiteData(publication.separate);
+  const claude = separate.views[0]!.rows[0]!;
   const total = diagnostics.collection.known_reference_usd;
   if (total === null || diagnostics.collection.missing_cost_count !== 0) throw new ConfigError("Incomplete 1214 cost");
   const passed = attempts.filter(a => a.outcome === "completed").length;
-  const title = "DeepSeek V4.1 Flash 1214 · 64 runs";
-  const description = "Compare native pass rates, time and reference cost for Pi, Codex, Hermes and Oh My Pi on the same eight coding tasks.";
+  const title = "DeepSeek V4.1 Flash 1214 · 80 runs";
+  const description = "Compare native pass rates, time and reference cost for Pi, Codex, Hermes and Oh My Pi on eight tasks, with separate Claude Code results.";
   const report = buildPublishedReport([c], { exported: publication.exported, sourceBindings: {
+    "claude-analysis.json": String(publication.artifacts["claude-analysis.json"]),
+    "claude-summary.json": String(publication.artifacts["claude-summary.json"]),
     "summary.json": String(publication.artifacts["summary.json"]), "analysis.json": c.analysis_sha256,
   }, context: { description, reportData: "data/report.json", source: "data/summary.json", readme: "data/README.md",
-    summaryLabel: "Run and verifier hashes", noticeHtml: `<p>${schedule} ${scope} <a href="${history}">October results</a></p>`,
+    summaryLabel: "Run and verifier hashes", noticeHtml: `${separateCard(separate)}<p>${schedule} ${scope} <a href="${history}">October results</a></p>`,
     limitsHtml: limits, limitsAuditHtml: bootstrap, auditHtml: "" } });
   const presentation = { overviews: reportOverviewRows(report) };
   const rows = report.panels[0]!.views[0]!.rows;
-  const table = ["| CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |",
-    "| --- | ---: | ---: | ---: | ---: | ---: |", ...rows.map(r =>
-      `| ${r.label} | ${r.passes}/${r.selected} | ${r.display.pass} | ${r.display.cost} | ${(r.time.median! / 60000).toFixed(1)} min | ${r.display.cache} |`)].join("\n");
+  if (report.panels[0]!.views.some((v, i) => v.id !== separate.views[i]?.id)) {
+    throw new ConfigError("Task scopes differ between series");
+  }
   const intro = `## ${title}
 
 [Explore the interactive results](${page}) · [October snapshot](${history})
 
 Collection is complete for the four-CLI comparison on \`${MODEL_1214}\` (64/64 attempts).
 
-${schedule} The verifier recorded ${passed} passes and ${attempts.length - passed} failures. ${scope}
+${schedule} The verifier recorded ${passed} passes and ${attempts.length - passed} failures.
 
-${table}
+${markdownTable(rows)}
 
-Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. ${limits}`;
+Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. ${limits}
+
+### Claude Code · separate series
+
+${scope} The 16 graded runs had a total reference cost of **${claude.display.benchmark}**. The credit guard stopped the first Ink attempt before grading. Its replacement is included. The incomplete attempt is outside the total.
+
+${markdownTable([claude])}`;
   const readme = `# Agent Overhead Bench
 
 ${intro}
@@ -56,7 +91,7 @@ Model \`${MODEL_1214}\` via OpenRouter with DeepSeek as the only provider. The p
 
 ${bootstrap}
 
-The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The [summary](summary.json) records the review flags, upstream revision, base revisions, verifier and agent image digests, native rewards and evidence hashes. The [analysis](analysis.json) contains sanitized measurements. The [report](report.json) supplies the interactive views. Run \`npm run report:build\` and \`npm run report:check\` from the repository root.
+The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The [summary](summary.json) records the review flags, upstream revision, base revisions, verifier and agent image digests, native rewards and evidence hashes. The [analysis](analysis.json) contains sanitized measurements. See the separate [Claude grades](claude-summary.json) and [Claude measurements](claude-analysis.json). The [report](report.json) supplies the interactive views. Run \`npm run report:build\` and \`npm run report:check\` from the repository root.
 `;
   const site = renderPublishedReport(report);
   const details = renderAnalysisHtml(analysis, presentation);
@@ -103,7 +138,7 @@ export function flashBundle(root: string, c: CurrentCampaign) {
   for (const [name, data] of views.outputs) {
     if (readFlashFile(dir, name).toString() !== data) throw new ConfigError("Stale Flash download " + name);
   }
-  for (const name of ["analysis.json", "summary.json"]) {
+  for (const name of ["analysis.json", "summary.json", "claude-analysis.json", "claude-summary.json"]) {
     const bytes = readFlashFile(dir, name);
     if (snapshotHash(bytes) !== c.publication.artifacts[name]) throw new ConfigError("Flash source changed");
     views.outputs.set(name, bytes.toString());

@@ -37,7 +37,7 @@ function json(path: string): Record<string, unknown> {
   } catch (error) { throw new ConfigError(`current campaign: cannot read ${path}: ${error instanceof Error ? error.message : String(error)}`); }
 }
 
-export type CurrentCampaign = ValidatedCampaign & { publication: { exported: string; replacementNote: string; collectionNote: string;
+export type CurrentCampaign = ValidatedCampaign & { publication: { separate?: ValidatedCampaign["analysis"]; exported: string; replacementNote: string; collectionNote: string;
   provenance: Record<string, unknown>; artifacts: Record<string, unknown>; evidenceHashes: Record<string, string>; snapshot?: SnapshotFacts } };
 
 /** Read-only source owner. Derive mode repairs no files and still validates all raw bindings. */

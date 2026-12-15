@@ -44,3 +44,19 @@ it("rejects stale views and changes to the approved raw inputs", () => {
     expect(() => loadValidatedCurrentCampaign(root, "derive")).toThrow(/hash/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+it("keeps Claude in a separate matched series with its own task scopes", () => {
+  const primary = replayAnalysis(read("analysis.json"));
+  const analysis = replayAnalysis(read("claude-analysis.json"));
+  const summary = read("claude-summary.json");
+  expect(checkFlashSlots(analysis, summary, primary).attempts).toHaveLength(16);
+  expect(() => checkFlashSlots(analysis, summary)).toThrow(/matrix/);
+  const altered = structuredClone(primary);
+  altered.attempts.forEach(a => { a.verifier_image = "different"; });
+  expect(() => checkFlashSlots(analysis, summary, altered)).toThrow(/verifier/);
+  const report = read("report.json");
+  expect(report.panels[0].views[0].rows.map((row: { harness: string }) => row.harness).sort())
+    .toEqual(["codex", "hermes", "omp", "pi"]);
+  expect(report.context.noticeHtml.match(/data-separate-scope=/g)).toHaveLength(9);
+  expect(report.context.noticeHtml).toContain("Claude Code 2.1.347");
+});

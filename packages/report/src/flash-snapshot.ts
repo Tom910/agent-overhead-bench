@@ -11,11 +11,14 @@ import { MODEL_1214, REFERENCE_1214_BOOK } from "./reference-pricing.js";
 import { buildValidityDiagnostics } from "./validity-diagnostics.js";
 
 export const FLASH_DATASET = "linux-results-2026-12-14";
-const versions = new Map([
+const primaryVersions = new Map([
   ["codex", "codex-cli 0.177.4"], ["pi", "1.10.0"], ["omp", "omp/19.6.1"],
   ["hermes", "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077"],
 ]);
+const claudeVersions = new Map([["claude-code", "2.1.347 (Claude Code)"]]);
 const approved = {
+  "claude-analysis.json": "sha256:c97bb6bda63336bbaaee13f279668a12165c2a90da54a6f617ab68801c23598d",
+  "claude-summary.json": "sha256:b6021a9f83b78eb11cc07fb1e8a2f1a21cedeecf18312a857c365454c52a51db",
   "analysis.json": "sha256:d98bbb2a77a38919d96cf06c53de2dd891185778417dd1e8de51b2952cba339f",
   "summary.json": "sha256:f84f5d96085203fb9d1c6596887fc455c0950b417ba1ffaa10ce7936cc7a657c",
 };
@@ -30,7 +33,10 @@ type Summary = { selected_slots: number; expected_slots: number; slots: Slot[]; 
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) throw new ConfigError("Flash 1214 snapshot: " + message);
 }
-export function checkFlashSlots(data: AnalysisExport, summary: Summary) {
+export function checkFlashSlots(data: AnalysisExport, summary: Summary, primary?: AnalysisExport) {
+  const versions = primary ? claudeVersions : primaryVersions;
+  const configuration = primary ? "claude-code-no-web-search" : null;
+  const count = versions.size * 8 * 2;
   const { lineage, slots } = summary, review = lineage.review;
   check(summary.official_release === false && summary.model === MODEL_1214 && summary.regime === "extended" &&
     summary.price_book === REFERENCE_1214_BOOK && Number.isFinite(Date.parse(summary.as_of)), "scope differs");
@@ -43,19 +49,25 @@ export function checkFlashSlots(data: AnalysisExport, summary: Summary) {
   const byId = new Map(slots.map(s => [s.run_id, s]));
   const pending = new Set(review.reviewed_task_ids.flatMap(task =>
     [...versions.keys()].flatMap(tool => [0, 1].map(rep => JSON.stringify([task, tool, rep])))));
-  check(summary.expected_slots === 64 && summary.selected_slots === slots.length && pending.size === 64 && byId.size === 64 && slots.length === 64 && data.attempts.length === 64, "incomplete matrix");
+  check(summary.expected_slots === count && summary.selected_slots === slots.length && pending.size === count && byId.size === count && slots.length === count && data.attempts.length === count, "incomplete matrix");
   const tasks = new Map<string, string>(), images = new Map<string, string>();
   for (const a of data.attempts) {
     const s = byId.get(a.run_id);
     check(s && pending.delete(JSON.stringify([a.task, a.harness, a.rep])) && a.harness === s.harness &&
       a.version === versions.get(a.harness) && a.version === s.version && a.task === s.task && a.rep === s.rep, "slot mismatch");
     check(a.condition === "pinned" && a.host.os === "linux" && a.host.os === s.host && a.model === MODEL_1214 &&
-      a.price_book === summary.price_book && s.price_book === a.price_book && a.configuration === null &&
+      a.price_book === summary.price_book && s.price_book === a.price_book && a.configuration === configuration &&
       a.regime === summary.regime && a.routing?.only_provider === "deepseek" && a.routing.allow_fallbacks === false &&
       a.source.repository === lineage.repository && a.source.revision === lineage.revision, "run conditions differ");
     check(s.run_sha256 === a.hashes.run && s.events_sha256 === a.hashes.events && s.verifier === a.verifier_image &&
       s.base === a.task_base_revision && s.outcome === a.outcome && /^sha256:[a-f0-9]{64}$/.test(s.native_sha256) &&
       ((s.reward === 1 && a.outcome === "completed") || (s.reward === 0 && a.outcome === "verify_error")), "native grade binding differs");
+    if (primary) {
+      const reference = primary.attempts.find(other => other.task === a.task && other.rep === a.rep);
+      check(reference && reference.task_base_revision === a.task_base_revision && reference.verifier_image === a.verifier_image &&
+        reference.source.revision === a.source.revision && reference.source.repository === a.source.repository,
+        "separate series has a different task or verifier");
+    }
     const task = JSON.stringify([s.base, s.verifier]), key = JSON.stringify([a.harness, a.task]);
     check((tasks.get(a.task) ?? task) === task && (images.get(key) ?? s.agent_image) === s.agent_image, "image or revision drift");
     tasks.set(a.task, task);
@@ -85,6 +97,9 @@ export function loadFlash(root: string, pointer: Record<string, unknown>, mode: 
     }
     const analysis = replayAnalysis(source("analysis.json")), summary: Summary = source("summary.json");
     const group = checkFlashSlots(analysis, summary), analysis_sha256 = approved["analysis.json"];
+    const separate = replayAnalysis(source("claude-analysis.json"));
+    const claudeSummary: Summary = source("claude-summary.json");
+    checkFlashSlots(separate, claudeSummary, analysis);
     const collection = buildCollectionLedger({ selected: analysis.attempts, superseded: [], interrupted: [],
       selected_dataset: FLASH_DATASET, prior_dataset: null, rates: group.rates });
     const diagnostics = buildValidityDiagnostics({ dataset: FLASH_DATASET, analysis_sha256, attempts: analysis.attempts,
@@ -92,7 +107,7 @@ export function loadFlash(root: string, pointer: Record<string, unknown>, mode: 
     if (mode === "stored") check(readFlashFile(dir, "diagnostics.json").toString() === snapshotJson(diagnostics), "stale diagnostics");
     return { dataset: FLASH_DATASET, analysis_sha256, analysis, diagnostics, groups: [group],
       evidence: { audit: null, audit_dataset: null, conditions: null, conditions_dataset: null },
-      publication: { exported: summary.as_of, replacementNote: "", collectionNote: "", provenance: {},
+      publication: { separate, exported: claudeSummary.as_of, replacementNote: "", collectionNote: "", provenance: {},
         artifacts: { ...approved }, evidenceHashes: {} } };
   } catch (error) {
     if (error instanceof ConfigError) throw error;

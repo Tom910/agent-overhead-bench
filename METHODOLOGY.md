@@ -20,7 +20,7 @@ The task is the sampling unit. Repeating a task does not increase the number of
 independent tasks. See the [paired intervals](evidence/linux-results-2026-12-14/comparison.json)
 for uncertainty across the eight tasks.
 
-All 64 native outcomes contribute to cost and time. Mean cost weights the eight
+All 64 native outcomes contribute to cost and time in the primary comparison. Mean cost weights the eight
 tasks equally. The [reference price book](packages/report/price-books/deepseek-v41-1214-reference-2026-12-14.json)
 uses $0.15 per million uncached input tokens, $0.003 per million cached input
 tokens and $0.60 per million output tokens. Provider charges vary with time.
@@ -29,9 +29,20 @@ time with at least one model request active and remaining time add up.
 Native verification runs after the timed interval. Other time includes both
 tool execution and CLI work.
 
-Claude Code 2.1.347 ran separately with web search disabled. It passed cattrs,
-true-myth and happy-dom. The credit guard stopped ink-grid before grading.
-These observations do not cover all tasks and have no aggregate comparison.
+Claude Code 2.1.347 ran alone after the other four CLIs with web search
+disabled. It used the same task revisions, verifier images, provider and
+prices. The [separate series](evidence/linux-results-2026-12-14/claude-analysis.json)
+includes all 16 graded runs, with 12 passes. Its measurements follow the
+task filter on the website. They do not enter the main comparison or
+bootstrap intervals.
+
+A credit stop interrupted the first Ink attempt after six recorded events.
+The [Claude manifest](evidence/linux-results-2026-12-14/claude-summary.json)
+binds that stream to its replacement. The replacement passed. The interrupted
+attempt has no grade or complete cost and is excluded from the 16-run totals.
+The series resumed in later windows. We monitored cache reuse and spending
+before proceeding. No graded result was replaced.
+
 Four pre-inference setup failures across Pi and Hermes are also excluded.
 The December collection is a descriptive snapshot. The official v1 results archive remains unpublished pending the freeze.
 

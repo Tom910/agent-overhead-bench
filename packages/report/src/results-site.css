@@ -303,3 +303,12 @@ footer p { margin: 0; color: var(--muted); }
   .time-row div { grid-row:2; grid-column:1/-1; }
   .time-row small { font-size:11px; }
 }
+#separate-series { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:18px; border:1px solid var(--line); background:white; color:var(--ink); padding:18px 24px; border-radius:14px; margin-bottom:12px; }
+#separate-series p { color:var(--muted); margin:4px 0 0; }
+#separate-series dl { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:0; }
+#separate-series dt { color:var(--muted); font-size:11px; }
+#separate-series dd { margin:4px 0 0; font:600 14px var(--mono); }
+@media(max-width:900px) {
+  #separate-series { grid-template-columns:1fr; padding:16px; }
+  #separate-series dl { grid-template-columns:repeat(2,1fr); }
+}

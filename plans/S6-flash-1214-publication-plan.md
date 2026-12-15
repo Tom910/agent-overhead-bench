@@ -16,3 +16,13 @@ and static table output. Never publish private traces or an official v1 tag.
 Show mean startup, time with a model request in progress and remaining
 non-model time as stacked bars. Use the existing per-run interval union.
 Keep one scale for the selected task and disclose missing measurements.
+
+## December 15 — Claude Code continuation
+Validate the 16 later runs as a separate population under the same C1, C4,
+native, task-revision, image and source checks. Preserve the first interrupted
+Ink stream and report its replacement explicitly. Bind both new exports by
+digest. Reuse the existing overview, timing and task scopes to render an
+independent Claude row linked to the task filter. Keep all four-CLI
+comparisons, medians, intervals and relative scores unchanged. Expose the
+extra measurements in downloads and the README. Test that mismatched tool
+configurations, task bases and altered inputs cannot enter the report.

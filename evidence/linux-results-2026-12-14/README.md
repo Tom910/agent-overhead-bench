@@ -1,12 +1,12 @@
 # Agent Overhead Bench
 
-## DeepSeek V4.1 Flash 1214 · 64 runs
+## DeepSeek V4.1 Flash 1214 · 80 runs
 
 [Explore the interactive results](https://tom910.github.io/agent-overhead-bench/) · [October snapshot](https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-10-24)
 
 Collection is complete for the four-CLI comparison on `deepseek/deepseek-v4.1-flash-1214` (64/64 attempts).
 
-Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied. The verifier recorded 54 passes and 10 failures. Claude Code ran separately with web search disabled. It passed three tasks before the credit guard stopped the fourth. We excluded this incomplete series.
+Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied. The verifier recorded 54 passes and 10 failures.
 
 | CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -17,10 +17,18 @@ Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host
 
 Reference cost for the 64 runs was **$6.884**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
 
+### Claude Code · separate series
+
+Claude Code ran later, by itself, with web search disabled. Its results are separate from the four-CLI comparison. The 16 graded runs had a total reference cost of **$1.130**. The credit guard stopped the first Ink attempt before grading. Its replacement is included. The incomplete attempt is outside the total.
+
+| CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| claude-code @ 2.1.347 (Claude Code) | 12/16 | 75.0% | $0.071 | 4.2 min | 94.0% |
+
 ## Collection notes
 
 Model `deepseek/deepseek-v4.1-flash-1214` via OpenRouter with DeepSeek as the only provider. The price book is `deepseek-v41-1214-reference-2026-12-14`. Each CLI started with cattrs. The remaining tasks used a shared seeded order within each repetition. This descriptive snapshot cannot isolate the effect of the CLI from cache and scheduling effects.
 
 Four setup attempts ended before inference during runner setup, version checks, entrypoint setup and Hermes home permission checks. They have no task grade.
 
-The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The [summary](summary.json) records the review flags, upstream revision, base revisions, verifier and agent image digests, native rewards and evidence hashes. The [analysis](analysis.json) contains sanitized measurements. The [report](report.json) supplies the interactive views. Run `npm run report:build` and `npm run report:check` from the repository root.
+The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The [summary](summary.json) records the review flags, upstream revision, base revisions, verifier and agent image digests, native rewards and evidence hashes. The [analysis](analysis.json) contains sanitized measurements. See the separate [Claude grades](claude-summary.json) and [Claude measurements](claude-analysis.json). The [report](report.json) supplies the interactive views. Run `npm run report:build` and `npm run report:check` from the repository root.
