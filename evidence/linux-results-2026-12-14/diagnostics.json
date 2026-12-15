@@ -1,0 +1,2183 @@
+{
+  "schema_version": 1,
+  "dataset": "linux-results-2026-12-14",
+  "analysis_sha256": "sha256:d98bbb2a77a38919d96cf06c53de2dd891185778417dd1e8de51b2952cba339f",
+  "population_key": "[\"linux\",\"x64\",30.168060302734375,\"pinned\",\"deepseek/deepseek-v4.1-flash-1214\",\"deepseek-v41-1214-reference-2026-12-14\",\"https://github.com/datacurve-ai/deep-swe.git\",\"public-task-pack\",\"0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea\",\"extended\",[[\"relace\"],\"deepseek\",false],null,null]",
+  "reference_book": "deepseek-v41-1214-reference-2026-12-14",
+  "original_grades": true,
+  "reliability": [
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "cattrs-partial-structuring-recovery",
+      "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:cattrs-partial-structuring-recovery:0:codex001",
+        "pinned:codex:cattrs-partial-structuring-recovery:1:flashcodex10"
+      ],
+      "verifier_images": [
+        "sha256:b985f2bd17e9e80bee0fa9b7c0747b2ded92d54d070b32ebfe102e8829a44076"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "happy-dom-deterministic-intersectionobserver",
+      "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:happy-dom-deterministic-intersectionobserver:0:flashcodex01",
+        "pinned:codex:happy-dom-deterministic-intersectionobserver:1:flashcodex11"
+      ],
+      "verifier_images": [
+        "sha256:a4df294272f2165ce894306ab1eec5284fe426ddaa66cf08bb3c4755a9f8faa2"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "ink-grid-box-layout",
+      "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:ink-grid-box-layout:0:flashcodex02",
+        "pinned:codex:ink-grid-box-layout:1:flashcodex12"
+      ],
+      "verifier_images": [
+        "sha256:73daa7eb11dec0d43e523434d28a66ee9d3ac063fda33d9e26183d867739dbb1"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "psd-tools-blend-range-api",
+      "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:psd-tools-blend-range-api:0:flashcodex03",
+        "pinned:codex:psd-tools-blend-range-api:1:flashcodex13"
+      ],
+      "verifier_images": [
+        "sha256:fbfcc5b7e68a2d8fd97688c69808049d582113368f388929d7d46ac44a592cd9"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "superjson-error-stack-serialization",
+      "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:superjson-error-stack-serialization:0:flashcodex04",
+        "pinned:codex:superjson-error-stack-serialization:1:flashcodex14"
+      ],
+      "verifier_images": [
+        "sha256:dcc10590630fcc927468099eb5118e4bc7170a1f12e01ca5c9404011de072444"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "textual-richlog-follow-state",
+      "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:textual-richlog-follow-state:0:flashcodex05",
+        "pinned:codex:textual-richlog-follow-state:1:flashcodex15"
+      ],
+      "verifier_images": [
+        "sha256:73fd3d800de9d5dae47edd9b5269e40966664b72d49d8f598964b8b91fdd0b92"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "tomlkit-toml-table-converters",
+      "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:tomlkit-toml-table-converters:0:flashcodex06",
+        "pinned:codex:tomlkit-toml-table-converters:1:flashcodex16"
+      ],
+      "verifier_images": [
+        "sha256:68dd891458463c9f930dcbbd59b4442065c145d66ce3b5813af82ca5ec8f4966"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "task": "true-myth-iterable-collection-combinators",
+      "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:codex:true-myth-iterable-collection-combinators:0:flashcodex07",
+        "pinned:codex:true-myth-iterable-collection-combinators:1:flashcodex17"
+      ],
+      "verifier_images": [
+        "sha256:0ecebbb45e561b37ee5d7bcbe80588427f4890fb80fffbbb73ca6b94c7cb8855"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "cattrs-partial-structuring-recovery",
+      "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:cattrs-partial-structuring-recovery:0:hermes002",
+        "pinned:hermes:cattrs-partial-structuring-recovery:1:flashhermes10"
+      ],
+      "verifier_images": [
+        "sha256:b985f2bd17e9e80bee0fa9b7c0747b2ded92d54d070b32ebfe102e8829a44076"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "happy-dom-deterministic-intersectionobserver",
+      "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:happy-dom-deterministic-intersectionobserver:0:flashhermes01",
+        "pinned:hermes:happy-dom-deterministic-intersectionobserver:1:flashhermes11"
+      ],
+      "verifier_images": [
+        "sha256:a4df294272f2165ce894306ab1eec5284fe426ddaa66cf08bb3c4755a9f8faa2"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "ink-grid-box-layout",
+      "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:ink-grid-box-layout:0:flashhermes02",
+        "pinned:hermes:ink-grid-box-layout:1:flashhermes12"
+      ],
+      "verifier_images": [
+        "sha256:73daa7eb11dec0d43e523434d28a66ee9d3ac063fda33d9e26183d867739dbb1"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "psd-tools-blend-range-api",
+      "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:psd-tools-blend-range-api:0:flashhermes03",
+        "pinned:hermes:psd-tools-blend-range-api:1:flashhermes13"
+      ],
+      "verifier_images": [
+        "sha256:fbfcc5b7e68a2d8fd97688c69808049d582113368f388929d7d46ac44a592cd9"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "superjson-error-stack-serialization",
+      "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:superjson-error-stack-serialization:0:flashhermes04",
+        "pinned:hermes:superjson-error-stack-serialization:1:flashhermes14"
+      ],
+      "verifier_images": [
+        "sha256:dcc10590630fcc927468099eb5118e4bc7170a1f12e01ca5c9404011de072444"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "textual-richlog-follow-state",
+      "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:textual-richlog-follow-state:0:flashhermes05",
+        "pinned:hermes:textual-richlog-follow-state:1:flashhermes15"
+      ],
+      "verifier_images": [
+        "sha256:73fd3d800de9d5dae47edd9b5269e40966664b72d49d8f598964b8b91fdd0b92"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "tomlkit-toml-table-converters",
+      "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:tomlkit-toml-table-converters:0:flashhermes06",
+        "pinned:hermes:tomlkit-toml-table-converters:1:flashhermes16"
+      ],
+      "verifier_images": [
+        "sha256:68dd891458463c9f930dcbbd59b4442065c145d66ce3b5813af82ca5ec8f4966"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "task": "true-myth-iterable-collection-combinators",
+      "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:hermes:true-myth-iterable-collection-combinators:0:flashhermes07",
+        "pinned:hermes:true-myth-iterable-collection-combinators:1:flashhermes17"
+      ],
+      "verifier_images": [
+        "sha256:0ecebbb45e561b37ee5d7bcbe80588427f4890fb80fffbbb73ca6b94c7cb8855"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "cattrs-partial-structuring-recovery",
+      "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:cattrs-partial-structuring-recovery:0:omp001",
+        "pinned:omp:cattrs-partial-structuring-recovery:1:flashomp10"
+      ],
+      "verifier_images": [
+        "sha256:b985f2bd17e9e80bee0fa9b7c0747b2ded92d54d070b32ebfe102e8829a44076"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "happy-dom-deterministic-intersectionobserver",
+      "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:happy-dom-deterministic-intersectionobserver:0:flashomp01",
+        "pinned:omp:happy-dom-deterministic-intersectionobserver:1:flashomp11"
+      ],
+      "verifier_images": [
+        "sha256:a4df294272f2165ce894306ab1eec5284fe426ddaa66cf08bb3c4755a9f8faa2"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "ink-grid-box-layout",
+      "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:ink-grid-box-layout:0:flashomp02",
+        "pinned:omp:ink-grid-box-layout:1:flashomp12"
+      ],
+      "verifier_images": [
+        "sha256:73daa7eb11dec0d43e523434d28a66ee9d3ac063fda33d9e26183d867739dbb1"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "psd-tools-blend-range-api",
+      "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:psd-tools-blend-range-api:0:flashomp03",
+        "pinned:omp:psd-tools-blend-range-api:1:flashomp13"
+      ],
+      "verifier_images": [
+        "sha256:fbfcc5b7e68a2d8fd97688c69808049d582113368f388929d7d46ac44a592cd9"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "superjson-error-stack-serialization",
+      "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:superjson-error-stack-serialization:0:flashomp04",
+        "pinned:omp:superjson-error-stack-serialization:1:flashomp14"
+      ],
+      "verifier_images": [
+        "sha256:dcc10590630fcc927468099eb5118e4bc7170a1f12e01ca5c9404011de072444"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "textual-richlog-follow-state",
+      "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:textual-richlog-follow-state:0:flashomp05",
+        "pinned:omp:textual-richlog-follow-state:1:flashomp15"
+      ],
+      "verifier_images": [
+        "sha256:73fd3d800de9d5dae47edd9b5269e40966664b72d49d8f598964b8b91fdd0b92"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "tomlkit-toml-table-converters",
+      "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:tomlkit-toml-table-converters:0:flashomp06",
+        "pinned:omp:tomlkit-toml-table-converters:1:flashomp16"
+      ],
+      "verifier_images": [
+        "sha256:68dd891458463c9f930dcbbd59b4442065c145d66ce3b5813af82ca5ec8f4966"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "task": "true-myth-iterable-collection-combinators",
+      "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:omp:true-myth-iterable-collection-combinators:0:flashomp07",
+        "pinned:omp:true-myth-iterable-collection-combinators:1:flashomp17"
+      ],
+      "verifier_images": [
+        "sha256:0ecebbb45e561b37ee5d7bcbe80588427f4890fb80fffbbb73ca6b94c7cb8855"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "cattrs-partial-structuring-recovery",
+      "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+      "passes": 1,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:cattrs-partial-structuring-recovery:0:pi004",
+        "pinned:pi:cattrs-partial-structuring-recovery:1:flashpi10"
+      ],
+      "verifier_images": [
+        "sha256:b985f2bd17e9e80bee0fa9b7c0747b2ded92d54d070b32ebfe102e8829a44076"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "happy-dom-deterministic-intersectionobserver",
+      "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:happy-dom-deterministic-intersectionobserver:0:flashpi01",
+        "pinned:pi:happy-dom-deterministic-intersectionobserver:1:flashpi11"
+      ],
+      "verifier_images": [
+        "sha256:a4df294272f2165ce894306ab1eec5284fe426ddaa66cf08bb3c4755a9f8faa2"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "ink-grid-box-layout",
+      "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:ink-grid-box-layout:0:flashpi02",
+        "pinned:pi:ink-grid-box-layout:1:flashpi12"
+      ],
+      "verifier_images": [
+        "sha256:73daa7eb11dec0d43e523434d28a66ee9d3ac063fda33d9e26183d867739dbb1"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "psd-tools-blend-range-api",
+      "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:psd-tools-blend-range-api:0:flashpi03",
+        "pinned:pi:psd-tools-blend-range-api:1:flashpi13"
+      ],
+      "verifier_images": [
+        "sha256:fbfcc5b7e68a2d8fd97688c69808049d582113368f388929d7d46ac44a592cd9"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "superjson-error-stack-serialization",
+      "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:superjson-error-stack-serialization:0:flashpi04",
+        "pinned:pi:superjson-error-stack-serialization:1:flashpi14"
+      ],
+      "verifier_images": [
+        "sha256:dcc10590630fcc927468099eb5118e4bc7170a1f12e01ca5c9404011de072444"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "textual-richlog-follow-state",
+      "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:textual-richlog-follow-state:0:flashpi05",
+        "pinned:pi:textual-richlog-follow-state:1:flashpi15"
+      ],
+      "verifier_images": [
+        "sha256:73fd3d800de9d5dae47edd9b5269e40966664b72d49d8f598964b8b91fdd0b92"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "tomlkit-toml-table-converters",
+      "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:tomlkit-toml-table-converters:0:flashpi06",
+        "pinned:pi:tomlkit-toml-table-converters:1:flashpi16"
+      ],
+      "verifier_images": [
+        "sha256:68dd891458463c9f930dcbbd59b4442065c145d66ce3b5813af82ca5ec8f4966"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "task": "true-myth-iterable-collection-combinators",
+      "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+      "passes": 2,
+      "repetitions": 2,
+      "run_ids": [
+        "pinned:pi:true-myth-iterable-collection-combinators:0:flashpi07",
+        "pinned:pi:true-myth-iterable-collection-combinators:1:flashpi17"
+      ],
+      "verifier_images": [
+        "sha256:0ecebbb45e561b37ee5d7bcbe80588427f4890fb80fffbbb73ca6b94c7cb8855"
+      ],
+      "environments": [
+        "prepared-local"
+      ]
+    }
+  ],
+  "repeat_bins": [
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "bins": [
+        {
+          "passes": 0,
+          "repetitions": 2,
+          "tasks": 0
+        },
+        {
+          "passes": 1,
+          "repetitions": 2,
+          "tasks": 2
+        },
+        {
+          "passes": 2,
+          "repetitions": 2,
+          "tasks": 6
+        }
+      ]
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "bins": [
+        {
+          "passes": 0,
+          "repetitions": 2,
+          "tasks": 0
+        },
+        {
+          "passes": 1,
+          "repetitions": 2,
+          "tasks": 3
+        },
+        {
+          "passes": 2,
+          "repetitions": 2,
+          "tasks": 5
+        }
+      ]
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "bins": [
+        {
+          "passes": 0,
+          "repetitions": 2,
+          "tasks": 0
+        },
+        {
+          "passes": 1,
+          "repetitions": 2,
+          "tasks": 4
+        },
+        {
+          "passes": 2,
+          "repetitions": 2,
+          "tasks": 4
+        }
+      ]
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "bins": [
+        {
+          "passes": 0,
+          "repetitions": 2,
+          "tasks": 0
+        },
+        {
+          "passes": 1,
+          "repetitions": 2,
+          "tasks": 1
+        },
+        {
+          "passes": 2,
+          "repetitions": 2,
+          "tasks": 7
+        }
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+      "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+      "difference_pp": 6.25,
+      "omitted": [
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+          "omitted_difference_pp": 14.285714285714286
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+          "omitted_difference_pp": 0
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+          "omitted_difference_pp": 0
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+          "omitted_difference_pp": 7.142857142857143
+        }
+      ],
+      "min_pp": 0,
+      "max_pp": 14.285714285714286
+    },
+    {
+      "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+      "right": "[\"omp\",\"omp/19.6.1\"]",
+      "difference_pp": 12.5,
+      "omitted": [
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+          "omitted_difference_pp": 14.285714285714286
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+          "omitted_difference_pp": 21.428571428571427
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+          "omitted_difference_pp": 14.285714285714286
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+          "omitted_difference_pp": 14.285714285714286
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+          "omitted_difference_pp": 14.285714285714286
+        }
+      ],
+      "min_pp": 7.142857142857143,
+      "max_pp": 21.428571428571427
+    },
+    {
+      "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+      "right": "[\"pi\",\"1.10.0\"]",
+      "difference_pp": -6.25,
+      "omitted": [
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+          "omitted_difference_pp": 0
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+          "omitted_difference_pp": 0
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"codex\",\"codex-cli 0.177.4\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+          "omitted_difference_pp": -7.142857142857143
+        }
+      ],
+      "min_pp": -14.285714285714286,
+      "max_pp": 0
+    },
+    {
+      "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+      "right": "[\"omp\",\"omp/19.6.1\"]",
+      "difference_pp": 6.25,
+      "omitted": [
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+          "omitted_difference_pp": 0
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+          "omitted_difference_pp": 7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"omp\",\"omp/19.6.1\"]",
+          "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+          "omitted_difference_pp": 7.142857142857143
+        }
+      ],
+      "min_pp": 0,
+      "max_pp": 7.142857142857143
+    },
+    {
+      "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+      "right": "[\"pi\",\"1.10.0\"]",
+      "difference_pp": -12.5,
+      "omitted": [
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+          "omitted_difference_pp": -21.428571428571427
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+          "omitted_difference_pp": -7.142857142857143
+        },
+        {
+          "left": "[\"hermes\",\"Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+          "omitted_difference_pp": -14.285714285714286
+        }
+      ],
+      "min_pp": -21.428571428571427,
+      "max_pp": -7.142857142857143
+    },
+    {
+      "left": "[\"omp\",\"omp/19.6.1\"]",
+      "right": "[\"pi\",\"1.10.0\"]",
+      "difference_pp": -18.75,
+      "omitted": [
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"cattrs-partial-structuring-recovery\",\"91df27b2a20f26c35777a92f4555438b62c06345\"]",
+          "omitted_difference_pp": -21.428571428571427
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"happy-dom-deterministic-intersectionobserver\",\"32b2a8e60eab482c023af377160bf294d6da0318\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"ink-grid-box-layout\",\"477fda7df7781406d2ba046eb48dd5391e964b72\"]",
+          "omitted_difference_pp": -21.428571428571427
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"psd-tools-blend-range-api\",\"01595992c5f4d4695251fdf58b3edb5302d3ba46\"]",
+          "omitted_difference_pp": -21.428571428571427
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"superjson-error-stack-serialization\",\"f143004734ea2dd4090e45013a07f091f5bbaee7\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"textual-richlog-follow-state\",\"a12215b791587a6d94227bd30a0e9291de932106\"]",
+          "omitted_difference_pp": -21.428571428571427
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"tomlkit-toml-table-converters\",\"962de91aaf103135f400e5108a798a59a10dc17e\"]",
+          "omitted_difference_pp": -14.285714285714286
+        },
+        {
+          "left": "[\"omp\",\"omp/19.6.1\"]",
+          "right": "[\"pi\",\"1.10.0\"]",
+          "task_key": "[\"true-myth-iterable-collection-combinators\",\"5945ad1b96e228ff716275d8a273282101152508\"]",
+          "omitted_difference_pp": -21.428571428571427
+        }
+      ],
+      "min_pp": -21.428571428571427,
+      "max_pp": -14.285714285714286
+    }
+  ],
+  "uncertainty": [
+    {
+      "harness": "codex",
+      "version": "codex-cli 0.177.4",
+      "reference_cost_mean": {
+        "estimate": 0.25633744575,
+        "lower": 0.18796239712499993,
+        "upper": 0.325974414,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "input_tokens_mean": {
+        "estimate": 14357966.375,
+        "lower": 9492344.8125,
+        "upper": 21382745.3125,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "output_tokens_mean": {
+        "estimate": 174633.5625,
+        "lower": 123407.4375,
+        "upper": 249292.5625,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      }
+    },
+    {
+      "harness": "hermes",
+      "version": "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077",
+      "reference_cost_mean": {
+        "estimate": 0.05795220075,
+        "lower": 0.049919463375,
+        "upper": 0.066615208875,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "input_tokens_mean": {
+        "estimate": 3520037.375,
+        "lower": 2550954.5,
+        "upper": 4518357.75,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "output_tokens_mean": {
+        "estimate": 56325.9375,
+        "lower": 48370.6875,
+        "upper": 63613.6875,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      }
+    },
+    {
+      "harness": "omp",
+      "version": "omp/19.6.1",
+      "reference_cost_mean": {
+        "estimate": 0.06457859287500001,
+        "lower": 0.051950749500000004,
+        "upper": 0.07685205449999999,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "input_tokens_mean": {
+        "estimate": 4062510.8125,
+        "lower": 2747854.1875,
+        "upper": 5450312.5,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "output_tokens_mean": {
+        "estimate": 69071.125,
+        "lower": 55101.875,
+        "upper": 83520.75,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      }
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "reference_cost_mean": {
+        "estimate": 0.051404329875,
+        "lower": 0.0460302945,
+        "upper": 0.057281027625,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "input_tokens_mean": {
+        "estimate": 2489649.1875,
+        "lower": 1984451.3125,
+        "upper": 2941634.3125,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      },
+      "output_tokens_mean": {
+        "estimate": 58925.125,
+        "lower": 50366.8125,
+        "upper": 68251.75,
+        "task_clusters": 8,
+        "measured": 16,
+        "missing": 0,
+        "method": "task-cluster-percentile-10000"
+      }
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "pinned:codex:cattrs-partial-structuring-recovery:0:codex001",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:cattrs-partial-structuring-recovery:1:flashcodex10",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:happy-dom-deterministic-intersectionobserver:0:flashcodex01",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:happy-dom-deterministic-intersectionobserver:1:flashcodex11",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:ink-grid-box-layout:0:flashcodex02",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:ink-grid-box-layout:1:flashcodex12",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:psd-tools-blend-range-api:0:flashcodex03",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:psd-tools-blend-range-api:1:flashcodex13",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:superjson-error-stack-serialization:0:flashcodex04",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:superjson-error-stack-serialization:1:flashcodex14",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:textual-richlog-follow-state:0:flashcodex05",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:textual-richlog-follow-state:1:flashcodex15",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:tomlkit-toml-table-converters:0:flashcodex06",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:tomlkit-toml-table-converters:1:flashcodex16",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:true-myth-iterable-collection-combinators:0:flashcodex07",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:codex:true-myth-iterable-collection-combinators:1:flashcodex17",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:cattrs-partial-structuring-recovery:0:hermes002",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:cattrs-partial-structuring-recovery:1:flashhermes10",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:happy-dom-deterministic-intersectionobserver:0:flashhermes01",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:happy-dom-deterministic-intersectionobserver:1:flashhermes11",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:ink-grid-box-layout:0:flashhermes02",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:ink-grid-box-layout:1:flashhermes12",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:psd-tools-blend-range-api:0:flashhermes03",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:psd-tools-blend-range-api:1:flashhermes13",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:superjson-error-stack-serialization:0:flashhermes04",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:superjson-error-stack-serialization:1:flashhermes14",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:textual-richlog-follow-state:0:flashhermes05",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:textual-richlog-follow-state:1:flashhermes15",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:tomlkit-toml-table-converters:0:flashhermes06",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:tomlkit-toml-table-converters:1:flashhermes16",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:true-myth-iterable-collection-combinators:0:flashhermes07",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:hermes:true-myth-iterable-collection-combinators:1:flashhermes17",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:cattrs-partial-structuring-recovery:0:omp001",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:cattrs-partial-structuring-recovery:1:flashomp10",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:happy-dom-deterministic-intersectionobserver:0:flashomp01",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:happy-dom-deterministic-intersectionobserver:1:flashomp11",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:ink-grid-box-layout:0:flashomp02",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:ink-grid-box-layout:1:flashomp12",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:psd-tools-blend-range-api:0:flashomp03",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:psd-tools-blend-range-api:1:flashomp13",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:superjson-error-stack-serialization:0:flashomp04",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:superjson-error-stack-serialization:1:flashomp14",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:textual-richlog-follow-state:0:flashomp05",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:textual-richlog-follow-state:1:flashomp15",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:tomlkit-toml-table-converters:0:flashomp06",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:tomlkit-toml-table-converters:1:flashomp16",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:true-myth-iterable-collection-combinators:0:flashomp07",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:omp:true-myth-iterable-collection-combinators:1:flashomp17",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:cattrs-partial-structuring-recovery:0:pi004",
+      "original_outcome": "verify_error",
+      "category": "verification-unknown",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:cattrs-partial-structuring-recovery:1:flashpi10",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:happy-dom-deterministic-intersectionobserver:0:flashpi01",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:happy-dom-deterministic-intersectionobserver:1:flashpi11",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:ink-grid-box-layout:0:flashpi02",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:ink-grid-box-layout:1:flashpi12",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:psd-tools-blend-range-api:0:flashpi03",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:psd-tools-blend-range-api:1:flashpi13",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:superjson-error-stack-serialization:0:flashpi04",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:superjson-error-stack-serialization:1:flashpi14",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:textual-richlog-follow-state:0:flashpi05",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:textual-richlog-follow-state:1:flashpi15",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:tomlkit-toml-table-converters:0:flashpi06",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:tomlkit-toml-table-converters:1:flashpi16",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:true-myth-iterable-collection-combinators:0:flashpi07",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    },
+    {
+      "run_id": "pinned:pi:true-myth-iterable-collection-combinators:1:flashpi17",
+      "original_outcome": "completed",
+      "category": "pass",
+      "audit_dataset": null,
+      "evidence": []
+    }
+  ],
+  "audit_coverage": null,
+  "collection": {
+    "reference_book": "deepseek-v41-1214-reference-2026-12-14",
+    "items": [
+      {
+        "run_id": "pinned:codex:cattrs-partial-structuring-recovery:0:codex001",
+        "run_sha256": "sha256:ae03917a2ab89ea4837f7ab7a241dade4e023b415b80510e05dcc67c6244e55a",
+        "events_sha256": "sha256:e39e214f0398b1ff3297edfb4bd268514fd1c48aa664a6a1555531aba5dec12f",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.33901023000000013
+      },
+      {
+        "run_id": "pinned:codex:cattrs-partial-structuring-recovery:1:flashcodex10",
+        "run_sha256": "sha256:0ee4c5bcd49f8847d658058129772e38216712e165527bb49d8d7cba6b515801",
+        "events_sha256": "sha256:7a59a1cf3d9f2558ad0cb7988759b7f5f09bb42baaba276f0c8a336d210ce9b0",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.20754486599999997
+      },
+      {
+        "run_id": "pinned:codex:happy-dom-deterministic-intersectionobserver:0:flashcodex01",
+        "run_sha256": "sha256:7c8fc0b61c0220edfbdff9f2ab7de0b2921e1a88bf14308e32e2c3f381f7a42d",
+        "events_sha256": "sha256:1fb242e836aaee3bcf6b780d6b87b5b6e876e5f6789edcd7ad0f5af8f7e80c11",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.25813966799999993
+      },
+      {
+        "run_id": "pinned:codex:happy-dom-deterministic-intersectionobserver:1:flashcodex11",
+        "run_sha256": "sha256:85a224885d5d018063a5a00a915b04961c14880d4691d6d161ad0b23ee783de0",
+        "events_sha256": "sha256:22f14ef7ea23a3f682f83d26e0993016359eba45b7da1b00866b0efd8c24c7cc",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.19643131199999994
+      },
+      {
+        "run_id": "pinned:codex:ink-grid-box-layout:0:flashcodex02",
+        "run_sha256": "sha256:b228dbb3387c09100f13a0a599b281c1850b4070b4f9ad8f93e9749434f1545c",
+        "events_sha256": "sha256:338136affbfb47dba63d9f1c35380029c983e06d38f764b282bead4c1fdf6949",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.3329173379999999
+      },
+      {
+        "run_id": "pinned:codex:ink-grid-box-layout:1:flashcodex12",
+        "run_sha256": "sha256:da4cae25f169ec521e3298f49a8b402d74c678aa0d0810740e3f476314e554d1",
+        "events_sha256": "sha256:b2bd38874b5bb8a350c70b05bc1993557e0e7de52427308b0cddde6faa22fb4c",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.33129104400000003
+      },
+      {
+        "run_id": "pinned:codex:psd-tools-blend-range-api:0:flashcodex03",
+        "run_sha256": "sha256:8ad38a600b9e5bcf98d70d40fd460b63e80b3cea6ed2abcc996e5fabdd6542aa",
+        "events_sha256": "sha256:9f258aa58b6351f8c86fbac8847042d10ea4a6b025af9b6618a4824112ee039c",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.257843562
+      },
+      {
+        "run_id": "pinned:codex:psd-tools-blend-range-api:1:flashcodex13",
+        "run_sha256": "sha256:b3ecb27a8103ae93d3864ac995ea6d60c426187a1b9024f53751f7867ede0495",
+        "events_sha256": "sha256:6b1a7dde2d205d4cf9b29cad9ef675d776bd8509fb14689b0fd5fed060e24bde",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.24024798599999989
+      },
+      {
+        "run_id": "pinned:codex:superjson-error-stack-serialization:0:flashcodex04",
+        "run_sha256": "sha256:563f335b98c10bedb4837b4bbc5b7d7fdafecbe7cb94b87b2a52446662c38d89",
+        "events_sha256": "sha256:e4531e1b04aeb94ae88da6c07f52aee134a63a5719e019c257127959a77e1869",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.11970300599999997
+      },
+      {
+        "run_id": "pinned:codex:superjson-error-stack-serialization:1:flashcodex14",
+        "run_sha256": "sha256:e92ccdfd042fbeeb12cc25c59342ac6a85f7275f844f704a6f54e388d995982f",
+        "events_sha256": "sha256:99ba8536a0eeaaaabd6fa813bcca94c6cce34cc31ff3d076300a3eaff07d5dc4",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.11083879799999999
+      },
+      {
+        "run_id": "pinned:codex:textual-richlog-follow-state:0:flashcodex05",
+        "run_sha256": "sha256:2560e2e338d8859f8df4f90e4926dde2201a1c124a8a0a8d1f746c2658e25ad6",
+        "events_sha256": "sha256:33cc315fa9e16014fa914701362e69390d0e4be5fbe7aad35d94576f53e8d133",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.2853006299999999
+      },
+      {
+        "run_id": "pinned:codex:textual-richlog-follow-state:1:flashcodex15",
+        "run_sha256": "sha256:4827ba20841534718b41ce9f0bebf84b86a79502949224c94ee58812d83c2420",
+        "events_sha256": "sha256:d054d4b85200248506e667b1351c074a45ca330c7a8bfc84ce353bcc228ddfea",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.324426612
+      },
+      {
+        "run_id": "pinned:codex:tomlkit-toml-table-converters:0:flashcodex06",
+        "run_sha256": "sha256:1ec8588883129d6f039297682f2e2ed71bf6fccd599c0fce1717cb17806a90c8",
+        "events_sha256": "sha256:fa7a3f3524be04de41b66473e670187b8a1f7c2dbe0082b6ce4324801801db83",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.2665728360000001
+      },
+      {
+        "run_id": "pinned:codex:tomlkit-toml-table-converters:1:flashcodex16",
+        "run_sha256": "sha256:ede66c7db46a37372074634c4658d3d23648cac4d77bb2b34ef38328ab06674a",
+        "events_sha256": "sha256:8ce31536af953629f46ea2b196f96ce8271bc7fddc219afd75a8eea60b763d15",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.6011919659999999
+      },
+      {
+        "run_id": "pinned:codex:true-myth-iterable-collection-combinators:0:flashcodex07",
+        "run_sha256": "sha256:0868a6c7526ca94d234625aed87b9cf7967441f72f44decc0f795a607b32fa16",
+        "events_sha256": "sha256:de93a24daa2a73731c16fe51600a78576b46517c35fd43aef418fdf8a217d818",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.095705922
+      },
+      {
+        "run_id": "pinned:codex:true-myth-iterable-collection-combinators:1:flashcodex17",
+        "run_sha256": "sha256:cde6057f9cc9d8d50941e68b35ee468f7658cf0598ebcb0a7c9c3b4093ba4fc5",
+        "events_sha256": "sha256:669576971117c79bb3a890eda998003beb9716f71ecc0ddd1a4855b24062ca8a",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.134233356
+      },
+      {
+        "run_id": "pinned:hermes:cattrs-partial-structuring-recovery:0:hermes002",
+        "run_sha256": "sha256:0e3389b5956601d968d42c25e3f8a8945a9b1fb49c9cf4601adb64a564e31335",
+        "events_sha256": "sha256:3d4f024bcafcd7c0a73f2f2fef3df57efbbeff4e080e462a8403ddc42278c5a2",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.044633706
+      },
+      {
+        "run_id": "pinned:hermes:cattrs-partial-structuring-recovery:1:flashhermes10",
+        "run_sha256": "sha256:4b0d9f6f99b6e689ac52a010a6948044373523f6ec05d7b031f82b732a9ef070",
+        "events_sha256": "sha256:fe1afe6269d14de525a07ccd321af0054987b3787c7ebd8ee5551fa5a75b036d",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.04055232600000001
+      },
+      {
+        "run_id": "pinned:hermes:happy-dom-deterministic-intersectionobserver:0:flashhermes01",
+        "run_sha256": "sha256:bf00bdc7528bfb0a431e23df00ad543f659e4eb8c2878241ee29d24261b2c0d3",
+        "events_sha256": "sha256:7bb65f74793348f1cf40b908a7a02c1ec59553606b8d04c5ccb9665566ed7211",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.06468721799999998
+      },
+      {
+        "run_id": "pinned:hermes:happy-dom-deterministic-intersectionobserver:1:flashhermes11",
+        "run_sha256": "sha256:713eb74acecb666dca5a81d7a19d46b4c34d66b2d26af3e3f0a4d359a77c3621",
+        "events_sha256": "sha256:2fd60f2ff50af6ecfd03139f7acaadfec16cbb465e6a0b5affaf3754ef0281be",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.063630228
+      },
+      {
+        "run_id": "pinned:hermes:ink-grid-box-layout:0:flashhermes02",
+        "run_sha256": "sha256:852a1003031d71da3a9b049cd1ac4ac20b2ce16ddab9b3a2ee9b9ff03a9ade88",
+        "events_sha256": "sha256:48ec939653830065e543eff03e5c3f6b4712d151054a421f2662f844cec34514",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.072438522
+      },
+      {
+        "run_id": "pinned:hermes:ink-grid-box-layout:1:flashhermes12",
+        "run_sha256": "sha256:0dc885eb7d0e9b8cd0f68549eb638cee6e1600db772dd3257fa4b2d369148730",
+        "events_sha256": "sha256:c0de0e635ac0126c11558033073d7d02bbb09f966f283a8b389a7fc5c0437083",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.085044564
+      },
+      {
+        "run_id": "pinned:hermes:psd-tools-blend-range-api:0:flashhermes03",
+        "run_sha256": "sha256:c77ed05f0c7accbffc801e4b4e0396be7dd589301f108bd87dfdf886d8d1761b",
+        "events_sha256": "sha256:d0bb32ea161ac972eccfcfbfd0c38f9bf042af1fff09c97eb5e4bd00ff154d2f",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.037917155999999994
+      },
+      {
+        "run_id": "pinned:hermes:psd-tools-blend-range-api:1:flashhermes13",
+        "run_sha256": "sha256:f376e8909f8f7f3e65cb8fa3ce692cbcbeafa466edd3dc7e62e45b3d6c524e52",
+        "events_sha256": "sha256:d1c4e7b25f770b906ea57492539a8673cb658f34b784af80bf312a6e1104dbb2",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.050060742
+      },
+      {
+        "run_id": "pinned:hermes:superjson-error-stack-serialization:0:flashhermes04",
+        "run_sha256": "sha256:3347627527b2e3d91cdf6678aab9158628795ef4eb2f5035b550fb302827b5f7",
+        "events_sha256": "sha256:e55601d1dce32bb3d8827fb3eee2ac9715403dcef58104a1ee11454861f4f3ce",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.052298316000000004
+      },
+      {
+        "run_id": "pinned:hermes:superjson-error-stack-serialization:1:flashhermes14",
+        "run_sha256": "sha256:25731e5ed0bbf799b2ff30ba3051cf36efcf6e156721202d0e0dc17e622c0bd3",
+        "events_sha256": "sha256:1532bda2e0955656a3eed9d5d8ce9fec0eae63b3280f621a7150b8060f142bed",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.036081827999999996
+      },
+      {
+        "run_id": "pinned:hermes:textual-richlog-follow-state:0:flashhermes05",
+        "run_sha256": "sha256:0ec08ad1de95ef860a3878f0add2570605965793a635db2e1a183f1c1c1b76bd",
+        "events_sha256": "sha256:7b9f1425218bffb4a0437e621c0143447c75ca13fe7ffd4032119981f5569e89",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.06775243800000003
+      },
+      {
+        "run_id": "pinned:hermes:textual-richlog-follow-state:1:flashhermes15",
+        "run_sha256": "sha256:8d3ab074e33918d9c0fa58972e2fd550ecde37d3d6374b9a203d03def7d7b7ff",
+        "events_sha256": "sha256:2f8ecbb5d9530ddf26d6cb2a095a370f4b703df64e898e4b56b21d632181d595",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.059567832000000015
+      },
+      {
+        "run_id": "pinned:hermes:tomlkit-toml-table-converters:0:flashhermes06",
+        "run_sha256": "sha256:60bf973024a6ff428dd4e1bdc6645d4f1b753ebb7b3d0d485cd60ae9d1e6b91d",
+        "events_sha256": "sha256:1c988b6c6e648fdf2cbce7a199cfb0340df98d6b2654df5d32c99f84553f7e9e",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05663686199999999
+      },
+      {
+        "run_id": "pinned:hermes:tomlkit-toml-table-converters:1:flashhermes16",
+        "run_sha256": "sha256:81e0a6d74807e95e73ca1189592002e177b5e883f2108ad5acebd6639e030baf",
+        "events_sha256": "sha256:fef7c76d6f8be4f6c87ec0173b5843b63d2fbd5bc3feeee4b6d7efb168ef1a73",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.06931215000000002
+      },
+      {
+        "run_id": "pinned:hermes:true-myth-iterable-collection-combinators:0:flashhermes07",
+        "run_sha256": "sha256:5abefb30119bf1b77efb8d6c0c8779b945e767115421db004df909c331813f58",
+        "events_sha256": "sha256:0695f0f08bba7d2c2c4c9ca949323439e7317301c2e8d35948abac915cbac626",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05153048999999999
+      },
+      {
+        "run_id": "pinned:hermes:true-myth-iterable-collection-combinators:1:flashhermes17",
+        "run_sha256": "sha256:93a86c807dcc0ffa88c6cc686152080b2b41577a3da7ffc58f3aebd25578fa7a",
+        "events_sha256": "sha256:6aa4ac831a76fa64af02bca4592f5f0682cba5fa83a79ef1be3e0abf7a3c7a01",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.075090834
+      },
+      {
+        "run_id": "pinned:omp:cattrs-partial-structuring-recovery:0:omp001",
+        "run_sha256": "sha256:a22bfd9e180c76052347f130c9f50771d08091409d95a8866a450917042a5f30",
+        "events_sha256": "sha256:c5bbbd6d9c875e61f0bb77a3f6edeaa471cec72dc59a68aa0b0f10c3f9a7d56c",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.04692976800000001
+      },
+      {
+        "run_id": "pinned:omp:cattrs-partial-structuring-recovery:1:flashomp10",
+        "run_sha256": "sha256:3691e4e5e3e9cff3d53db074ca1e195098460ac203b11882f0971965820387a9",
+        "events_sha256": "sha256:f38c0482cf60eed0405bfe02f4cd5f45feffb308142fd327c56a7dfef284b580",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.053486610000000004
+      },
+      {
+        "run_id": "pinned:omp:happy-dom-deterministic-intersectionobserver:0:flashomp01",
+        "run_sha256": "sha256:b9699098606033b84de6af2ae90fb4938ac7e456019f29509a2486567d764152",
+        "events_sha256": "sha256:df659cb0e196fdcb67d475070d24fc2ca8e42e6483f52fbca884a256d5a2ef0e",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.10883003399999999
+      },
+      {
+        "run_id": "pinned:omp:happy-dom-deterministic-intersectionobserver:1:flashomp11",
+        "run_sha256": "sha256:09addff54f26ebfec0a2d23a46f8fa738da608010a8b3c1951e4e649594592db",
+        "events_sha256": "sha256:487e10da04eba6c8b739b2416cc9252206808a34eb1f199390f7cf7af4fb21c6",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.06301133999999999
+      },
+      {
+        "run_id": "pinned:omp:ink-grid-box-layout:0:flashomp02",
+        "run_sha256": "sha256:23259ae74dabc95d25dedd69272af05f5eb7429519a9d30d92c736774d5790e1",
+        "events_sha256": "sha256:123b675c55843e28d1fde7d5ec81383525dd0630fa49f4b0d13cfa839c2bc687",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.08020476
+      },
+      {
+        "run_id": "pinned:omp:ink-grid-box-layout:1:flashomp12",
+        "run_sha256": "sha256:37dca262c628b4ea7ffb3e3d452785f2fa3921755749e9532549d84775444e09",
+        "events_sha256": "sha256:dc87e869d83d08c8bab5b46bc281f5bb30c3db57dc4eef86639f995584a13f58",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.08370852000000001
+      },
+      {
+        "run_id": "pinned:omp:psd-tools-blend-range-api:0:flashomp03",
+        "run_sha256": "sha256:c25bc7605feb4510d999f1e0abb4d356330258ae2b541fd077171f30c22eb5df",
+        "events_sha256": "sha256:3ac7acf5132a756ec0c5dc5b9b7c9005bd1a14b7f02d0225981a96acb36f8750",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.038139551999999986
+      },
+      {
+        "run_id": "pinned:omp:psd-tools-blend-range-api:1:flashomp13",
+        "run_sha256": "sha256:d900b9f77a854808daf6ba61bea324aafcb1731d5619c5b466dab36695d59e05",
+        "events_sha256": "sha256:712cd2d29629b20aca960cc5a9944d571a2e1bfcf6e439a1310b57029fb45b09",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.032913552
+      },
+      {
+        "run_id": "pinned:omp:superjson-error-stack-serialization:0:flashomp04",
+        "run_sha256": "sha256:c66146b5bcb704980cf244b7f6c3a906cc1f5f6b5eaaf4ccc368ca16f038f734",
+        "events_sha256": "sha256:1d53bd86e2e04090d3df4abf1e91f846e52e9ddcf569f8393834c932c98b9fdc",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.047670996
+      },
+      {
+        "run_id": "pinned:omp:superjson-error-stack-serialization:1:flashomp14",
+        "run_sha256": "sha256:8817fbea031681cfba3d97e50f321ebcd618e1ea1b0e49f91db854932eda2900",
+        "events_sha256": "sha256:fb786577e9f73f01d17696012d0343d6a59758c29f0105be3f51fc59d9126788",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.046453127999999996
+      },
+      {
+        "run_id": "pinned:omp:textual-richlog-follow-state:0:flashomp05",
+        "run_sha256": "sha256:6662678ab6f431f8161f55f589942c453683a7e14e7c74d2a5b2ba20b97ac029",
+        "events_sha256": "sha256:7ad7397fc0bbf26dcb96e17e42ad6cd003a3ca2427b98c6f66e76b59ce868361",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.06715087800000004
+      },
+      {
+        "run_id": "pinned:omp:textual-richlog-follow-state:1:flashomp15",
+        "run_sha256": "sha256:71f7ded684aa1a4ce5724017ba438c61ab0c15114a1f979dcd9e3ec3ff926af1",
+        "events_sha256": "sha256:fb464f3ddd0606ae14ee7661773a98e5b5d6823fbaf87359a4388f7c8b6de8ae",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.057457356
+      },
+      {
+        "run_id": "pinned:omp:tomlkit-toml-table-converters:0:flashomp06",
+        "run_sha256": "sha256:4c4618aafd8b5710fc1ea26d18174c20e996bff2b9ac741f031c1ce9aaf0d649",
+        "events_sha256": "sha256:2be30cb30c051afe190b88b06b7f3f4ccfc534ba04e4e7e20456afbd5d45dcdb",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.09468969600000002
+      },
+      {
+        "run_id": "pinned:omp:tomlkit-toml-table-converters:1:flashomp16",
+        "run_sha256": "sha256:5fb0a21553108d0c2fa9fb2313fca08099d068916eed6a4743a8d611a19a4a0d",
+        "events_sha256": "sha256:b3896e84ef1b78433f9c54301ce59b49633749cbe5983a159406540839197b69",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.08072684999999998
+      },
+      {
+        "run_id": "pinned:omp:true-myth-iterable-collection-combinators:0:flashomp07",
+        "run_sha256": "sha256:aa770ca9ee6aab83ed408a622f82700df815473820e2ac208507b634c08f8410",
+        "events_sha256": "sha256:bbd14fbabe789ab3838946d1a270b4872dd4654f63f265317db68607bd52554c",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.08183745600000002
+      },
+      {
+        "run_id": "pinned:omp:true-myth-iterable-collection-combinators:1:flashomp17",
+        "run_sha256": "sha256:0619d0537eb55af33407385f04aec7c6d72b44aaafb82f6d50500f8c597887c7",
+        "events_sha256": "sha256:d19455adfe098388d18f6cd404c0b69fe4fd9304e2c4b4658ea57906e3a9bca2",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05004698999999999
+      },
+      {
+        "run_id": "pinned:pi:cattrs-partial-structuring-recovery:0:pi004",
+        "run_sha256": "sha256:5d13e4e3129364560ac953873b84fa481a1dc186ccba48c1603124928283c903",
+        "events_sha256": "sha256:29b1b79708c3eb559c946210b956a7f9e491d5ca5d692912faa4be286b45bbf0",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.054579990000000016
+      },
+      {
+        "run_id": "pinned:pi:cattrs-partial-structuring-recovery:1:flashpi10",
+        "run_sha256": "sha256:cfdfadcfb543f0602d3dcca6b827d8cf012c5eef6979c5bf1f9e94a4a25d9bb1",
+        "events_sha256": "sha256:9d53e539fd3b076fce4a7c265d5626e07efa75208fb405786374d253680a3fb1",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.03893513999999998
+      },
+      {
+        "run_id": "pinned:pi:happy-dom-deterministic-intersectionobserver:0:flashpi01",
+        "run_sha256": "sha256:cb6a40529fb5bb51dd0b388ec9c301d8a2ddaec538484e7ad9531b7760dc1f4b",
+        "events_sha256": "sha256:cfedd2180d716802787a2bdefa4c8e73f8cd5575bf491ea86f67e8fc6df385b6",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.040837854
+      },
+      {
+        "run_id": "pinned:pi:happy-dom-deterministic-intersectionobserver:1:flashpi11",
+        "run_sha256": "sha256:6d535834cd6e59d57c9bf4cb32fc552ff7c57e5f06cf2a732a2b2e59d133326b",
+        "events_sha256": "sha256:0fbcb6956edd234ca231fb310b8bd3fd9044a9bb6d70fc4729541366da168eb9",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05532486000000001
+      },
+      {
+        "run_id": "pinned:pi:ink-grid-box-layout:0:flashpi02",
+        "run_sha256": "sha256:1607e289e91c7a5eefadd95e7afc20cb8e3c30e0c4da5e7c900eb253fc474c69",
+        "events_sha256": "sha256:621838d3aadb67a81cb7152a837be909974718407d728f7d89f4ef893df27cf7",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05286881400000001
+      },
+      {
+        "run_id": "pinned:pi:ink-grid-box-layout:1:flashpi12",
+        "run_sha256": "sha256:022f17b4971622bcbf897e15c082104c2ce6afed1773b2ee2ccd80c0fdb0bc4d",
+        "events_sha256": "sha256:8faa0759bf52f2c369e043e0b65bdc9c54cf5fd542ddb02d309346a33f819686",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.064840824
+      },
+      {
+        "run_id": "pinned:pi:psd-tools-blend-range-api:0:flashpi03",
+        "run_sha256": "sha256:b2fa028bd7370aabcf3f8d0ca069e60d02baa0b47ae25fd9aed87da5823b6acc",
+        "events_sha256": "sha256:dc8d11f77478cc992542a7d6379fe9d5e171df60f5c42ef10531b805ff309316",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.032073606000000005
+      },
+      {
+        "run_id": "pinned:pi:psd-tools-blend-range-api:1:flashpi13",
+        "run_sha256": "sha256:353d6074e080448ba22407261417f34e8b669d94343077c78666b8dd20165239",
+        "events_sha256": "sha256:36e384a048ade9318b2cde33e33c65e979d4b4fd2797e17dd0f6941aa218ecb5",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.046311029999999996
+      },
+      {
+        "run_id": "pinned:pi:superjson-error-stack-serialization:0:flashpi04",
+        "run_sha256": "sha256:baae26edd21d386b91ab2ac38212bba1c534616d0a92abb9a3a60b0142a5928a",
+        "events_sha256": "sha256:cc20331f62a9206c21d1aedc0fa324e749ccf08617e62c906e78e36ee0dddbc9",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.054612012
+      },
+      {
+        "run_id": "pinned:pi:superjson-error-stack-serialization:1:flashpi14",
+        "run_sha256": "sha256:37f9025fe85a8fb7e1bb17fd714e2d9b2428dbbaf25d652c01a64ec16b447bc1",
+        "events_sha256": "sha256:fb4e88fe82a8e420163569c191683e7c26bbad707128bb33cbc3ca5d94b3be37",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.037251174000000005
+      },
+      {
+        "run_id": "pinned:pi:textual-richlog-follow-state:0:flashpi05",
+        "run_sha256": "sha256:a3101509496941686eaf10550dae23e0fea772ebdaf8fc41a775721bb07617de",
+        "events_sha256": "sha256:0d7bc31fbf0fe78940d4d3a4dc8243d7698f22fe3117aac4903d71b1b9e842cd",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05178546599999999
+      },
+      {
+        "run_id": "pinned:pi:textual-richlog-follow-state:1:flashpi15",
+        "run_sha256": "sha256:d89c7582323b567941a0b415936d5a4ee968e705de8941ea29dea9593a56e5f8",
+        "events_sha256": "sha256:158629d0f21d505d262ea84e2e47416c30324111ece9de09916591fd341aff7e",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.05770673999999999
+      },
+      {
+        "run_id": "pinned:pi:tomlkit-toml-table-converters:0:flashpi06",
+        "run_sha256": "sha256:787ab4c33a16b91c2b56045e37ff0aba17848192228c4466f8f21af7f02c825b",
+        "events_sha256": "sha256:b93abe37a8faa3b7407e5ac5ae1fd4536a6adf360df2896d5ad1f9d7fdba6b27",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.06069812999999999
+      },
+      {
+        "run_id": "pinned:pi:tomlkit-toml-table-converters:1:flashpi16",
+        "run_sha256": "sha256:327058f06f38ee91f3839b9ea8e497452150abc10aaa499652f91bbacd68f2dd",
+        "events_sha256": "sha256:6e6f021b94710706039707baedf945085b9ddceef6659fc2c9e723e6410c2833",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.07418966999999999
+      },
+      {
+        "run_id": "pinned:pi:true-myth-iterable-collection-combinators:0:flashpi07",
+        "run_sha256": "sha256:ff25d59c2cb8e65b3f60ca46b3c237a12d8fc22c1abcac9d7e1060dd49453d36",
+        "events_sha256": "sha256:b7f59b852a3f52a3735cc0cab686ea73312f6f4fa523314ffb967cdcf4b08c0a",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.052905258000000004
+      },
+      {
+        "run_id": "pinned:pi:true-myth-iterable-collection-combinators:1:flashpi17",
+        "run_sha256": "sha256:d632cd9ec127a2186ee8f1401c8438cd6ef15e7b8207d0d39fed44c86b73b617",
+        "events_sha256": "sha256:43f94a7641cbb21f642ef6e7134d3c7e8fb35b02a4dec0cdf7e7c1b434a7d2f1",
+        "class": "selected",
+        "source_dataset": "linux-results-2026-12-14",
+        "cost_status": "complete",
+        "known_reference_usd": 0.047548709999999994
+      }
+    ],
+    "selected_count": 64,
+    "superseded_count": 0,
+    "interrupted_count": 0,
+    "known_reference_usd": 6.8843611079999985,
+    "missing_cost_count": 0,
+    "complete_total_usd": null,
+    "historical_excluded_scope": "unknown",
+    "historical_excluded_count": null,
+    "historical_excluded_cost_usd": null
+  }
+}

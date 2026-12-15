@@ -7,7 +7,7 @@ import { register } from "node:module";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pointer = JSON.parse(readFileSync(join(root, "evidence/current-campaign.json"), "utf8"));
-if (pointer.schema_version === 2 && pointer.kind === "five-cli-1017-descriptive-snapshot") {
+if (pointer.schema_version === 3 || (pointer.schema_version === 2 && pointer.kind === "five-cli-1017-descriptive-snapshot")) {
   register("./ts-source-loader.mjs", import.meta.url);
   const { buildPublishedSite } = await import("../packages/report/src/current-report.ts");
   buildPublishedSite(root, join(root, "_site"));

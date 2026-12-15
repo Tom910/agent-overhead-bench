@@ -1,3 +1,5 @@
+import { FLASH_DATASET, loadFlash } from "./flash-snapshot.js";
+import { publishFlash } from "./flash-publication.js";
 import { publish1017Snapshot } from "./current-1017-publication.js";
 import { loadValidated1017Snapshot, SNAPSHOT_DATASET, type SnapshotFacts } from "./current-1017-snapshot.js";
 import { renderCampaignResultsSite } from "./results-site.js";
@@ -42,6 +44,7 @@ export type CurrentCampaign = ValidatedCampaign & { publication: { exported: str
 export function loadValidatedCurrentCampaign(root: string, diagnosticsMode: "stored" | "derive" = "stored"): CurrentCampaign {
   requireValid(diagnosticsMode === "stored" || diagnosticsMode === "derive", "invalid diagnostics loading mode");
   const pointer = json(join(root, "evidence/current-campaign.json"));
+  if (pointer.schema_version === 3 || pointer.dataset === FLASH_DATASET) return loadFlash(root, pointer, diagnosticsMode);
   if (pointer.schema_version !== undefined || pointer.dataset === SNAPSHOT_DATASET) return loadValidated1017Snapshot(root, pointer, diagnosticsMode);
   requireValid(typeof pointer.dataset === "string" && DATASET.test(pointer.dataset), "invalid dataset pointer");
   const dir = join(root, "evidence", pointer.dataset);
@@ -185,6 +188,7 @@ export function loadValidatedCurrentCampaign(root: string, diagnosticsMode: "sto
 /** One canonical source drives current presentation; check never writes. */
 export function publishCurrentCampaign(root: string, check = false): void {
   const campaign = loadValidatedCurrentCampaign(root, "derive");
+  if (campaign.dataset === FLASH_DATASET) return publishFlash(root, campaign, check);
   if (campaign.publication.snapshot) return publish1017Snapshot(root, campaign, check);
   const { analysis: data, evidence } = campaign;
   const { exported, replacementNote, collectionNote, provenance, artifacts, evidenceHashes } = campaign.publication;

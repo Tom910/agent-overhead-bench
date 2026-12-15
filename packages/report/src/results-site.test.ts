@@ -153,3 +153,12 @@ it("does not pool task revisions or CLI versions in the primary views and confid
   expect(Object.keys(site.views[0]!.confidenceByBaseline)).toEqual(['["same-cli","v1"]', '["same-cli","v2"]']);
   expect(site.views[1]!.task).toContain("base-a");
 });
+
+it("reconciles mean phase durations without omitting runs with missing timing", () => {
+  const input = structuredClone(data);
+  const row = buildSiteData(input).views[0]!.rows[0]!;
+  const t = row.meanTimes!;
+  expect(t.startup + t.model + t.other).toBeCloseTo(t.total, 5);
+  input.attempts.find(a => a.harness === row.harness)!.timing = null;
+  expect(buildSiteData(input).views[0]!.rows[0]!.meanTimes).toBeNull();
+});

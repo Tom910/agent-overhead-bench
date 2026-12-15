@@ -1,0 +1,101 @@
+import { ConfigError } from "@aob/contracts";
+import { lstatSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { replayAnalysis } from "./analysis-replay.js";
+import type { AnalysisExport } from "./analysis.js";
+import { buildCollectionLedger } from "./collection-ledger.js";
+import { comparisonGroups, referenceCost } from "./comparison-overview.js";
+import { snapshotHash, snapshotJson } from "./current-1017-snapshot.js";
+import type { CurrentCampaign } from "./current-campaign.js";
+import { MODEL_1214, REFERENCE_1214_BOOK } from "./reference-pricing.js";
+import { buildValidityDiagnostics } from "./validity-diagnostics.js";
+
+export const FLASH_DATASET = "linux-results-2026-12-14";
+const versions = new Map([
+  ["codex", "codex-cli 0.177.4"], ["pi", "1.10.0"], ["omp", "omp/19.6.1"],
+  ["hermes", "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077"],
+]);
+const approved = {
+  "analysis.json": "sha256:d98bbb2a77a38919d96cf06c53de2dd891185778417dd1e8de51b2952cba339f",
+  "summary.json": "sha256:0f0e3c981a1383f3f9b22ce27dbc18f5f8a90874fd0a14a9e1c858b513ee0115",
+};
+type Slot = { run_id: string; harness: string; version: string; task: string; rep: number; outcome: string;
+  run_sha256: string; events_sha256: string; native_sha256: string; reward: number; requests: number;
+  verifier: string; agent_image: string; base: string; cost: number; host: string; price_book: string };
+type Summary = { slots: Slot[]; as_of: string; official_release: boolean; model: string; regime: string; price_book: string;
+  lineage: { manifest_sha256: string; repository: string; revision: string; source_adapter: string; source_dataset: string;
+    review: { source_reviewed: boolean; reference_results_verified: boolean; maintainer_signed_off: boolean;
+      calibration_complete: boolean; reviewed_task_ids: string[] } } };
+
+function check(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new ConfigError("Flash 1214 snapshot: " + message);
+}
+export function checkFlashSlots(data: AnalysisExport, summary: Summary) {
+  const { lineage, slots } = summary, review = lineage.review;
+  check(summary.official_release === false && summary.model === MODEL_1214 && summary.regime === "extended" &&
+    summary.price_book === REFERENCE_1214_BOOK && Number.isFinite(Date.parse(summary.as_of)), "scope differs");
+  check(lineage.source_adapter === "deepswe" && lineage.source_dataset === "swe-bench-ultra" &&
+    lineage.manifest_sha256 === "sha256:4ba4943022740479afb1479980c84fe943af232cc1788c95bb0864e47aefbc6b" &&
+    review.source_reviewed && review.reference_results_verified && review.maintainer_signed_off && review.calibration_complete,
+    "source qualification missing");
+  const groups = comparisonGroups(data), group = groups[0];
+  check(groups.length === 1 && group?.rates && group.reference_book === REFERENCE_1214_BOOK, "mixed population or reference price");
+  const byId = new Map(slots.map(s => [s.run_id, s]));
+  const pending = new Set(review.reviewed_task_ids.flatMap(task =>
+    [...versions.keys()].flatMap(tool => [0, 1].map(rep => JSON.stringify([task, tool, rep])))));
+  check(pending.size === 64 && byId.size === 64 && slots.length === 64 && data.attempts.length === 64, "incomplete matrix");
+  const tasks = new Map<string, string>(), images = new Map<string, string>();
+  for (const a of data.attempts) {
+    const s = byId.get(a.run_id);
+    check(s && pending.delete(JSON.stringify([a.task, a.harness, a.rep])) && a.harness === s.harness &&
+      a.version === versions.get(a.harness) && a.version === s.version && a.task === s.task && a.rep === s.rep, "slot mismatch");
+    check(a.condition === "pinned" && a.host.os === "linux" && a.host.os === s.host && a.model === MODEL_1214 &&
+      a.price_book === summary.price_book && s.price_book === a.price_book && a.configuration === null &&
+      a.regime === summary.regime && a.routing?.only_provider === "deepseek" && a.routing.allow_fallbacks === false &&
+      a.source.repository === lineage.repository && a.source.revision === lineage.revision, "run conditions differ");
+    check(s.run_sha256 === a.hashes.run && s.events_sha256 === a.hashes.events && s.verifier === a.verifier_image &&
+      s.base === a.task_base_revision && s.outcome === a.outcome && /^sha256:[a-f0-9]{64}$/.test(s.native_sha256) &&
+      ((s.reward === 1 && a.outcome === "completed") || (s.reward === 0 && a.outcome === "verify_error")), "native grade binding differs");
+    const task = JSON.stringify([s.base, s.verifier]), key = JSON.stringify([a.harness, a.task]);
+    check((tasks.get(a.task) ?? task) === task && (images.get(key) ?? s.agent_image) === s.agent_image, "image or revision drift");
+    tasks.set(a.task, task);
+    images.set(key, s.agent_image);
+    const cost = referenceCost(a, group.rates);
+    check(a.timing && cost !== null && a.cost_usd !== null && Math.abs(cost - s.cost) < 1e-9 &&
+      Math.abs(cost - a.cost_usd) < 1e-9 && s.requests === a.request_summary.n_success, "cost, requests or timing differ");
+  }
+  return group;
+}
+
+export function readFlashFile(dir: string, name: string): Buffer {
+  const path = join(dir, name), stat = lstatSync(path);
+  check(stat.isFile() && stat.size < 32 * 1024 * 1024, "invalid file " + name);
+  return readFileSync(path);
+}
+export function loadFlash(root: string, pointer: Record<string, unknown>, mode: "stored" | "derive"): CurrentCampaign {
+  try {
+    check(pointer.schema_version === 3 && pointer.dataset === FLASH_DATASET &&
+      pointer.kind === "flash-1214-descriptive-snapshot" && Object.keys(pointer).length === 3, "invalid pointer");
+    const dir = join(root, "evidence", FLASH_DATASET);
+    check(lstatSync(dir).isDirectory(), "invalid directory");
+    function source(name: keyof typeof approved) {
+      const bytes = readFlashFile(dir, name);
+      check(snapshotHash(bytes) === approved[name], "source hash differs for " + name);
+      return JSON.parse(bytes.toString());
+    }
+    const analysis = replayAnalysis(source("analysis.json")), summary: Summary = source("summary.json");
+    const group = checkFlashSlots(analysis, summary), analysis_sha256 = approved["analysis.json"];
+    const collection = buildCollectionLedger({ selected: analysis.attempts, superseded: [], interrupted: [],
+      selected_dataset: FLASH_DATASET, prior_dataset: null, rates: group.rates });
+    const diagnostics = buildValidityDiagnostics({ dataset: FLASH_DATASET, analysis_sha256, attempts: analysis.attempts,
+      population_key: group.key, rates: group.rates, audit: null, audit_dataset: null, collection });
+    if (mode === "stored") check(readFlashFile(dir, "diagnostics.json").toString() === snapshotJson(diagnostics), "stale diagnostics");
+    return { dataset: FLASH_DATASET, analysis_sha256, analysis, diagnostics, groups: [group],
+      evidence: { audit: null, audit_dataset: null, conditions: null, conditions_dataset: null },
+      publication: { exported: summary.as_of, replacementNote: "", collectionNote: "", provenance: {},
+        artifacts: { ...approved }, evidenceHashes: {} } };
+  } catch (error) {
+    if (error instanceof ConfigError) throw error;
+    throw new ConfigError("Cannot load Flash 1214 snapshot");
+  }
+}

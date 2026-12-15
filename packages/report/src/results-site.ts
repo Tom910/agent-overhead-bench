@@ -27,6 +27,12 @@ function passEstimate(harness: string, version: string, attempts: AnalysisExport
   const passed = known.filter(a => estimates.get(a.run_id)).length;
   return { passed, total: runs.length, rate: passed / runs.length * 100 };
 }
+function meanTimes(attempts: AnalysisExport["attempts"]) {
+  if (!attempts.length || attempts.some(a => !a.timing || a.timing.unreconciled)) return null;
+  const mean = (key: "startup" | "model_time" | "non_model_time" | "end_to_end") =>
+    attempts.reduce((sum, a) => sum + a.timing![key], 0) / attempts.length;
+  return { startup: mean("startup"), model: mean("model_time"), other: mean("non_model_time"), total: mean("end_to_end") };
+}
 export function buildSiteData(data: AnalysisExport, validatedGroup?: ComparisonGroup, estimates?: ReadonlyMap<string, boolean>) {
   const groups = validatedGroup ? [validatedGroup] : comparisonGroups(data);
   if (groups.length !== 1) throw new ConfigError("Results site requires one comparable campaign");
@@ -43,6 +49,7 @@ export function buildSiteData(data: AnalysisExport, validatedGroup?: ComparisonG
     const labels = new Map(rows.map(row => [rowIdentity(row), rowLabel(row)]));
     const confidenceByBaseline = Object.fromEntries(rows.map(row => [rowIdentity(row), confidenceRows(confidence, rowIdentity(row)).map(r => ({ ...r, label: labels.get(r.harness)! }))]));
     return { id, task, confidence, confidenceByBaseline, total: benchmarkTotalNote(attempts, group.rates), rows: rows.map((row, index) => ({ ...shownRows[index]!, id: rowIdentity(row), label: rowLabel(row),
+      meanTimes: meanTimes(attempts.filter(a => rowIdentity(a) === rowIdentity(row))),
       time: distribution(attempts.filter(a => rowIdentity(a) === rowIdentity(row)).map(a => a.timing?.end_to_end ?? null)),
       recorded: { passes: row.passes, pass_rate: row.pass_rate, pass_score: relativeMetricScore(row, rows, "pass") },
       pass_estimate: passEstimate(row.harness, row.version, attempts, estimates),
@@ -140,7 +147,14 @@ function renderResultsMarkup(input: { dataset: string; exported: string; site: R
 ${active ? `<div id="decision-audit">${active.audit}</div>` : evidence.audit ? `<p class="audit-inline">Original campaign verification · <a href="#verification-audit">Separate audit: ${evidence.audit.changes.length} Textual false negatives</a></p>` : ""}
 
 <div class="chart-card" id="chart-card" hidden><div class="chart-heading"><div><h2>Pass rate vs. <span id="axis-name">cost</span></h2><p><span id="axis-help">Higher means more passes. Further left means lower cost.</span></p></div><label>Horizontal axis<select id="chart-metric"><option value="cost">Cost per task</option><option value="time">Median agent time</option><option value="benchmark">Total cost</option></select></label></div><div class="chart-layout"><div id="chart" class="chart" aria-label="Pass rate versus reference cost"></div><div class="inspector"><div id="board"></div><div id="chart-detail" class="chart-detail" aria-live="polite"><span class="eyebrow">EXPLORE THE PLOT</span><h3>Cost meets outcome.</h3><p>Select a point to see its pass rate, cost and distance from the observed best.</p><p class="muted">Up = more passes<br>Left = lower cost</p></div></div></div><div class="legend" id="legend"></div></div>
-${context ? `<div class="audit-inline" role="note">${context.noticeHtml}</div>` : ""}<div class="table-card"><div class="table-heading"><p><strong>Best = 100%</strong> for each metric · no combined score</p><label class="mobile-sort">Sort by<select id="mobile-sort"><option value="harness">Harness name</option>${metrics.map(m => `<option value="${m.key}">${m.label}</option>`).join("")}</select></label><span class="desktop-sort-hint">Select a column to sort ↕</span></div><div class="table-scroll"><table id="results-table"><caption class="sr-only">Harness measurements for the selected task scope. Relative scores compare all ${harnessCount} harnesses.</caption><thead><tr><th scope="col" aria-sort="ascending"><button data-sort="harness">Harness <span aria-hidden="true">↕</span></button></th>${metrics.map(m => `<th scope="col" aria-sort="none"><button data-sort="${m.key}">${m.label} <span aria-hidden="true">↕</span><small>${m.direction}</small></button></th>`).join("")}</tr></thead><tbody id="results-body">${staticRows}</tbody></table></div><div class="table-footer"><p id="total-note">${escape(all.total)}</p><p>Cache and tokens: medians per run. Input includes cached tokens. K = 1,000 · M = 1,000,000.</p>${context?.tableNoteHtml ?? ""}</div></div>
+${context ? `<div class="audit-inline" role="note">${context.noticeHtml}</div>` : ""}
+<section id="breakdown" hidden aria-labelledby="breakdown-title">
+<h2 id="breakdown-title">Where the time went</h2>
+<p>Mean time per run, including failures. Overlapping requests count once. Other time includes tools and CLI work.</p>
+<div class="phase-key"><span>Startup</span><span>Model requests</span><span>Other time</span></div>
+<div id="time-bars"></div>
+</section>
+<div class="table-card"><div class="table-heading"><p><strong>Best = 100%</strong> for each metric · no combined score</p><label class="mobile-sort">Sort by<select id="mobile-sort"><option value="harness">Harness name</option>${metrics.map(m => `<option value="${m.key}">${m.label}</option>`).join("")}</select></label><span class="desktop-sort-hint">Select a column to sort ↕</span></div><div class="table-scroll"><table id="results-table"><caption class="sr-only">Harness measurements for the selected task scope. Relative scores compare all ${harnessCount} harnesses.</caption><thead><tr><th scope="col" aria-sort="ascending"><button data-sort="harness">Harness <span aria-hidden="true">↕</span></button></th>${metrics.map(m => `<th scope="col" aria-sort="none"><button data-sort="${m.key}">${m.label} <span aria-hidden="true">↕</span><small>${m.direction}</small></button></th>`).join("")}</tr></thead><tbody id="results-body">${staticRows}</tbody></table></div><div class="table-footer"><p id="total-note">${escape(all.total)}</p><p>Cache and tokens: medians per run. Input includes cached tokens. K = 1,000 · M = 1,000,000.</p>${context?.tableNoteHtml ?? ""}</div></div>
 <noscript><p class="scope-note">The full-campaign table is available above. Enable JavaScript for sorting, task filters and the interactive chart.</p></noscript>
 <div class="metric-notes"><p><strong>Average cost / task</strong>Average each task’s runs, then average across the selected tasks.</p><p><strong>Whole benchmark</strong>Sum all selected runs per harness, including verification failures.</p><p><strong>Relative to best</strong>Higher pass/cache rates and lower costs/token counts score higher. No combined score.</p></div>
 </section>

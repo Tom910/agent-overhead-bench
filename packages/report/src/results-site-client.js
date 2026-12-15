@@ -84,6 +84,18 @@
     else { selected = null; $("chart-detail").innerHTML = '<span class="eyebrow">EXPLORE THE PLOT</span><h3>Cost meets outcome.</h3><p>Select a point to inspect its measurements.</p><p class="muted">Up = more passes<br>Left = lower cost</p>'; }
     if (!eligible.length) $("chart-detail").innerHTML = '<h3>No complete measurements for this axis</h3>';
   }
+  function renderTimes(rows) {
+    const max = Math.max(1, ...current().rows.map(r => r.meanTimes?.total ?? 0));
+    const seconds = ms => (ms / 1000).toFixed(1) + "s";
+    $("breakdown").hidden = false;
+    $("time-bars").innerHTML = rows.map(row => {
+      const t = row.meanTimes;
+      const name = `<strong>${esc(shortName(row))}</strong>`;
+      if (!t) return `<div class="time-row">${name}<span>Incomplete timing</span></div>`;
+      const bar = [t.startup, t.model, t.other].map(ms => `<i style="width:${100 * ms / max}%"></i>`).join("");
+      return `<div class="time-row">${name}<div><div class="phase-track" aria-hidden="true">${bar}</div><small>Startup ${seconds(t.startup)} · Model ${seconds(t.model)} · Other ${seconds(t.other)}</small></div><b>${(t.total / 60000).toFixed(1)} min</b></div>`;
+    }).join("");
+  }
   function renderConfidence() {
     const view = current(), baseline = $("confidence-baseline").value;
     const rows = view.confidenceByBaseline[baseline].map(r => ({ ...r, id: r.harness })).filter(r => visible.has(r.id));
@@ -123,6 +135,7 @@
     $("total-note").textContent = view.total + (visible.size < harnesses.length ? " Total includes hidden harnesses." : "");
     document.querySelectorAll("[data-sort]").forEach(button => { button.parentElement.setAttribute("aria-sort",button.dataset.sort === sort ? ascending ? "ascending" : "descending" : "none"); button.querySelector("span").textContent = button.dataset.sort === sort ? ascending ? "↑" : "↓" : "↕"; });
     renderChart(rows);
+    renderTimes(rows);
     renderConfidence();
     renderDecision();
     document.querySelectorAll(".harness-toggle").forEach(button => { const active = visible.has(button.dataset.harness); button.setAttribute("aria-pressed",String(active)); button.disabled = active && visible.size === 1; });

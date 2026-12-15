@@ -1,0 +1,46 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { expect, it } from "vitest";
+import { checkFlashSlots, FLASH_DATASET } from "./flash-snapshot.js";
+import { referenceBookForAttempts, MODEL_1214, REFERENCE_1214_BOOK, referencePricing } from "./reference-pricing.js";
+import { loadValidatedCurrentCampaign } from "./current-campaign.js";
+import { loadPublishedReport } from "./current-report.js";
+import { replayAnalysis } from "./analysis-replay.js";
+
+const source = new URL(`../../../evidence/${FLASH_DATASET}/`, import.meta.url);
+const read = (name: string) => JSON.parse(readFileSync(new URL(name, source), "utf8"));
+it("reconciles all native rewards, request counts and exact prices", () => {
+  const analysis = replayAnalysis(read("analysis.json"));
+  const group = checkFlashSlots(analysis, read("summary.json"));
+  expect(group.reference_book).toBe(REFERENCE_1214_BOOK);
+  expect(analysis.attempts.filter(a => a.outcome === "completed")).toHaveLength(54);
+  expect(analysis.attempts.reduce((sum,a) => sum + a.cost_usd!, 0)).toBeCloseTo(6.884361108, 8);
+  expect(referencePricing(MODEL_1214 + ":free")).toBeNull();
+  expect(() => referenceBookForAttempts(analysis.attempts, { ...group.rates!, input: 0 })).toThrow(/1214/);
+});
+it.each(["missing", "reward", "cost", "requests", "review", "hash", "image"])("rejects changed %s", change => {
+  const summary = read("summary.json"), first = summary.slots[0];
+  if (change === "missing") summary.slots.pop();
+  if (change === "reward") first.reward = 1 - first.reward;
+  if (change === "cost") first.cost += 0.01;
+  if (change === "requests") first.requests++;
+  if (change === "review") summary.lineage.review.maintainer_signed_off = false;
+  if (change === "hash") first.events_sha256 = first.run_sha256;
+  if (change === "image") first.agent_image = first.verifier;
+  expect(() => checkFlashSlots(replayAnalysis(read("analysis.json")), summary)).toThrow(/1214/);
+});
+it("rejects stale views and changes to the approved raw inputs", () => {
+  const root = mkdtempSync(join(tmpdir(), "aob-flash-")), dir = join(root, "evidence", FLASH_DATASET);
+  try {
+    cpSync(source, dir, { recursive: true });
+    writeFileSync(join(root, "evidence/current-campaign.json"), JSON.stringify({
+      schema_version: 3, kind: "flash-1214-descriptive-snapshot", dataset: FLASH_DATASET }));
+    expect(loadValidatedCurrentCampaign(root).diagnostics.collection.selected_count).toBe(64);
+    expect(loadPublishedReport(root).panels[0]!.views[0]!.rows).toHaveLength(4);
+    writeFileSync(join(dir, "report.json"), "{}");
+    expect(() => loadPublishedReport(root)).toThrow(/Stale/);
+    writeFileSync(join(dir, "analysis.json"), "{}");
+    expect(() => loadValidatedCurrentCampaign(root, "derive")).toThrow(/hash/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

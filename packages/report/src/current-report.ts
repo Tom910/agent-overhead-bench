@@ -1,3 +1,5 @@
+import { FLASH_DATASET } from "./flash-snapshot.js";
+import { flashBundle } from "./flash-publication.js";
 import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { ConfigError } from "@aob/contracts";
@@ -19,6 +21,10 @@ export function loadPublishedReport(root: string): PublishedReport {
 function loadReportBundle(root: string) {
   try {
     const campaign = loadValidatedCurrentCampaign(root, "derive");
+    if (campaign.dataset === FLASH_DATASET) {
+      const { report, outputs } = flashBundle(root, campaign);
+      return { report, campaign, generated: outputs };
+    }
     if (!campaign.publication.snapshot) throw new ConfigError("published report is not available for this source profile");
     const dir = join(root, "evidence", campaign.dataset), path = join(dir, REPORT_FILE);
     const info = lstatSync(path);
@@ -51,6 +57,11 @@ export function buildPublishedSite(root: string, output: string): void {
   rmSync(target, { recursive: true, force: true }); mkdirSync(join(target, "data"), { recursive: true });
   const dir = join(root, "evidence", report.dataset);
   writeFileSync(join(target, "index.html"), renderPublishedReport(report));
+  if (campaign.dataset === FLASH_DATASET) {
+    writeFileSync(join(target, "report.html"), generated.get("report.html")!);
+    for (const [name, data] of generated) writeFileSync(join(target, "data", name), data);
+    return;
+  }
   const originalDetailed = renderSnapshotDetails(report, campaign.analysis);
   let detailed = originalDetailed;
   for (const name of ["extra-attempts.json", "cohorts.json", "collection-ledger.json", "cline-workflow-audit.json"]) {

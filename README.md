@@ -9,41 +9,22 @@ dataset. See [METHODOLOGY.md](./METHODOLOGY.md) for measurement boundaries.
 Official v1 results are unpublished until the v1 dataset ships.
 
 <!-- CURRENT-CAMPAIGN:START -->
-## Linux results — report-generated descriptive snapshot
+## DeepSeek V4.1 Flash 1214 · 64 runs
 
-**Model: `deepseek/deepseek-v4.1-flash-1017` · one Linux host · 80/80 attempts.**
-8 tasks × two repetitions per CLI: 16 runs each. 44 native passes and 36 failures. Rows are alphabetical. This is not the frozen v1 dataset.
+[Explore the interactive results](https://tom910.github.io/agent-overhead-bench/) · [October snapshot](https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-10-24)
 
-80 completion-selected outcomes across two tool cohorts; 83 observed paid primary attempts and 52 prerequisites. This is a descriptive snapshot, not one randomized five-CLI experiment. Full experiment cost is unknown. Three partial native captures retain valid required grade artifacts. Native tool timing remains partial.
+Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied. The verifier recorded 54 passes and 10 failures. Claude Code ran separately with web search disabled. It passed three tasks before the credit guard stopped the fourth. We excluded this incomplete series.
 
-Cline: **37.5% estimated (6/16)**. [Method notes](evidence/linux-results-2026-10-24/cline-workflow-audit.json).
+| CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| codex @ codex-cli 0.177.4 | 14/16 | 87.5% | $0.256 | 10.0 min | 95.6% |
+| hermes @ Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077 | 13/16 | 81.3% | $0.058 | 4.8 min | 97.4% |
+| omp @ omp/19.6.1 | 12/16 | 75.0% | $0.065 | 5.1 min | 98.1% |
+| pi @ 1.10.0 | 15/16 | 93.8% | $0.051 | 4.3 min | 97.7% |
 
-Each column has its own baseline. Higher pass/cache rates and lower costs/token usage score higher. Relative scores describe the displayed values.
+The estimated cost for the 64 runs was **$6.884 at fixed reference rates**. Actual charges vary by UTC window. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
 
-| Harness | Pass rate | Avg cost / task | Whole benchmark | Cache rate | Tokens in | Tokens out |
-| --- | --- | --- | --- | --- | --- | --- |
-| cline | 37.5% estimated (6/16) · **46.2%** | $0.308 · **20.2%** | $4.931 · **20.2%** | 96.4% · **97.4%** | 12.67M · **35.1%** | 163.4K · **35.6%** |
-| codex | 81.3% (13/16) · **100.0%** | $0.077 · **80.8%** | $1.235 · **80.8%** | 98.6% · **99.5%** | 6.83M · **65.0%** | 73.6K · **79.2%** |
-| hermes | 56.3% (9/16) · **69.2%** | $0.103 · **60.6%** | $1.645 · **60.6%** | 98.9% · **99.9%** | 9.50M · **46.8%** | 74.9K · **77.7%** |
-| pi | 81.3% (13/16) · **100.0%** | $0.062 · **100.0%** | $0.997 · **100.0%** | 98.4% · **99.3%** | 4.44M · **100.0%** | 58.3K · **100.0%** |
-| qwen | 56.3% (9/16) · **69.2%** | $0.080 · **77.9%** | $1.280 · **77.9%** | 99.0% · **100.0%** | 8.04M · **55.3%** | 70.1K · **83.1%** |
-
-All harnesses combined: $10.088 for 80 selected runs at the shared reference prices.
-
-**Cost per task** averages each task's repetitions, then the tasks. **Whole benchmark** sums selected runs per CLI, including failures. Cache and tokens are medians per attempt; input includes cached tokens. **Reference cost:** selected reference estimates total **$10.088272872** using `deepseek-v41-1017-reference-2026-10-18`: $0.15/M uncached input, $0.003/M cached input and $0.6/M output. These are estimates, not actual billing.
-
-The 3 extra attempts have $2.284068444 in known prefix reference estimates and unknown full costs. The 52 prerequisites have a known reference subtotal of $5.283952392; full cost is unknown. Reserves are not charges. See [extra attempts](evidence/linux-results-2026-10-24/extra-attempts.json) and [cohorts and collection windows](evidence/linux-results-2026-10-24/cohorts.json).
-
-**Comparison confidence:** 8 task clusters. Repeated runs are not independent tasks. Relative scores describe observed measurements; they do not establish causality or a universal winner. Recorded image and environment differences limit interpretation. Non-model time includes unobserved tools and harness work.
-
-[**Open the interactive website →**](https://tom910.github.io/agent-overhead-bench/) · [Report data](evidence/linux-results-2026-10-24/report.json) · [Result interpretation](https://github.com/Tom910/agent-overhead-bench/blob/main/docs/snapshots/2026-10-24-five-cli.md) · [Detailed report](evidence/linux-results-2026-10-24/analysis.html) · [Canonical data](evidence/linux-results-2026-10-24/analysis.json) · [Source and reproduction](evidence/linux-results-2026-10-24/README.md) · [Historical snapshot](evidence/linux-results-2026-09-19-r1/README.md) · [Earlier mixed-host snapshot](evidence/nonclaude-results-2026-09-14/README.md)
-
-The current-campaign pointer selects the validated source. Original outcomes are unchanged. Collection is complete as of 2026-10-24T08:12:53.079Z; official release status remains false.
-
-```sh
-npm run report:build
-npm run report:check
-```
+[Evidence and reproduction](evidence/linux-results-2026-12-14/README.md) · [Detailed analysis](evidence/linux-results-2026-12-14/analysis.md)
 <!-- CURRENT-CAMPAIGN:END -->
 
 ## Earlier local fixture pilot

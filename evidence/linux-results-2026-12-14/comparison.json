@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "dataset": "linux-results-2026-12-14",
+  "analysis_sha256": "sha256:d98bbb2a77a38919d96cf06c53de2dd891185778417dd1e8de51b2952cba339f",
+  "method": "Exploratory 95% percentile task-cluster bootstrap, 10,000 deterministic resamples. Each task and all its repetitions move together; harnesses are paired by task, not by random seed. Marginal intervals are not corrected for multiple comparisons or winner selection. Eight task clusters provide limited evidence about other coding tasks. These intervals do not remove configuration, environment or verifier confounding.",
+  "pairwise": [
+    {
+      "left": "codex",
+      "right": "hermes",
+      "difference_pp": 6.25,
+      "tasks": 8,
+      "attempts_per_harness": 16,
+      "interval": [
+        -12.5,
+        25
+      ],
+      "interpretation": "inconclusive"
+    },
+    {
+      "left": "codex",
+      "right": "omp",
+      "difference_pp": 12.5,
+      "tasks": 8,
+      "attempts_per_harness": 16,
+      "interval": [
+        -12.5,
+        31.25
+      ],
+      "interpretation": "inconclusive"
+    },
+    {
+      "left": "codex",
+      "right": "pi",
+      "difference_pp": -6.25,
+      "tasks": 8,
+      "attempts_per_harness": 16,
+      "interval": [
+        -25,
+        12.5
+      ],
+      "interpretation": "inconclusive"
+    },
+    {
+      "left": "hermes",
+      "right": "omp",
+      "difference_pp": 6.25,
+      "tasks": 8,
+      "attempts_per_harness": 16,
+      "interval": [
+        0,
+        18.75
+      ],
+      "interpretation": "inconclusive"
+    },
+    {
+      "left": "hermes",
+      "right": "pi",
+      "difference_pp": -12.5,
+      "tasks": 8,
+      "attempts_per_harness": 16,
+      "interval": [
+        -37.5,
+        12.5
+      ],
+      "interpretation": "inconclusive"
+    },
+    {
+      "left": "omp",
+      "right": "pi",
+      "difference_pp": -18.75,
+      "tasks": 8,
+      "attempts_per_harness": 16,
+      "interval": [
+        -37.5,
+        -6.25
+      ],
+      "interpretation": "directional"
+    }
+  ],
+  "audit": null,
+  "audit_dataset": null,
+  "conditions": null,
+  "conditions_dataset": null
+}

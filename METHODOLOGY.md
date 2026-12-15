@@ -1,13 +1,46 @@
-# METHODOLOGY
+# Methodology
 
-The current published snapshot is selected by
-[evidence/current-campaign.json](evidence/current-campaign.json): 200 attempts
-from one Linux host, five harnesses, eight tasks and five repetitions, using
-`deepseek/deepseek-v4.1-flash`. Historical campaign and pilot sections below
-remain provenance. The official v1 results archive remains unpublished pending the
-existing freeze and source-review gates.
+## December 2026 snapshot
 
-## Current comparison and verification revision
+The [current report](evidence/linux-results-2026-12-14/README.md) covers Pi,
+Codex, Hermes Agent and Oh My Pi. Each CLI ran eight reviewed DeepSWE tasks twice
+on one Linux host. The proxy requested `deepseek/deepseek-v4.1-flash-1214`
+from DeepSeek through OpenRouter with provider fallback disabled. The
+[selection manifest](evidence/linux-results-2026-12-14/summary.json) identifies
+the source revision, review scope, native grades, versions and image digests.
+The original upstream dataset is swe-bench-ultra. Source review delegated to
+Codex and earlier calibration do not establish independent human review or a
+new calibration of the December versions.
+
+All four series started with the same task. Each CLI then ran a seeded order
+with one task active per CLI. The host ran up to four CLIs at once. Concurrent
+load, provider caching, default reasoning settings and CLI context management
+can all affect the observations. Native verifier images match within each task.
+The task is the sampling unit. Repeating a task does not increase the number of
+independent tasks. See the [paired intervals](evidence/linux-results-2026-12-14/comparison.json)
+for uncertainty across the eight tasks.
+
+All 64 native outcomes contribute to cost and time. Mean cost weights the eight
+tasks equally. The [reference price book](packages/report/price-books/deepseek-v41-1214-reference-2026-12-14.json)
+uses $0.15 per million uncached input tokens, $0.003 per million cached input
+tokens and $0.60 per million output tokens. Provider charges vary with time.
+The plot uses median end-to-end agent time. The bars use means so startup,
+time with at least one model request active and remaining time add up.
+Native verification runs after the timed interval. Other time includes both
+tool execution and CLI work.
+
+Claude Code 2.1.347 ran separately with web search disabled. It passed cattrs,
+true-myth and happy-dom. The credit guard stopped ink-grid before grading.
+These observations do not cover all tasks and have no aggregate comparison.
+Four pre-inference setup failures across Pi and Hermes are also excluded.
+The December collection is a descriptive snapshot. The official v1 freeze
+remains pending.
+
+## September 2026 comparison and verification revision
+
+The [September snapshot](evidence/linux-results-2026-09-19-r1/README.md)
+covered 200 attempts from one Linux host with five harnesses, eight tasks
+and five repetitions on `deepseek/deepseek-v4.1-flash`.
 
 Pass rate uses original native-verifier outcomes across all selected attempts.
 Average cost per task averages its five repetitions, then weights tasks equally;
