@@ -14,8 +14,8 @@ it("reconciles all native rewards, request counts and exact prices", () => {
   const analysis = replayAnalysis(read("analysis.json"));
   const group = checkFlashSlots(analysis, read("summary.json"));
   expect(group.reference_book).toBe(REFERENCE_1214_BOOK);
-  expect(analysis.attempts.filter(a => a.outcome === "completed")).toHaveLength(54);
-  expect(analysis.attempts.reduce((sum,a) => sum + a.cost_usd!, 0)).toBeCloseTo(6.884361108, 8);
+  expect(analysis.attempts.filter(a => a.outcome === "completed")).toHaveLength(50);
+  expect(analysis.attempts.reduce((sum,a) => sum + a.cost_usd!, 0)).toBeCloseTo(6.772022304, 8);
   expect(referencePricing(MODEL_1214 + ":free")).toBeNull();
   expect(() => referenceBookForAttempts(analysis.attempts, { ...group.rates!, input: 0 })).toThrow(/1214/);
 });
@@ -59,4 +59,27 @@ it("keeps Claude in a separate matched series with its own task scopes", () => {
     .toEqual(["codex", "hermes", "omp", "pi"]);
   expect(report.context.noticeHtml.match(/data-separate-scope=/g)).toHaveLength(9);
   expect(report.context.noticeHtml).toContain("Claude Code 2.1.347");
+});
+
+it("requires high effort bound to every selected run and successful request", async () => {
+  const {checkEffort} = await import("./flash-snapshot.js");
+  const attempts = ["analysis.json", "claude-analysis.json"].flatMap(name => replayAnalysis(read(name)).attempts);
+  const records = read("effort.json");
+  checkEffort(records, attempts);
+  for (const field of ["effort","successful_requests","parameter","events_sha256"]) {
+    const altered = structuredClone(records);
+    altered[attempts[0]!.run_id][field] = null;
+    expect(() => checkEffort(altered,attempts)).toThrow(/effort/);
+  }
+});
+
+it("keeps the detailed explorer and reconciled dashboard available offline", async () => {
+  const {flashViews} = await import("./flash-publication.js");
+  const root = new URL("../../../", import.meta.url);
+  const {site,outputs} = flashViews(loadValidatedCurrentCampaign(decodeURIComponent(root.pathname)));
+  expect(site).toContain("Versions and usage");
+  expect(site).toContain("explorer.html");
+  expect(site).not.toContain("DATA_HERE");
+  expect(site).not.toContain("STATIC_ROWS");
+  expect(outputs.get("index.html")).toContain("data-separate-scope");
 });

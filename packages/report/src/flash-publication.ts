@@ -1,3 +1,4 @@
+import { overviewSeries, renderFlashOverview } from "./flash-overview.js";
 import { ConfigError } from "@aob/contracts";
 import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,10 +13,10 @@ import { buildSiteData } from "./results-site.js";
 import { buildDecisionSiteData } from "./validated-campaign-registry.js";
 
 const history = "https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-10-24";
-const schedule = "Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied.";
+const schedule = "Each CLI ran eight tasks twice on one Linux host. All successful model requests specified high effort. Codex ran in the original batch. Pi, Hermes and OMP ran together in a later batch with effort fixed by the proxy. Host load and cache state varied.";
 const limits = "Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.";
-const scope = "Claude Code ran later, by itself, with web search disabled. Its results are separate from the four-CLI comparison.";
-const bootstrap = "Four setup attempts ended before inference during runner setup, version checks, entrypoint setup and Hermes home permission checks. They have no task grade.";
+const scope = "Claude Code ran alone between the two batches, with web search disabled. Its results are separate from the four-CLI comparison.";
+const bootstrap = "Four setup attempts ended before inference during runner setup, version checks, entrypoint setup and Hermes home permission checks. Three further starts used the previous proxy and were stopped before grading. None of these starts enters the comparison.";
 const page = "https://tom910.github.io/agent-overhead-bench/";
 
 type SiteRow = ReturnType<typeof buildSiteData>["views"][number]["rows"][number];
@@ -53,6 +54,7 @@ export function flashViews(c: CurrentCampaign) {
   const title = "DeepSeek V4.1 Flash 1214 · 80 runs";
   const description = "Compare native pass rates, time and reference cost for Pi, Codex, Hermes and Oh My Pi on eight tasks, with separate Claude Code results.";
   const report = buildPublishedReport([c], { exported: publication.exported, sourceBindings: {
+    "effort.json": String(publication.artifacts["effort.json"]),
     "claude-analysis.json": String(publication.artifacts["claude-analysis.json"]),
     "claude-summary.json": String(publication.artifacts["claude-summary.json"]),
     "summary.json": String(publication.artifacts["summary.json"]), "analysis.json": c.analysis_sha256,
@@ -74,7 +76,7 @@ ${schedule} The verifier recorded ${passed} passes and ${attempts.length - passe
 
 ${markdownTable(rows)}
 
-Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. ${limits}
+Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. The full explorer includes a baseline for each metric. The table includes failed runs. ${limits}
 
 ### Claude Code · separate series
 
@@ -91,9 +93,16 @@ Model \`${MODEL_1214}\` via OpenRouter with DeepSeek as the only provider. The p
 
 ${bootstrap}
 
+See the [effort checks](effort.json) for the requested parameter and number of successful calls in each run. Provider reasoning work can vary.
+
 The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The [summary](summary.json) records the review flags, upstream revision, base revisions, verifier and agent image digests, native rewards and evidence hashes. The [analysis](analysis.json) contains sanitized measurements. See the separate [Claude grades](claude-summary.json) and [Claude measurements](claude-analysis.json). The [report](report.json) supplies the interactive views. Run \`npm run report:build\` and \`npm run report:check\` from the repository root.
 `;
-  const site = renderPublishedReport(report);
+  const rates = report.panels[0]!.rates;
+  if (!rates) throw new ConfigError("Missing reference prices");
+  const site = renderFlashOverview([
+    ...overviewSeries(report.panels[0]!.views, analysis, rates),
+    ...overviewSeries(separate.views, publication.separate, rates),
+  ]);
   const details = renderAnalysisHtml(analysis, presentation);
   const outputs = new Map<string, string>([
     ["index.html", renderPublishedReport(report, { downloadPrefix: "" })],
@@ -138,7 +147,7 @@ export function flashBundle(root: string, c: CurrentCampaign) {
   for (const [name, data] of views.outputs) {
     if (readFlashFile(dir, name).toString() !== data) throw new ConfigError("Stale Flash download " + name);
   }
-  for (const name of ["analysis.json", "summary.json", "claude-analysis.json", "claude-summary.json"]) {
+  for (const name of ["analysis.json", "summary.json", "claude-analysis.json", "claude-summary.json", "effort.json"]) {
     const bytes = readFlashFile(dir, name);
     if (snapshotHash(bytes) !== c.publication.artifacts[name]) throw new ConfigError("Flash source changed");
     views.outputs.set(name, bytes.toString());

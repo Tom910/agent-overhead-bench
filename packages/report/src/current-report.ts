@@ -22,8 +22,8 @@ function loadReportBundle(root: string) {
   try {
     const campaign = loadValidatedCurrentCampaign(root, "derive");
     if (campaign.dataset === FLASH_DATASET) {
-      const { report, outputs } = flashBundle(root, campaign);
-      return { report, campaign, generated: outputs };
+      const { report, outputs, site } = flashBundle(root, campaign);
+      return { report, campaign, generated: outputs, site };
     }
     if (!campaign.publication.snapshot) throw new ConfigError("published report is not available for this source profile");
     const dir = join(root, "evidence", campaign.dataset), path = join(dir, REPORT_FILE);
@@ -53,10 +53,11 @@ export function buildPublishedSite(root: string, output: string): void {
       existsSync(target) && (lstatSync(target).isSymbolicLink() || rel !== "_site")) {
     throw new ConfigError("site output must be an isolated build directory");
   }
-  const { report, campaign, generated } = loadReportBundle(root);
+  const { report, campaign, generated, site } = loadReportBundle(root);
   rmSync(target, { recursive: true, force: true }); mkdirSync(join(target, "data"), { recursive: true });
   const dir = join(root, "evidence", report.dataset);
-  writeFileSync(join(target, "index.html"), renderPublishedReport(report));
+  writeFileSync(join(target, "index.html"), site ?? renderPublishedReport(report));
+  if (site) writeFileSync(join(target, "explorer.html"), renderPublishedReport(report));
   if (campaign.dataset === FLASH_DATASET) {
     writeFileSync(join(target, "report.html"), generated.get("report.html")!);
     for (const [name, data] of generated) writeFileSync(join(target, "data", name), data);

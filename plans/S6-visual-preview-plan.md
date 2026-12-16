@@ -1,0 +1,19 @@
+# S6 — Local visual preview
+Create an independent HTML preview with the approved December data. Use
+the existing site data builder, a full-width trade-off chart and metric bars.
+Show the different Claude conditions and exclude that series from rankings.
+Verify plotted numbers, controls and desktop and phone layouts. Keep the
+generated publication files, GitHub and the deployed site unchanged.
+
+V3 uses a tighter plot domain, labeled axes, task selection, compact brand
+marks and a breakdown of reference cost in the agent detail panel. Check
+each breakdown against its report total. Retain V2 for side-by-side review.
+
+## Approved publication
+Promote the V3 page for the matched-effort snapshot. Preserve the original
+snapshot and all inspector links. Include versions, request totals, per-task
+outcomes, time decomposition, cache and token costs. Preserve the separate
+Claude window, the reused Codex window and the batch of three rerun tools.
+Read the existing validated views and price book, bind the new page in
+provenance and include a static fallback. Require high effort evidence for
+each successful model request. No changes to grading or run.json.

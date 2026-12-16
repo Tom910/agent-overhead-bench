@@ -1,0 +1,13 @@
+--- a/packages/proxy/src/provider-routing.ts
++++ b/packages/proxy/src/provider-routing.ts
+@@ -90,5 +90,10 @@
+     merged = replaceMember(merged, "only", JSON.stringify([onlyProvider]));
+     merged = replaceMember(merged, "allow_fallbacks", "false");
+   }
++  if (onlyProvider !== "deepseek" || parsed.model !== "deepseek/deepseek-v4.1-flash-1214" ||
++      !req.url?.endsWith("/chat/completions") || parsed.reasoning !== undefined || parsed.thinking !== undefined) {
++    throw new RoutingRequestError(400, "Unexpected high effort campaign request");
++  }
++  text = replaceMember(text, "reasoning_effort", '"high"');
+   return { preview: Buffer.from(replaceMember(text, "provider", merged)), oversized: false, t_end };
+ }

@@ -2,11 +2,11 @@
 
 ## December 2026 snapshot
 
-The [current report](evidence/linux-results-2026-12-14/README.md) covers Pi,
+The [current report](evidence/linux-results-2026-12-16/README.md) covers Pi,
 Codex, Hermes Agent and Oh My Pi. Each CLI ran eight reviewed DeepSWE tasks twice
 on one Linux host. The proxy requested `deepseek/deepseek-v4.1-flash-1214`
 from DeepSeek through OpenRouter with provider fallback disabled. The
-[selection manifest](evidence/linux-results-2026-12-14/summary.json) identifies
+[selection manifest](evidence/linux-results-2026-12-16/summary.json) identifies
 the source revision, review scope, native grades, versions and image digests.
 The original upstream dataset is swe-bench-ultra. Source review delegated to
 Codex and earlier calibration do not establish independent human review or a
@@ -14,10 +14,10 @@ new calibration of the December versions.
 
 All four series started with the same task. Each CLI then ran a seeded order
 with one task active per CLI. The host ran up to four CLIs at once. Concurrent
-load, provider caching, default reasoning settings and CLI context management
+load, provider caching, reasoning behavior and CLI context management
 can all affect the observations. Native verifier images match within each task.
 The task is the sampling unit. Repeating a task does not increase the number of
-independent tasks. See the [paired intervals](evidence/linux-results-2026-12-14/comparison.json)
+independent tasks. See the [paired intervals](evidence/linux-results-2026-12-16/comparison.json)
 for uncertainty across the eight tasks.
 
 All 64 native outcomes contribute to cost and time in the primary comparison. Mean cost weights the eight
@@ -29,21 +29,35 @@ time with at least one model request active and remaining time add up.
 Native verification runs after the timed interval. Other time includes both
 tool execution and CLI work.
 
-Claude Code 2.1.347 ran alone after the other four CLIs with web search
+Claude Code 2.1.347 ran alone between the original and repeat batches with web search
 disabled. It used the same task revisions, verifier images, provider and
-prices. The [separate series](evidence/linux-results-2026-12-14/claude-analysis.json)
+prices. The [separate series](evidence/linux-results-2026-12-16/claude-analysis.json)
 includes all 16 graded runs, with 12 passes. Its measurements follow the
 task filter on the website. They do not enter the main comparison or
 bootstrap intervals.
 
 A credit stop interrupted the first Ink attempt after six recorded events.
-The [Claude manifest](evidence/linux-results-2026-12-14/claude-summary.json)
+The [Claude manifest](evidence/linux-results-2026-12-16/claude-summary.json)
 binds that stream to its replacement. The replacement passed. The interrupted
 attempt has no grade or complete cost and is excluded from the 16-run totals.
 The series resumed in later windows. We monitored cache reuse and spending
 before proceeding. No graded result was replaced.
 
-Four pre-inference setup failures across Pi and Hermes are also excluded.
+The [first December collection](evidence/linux-results-2026-12-14/README.md)
+used the CLI defaults for Pi and Hermes, which omitted the effort field.
+OMP used different levels during startup. We retained the original Codex
+and Claude Code runs after checking each successful request against its
+event hash. We reran Pi, Hermes and OMP together. The [proxy patch](docs/high-effort.patch)
+set `reasoning_effort` to `high` for every Chat Completions call, including
+OMP startup requests. Codex requested `reasoning.effort` through Responses.
+Claude Code sent `output_config.effort` with adaptive thinking through Messages.
+The [effort manifest](evidence/linux-results-2026-12-16/effort.json)
+records the checked counts and evidence hashes. Equal requested effort
+cannot establish identical provider behavior or a fixed token budget.
+
+We excluded four pre-inference setup failures across Pi and Hermes and
+three ungraded starts that loaded the earlier proxy during the rerun.
+The runs used for the two snapshots overlap. Do not pool the samples.
 The December collection is a descriptive snapshot. The official v1 results archive remains unpublished pending the freeze.
 
 ## September 2026 comparison and verification revision

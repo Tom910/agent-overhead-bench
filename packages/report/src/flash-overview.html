@@ -1,0 +1,2159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore 80 Linux runs of five coding CLIs on DeepSeek V4.1 Flash 1214. Compare model time, token costs, cache reuse and task results."
+    />
+    <link rel="canonical" href="https://tom910.github.io/agent-overhead-bench/" />
+    <meta property="og:title" content="Agent Overhead Bench · Five CLIs on DeepSeek V4.1 Flash" />
+    <meta property="og:description" content="80 graded runs across eight tasks. See where coding agents spend time and tokens at high reasoning effort." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tom910.github.io/agent-overhead-bench/" />
+    <title>Agent Overhead Bench · DeepSeek V4.1 Flash 1214</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0d0f;
+        --panel: #131416;
+        --line: #2b2d31;
+        --grid: #2a2c30;
+        --ink: #f3f4f6;
+        --mid: #c0c2c9;
+        --dim: #93979f;
+        --track: #25272b;
+        --active: #2b2e32;
+        --mint: #90e8cb;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      .light {
+        color-scheme: light;
+        --bg: #f6f7f9;
+        --panel: white;
+        --line: #d9dee5;
+        --grid: #e1e5eb;
+        --ink: #16191e;
+        --mid: #343a47;
+        --dim: #616875;
+        --track: #e8ebf0;
+        --active: #e8ecf2;
+        --mint: #077452;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a,
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      a {
+        text-decoration: none;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:hover,
+      a:hover {
+        color: var(--ink);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      nav,
+      main,
+      footer {
+        width: 94%;
+        max-width: 1440px;
+        margin: auto;
+      }
+      nav,
+      .brand,
+      .navs,
+      .actions,
+      .heading,
+      .tools,
+      .model,
+      .segment,
+      .key,
+      .item,
+      .board-title,
+      .sheet-title,
+      .info {
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        height: 62px;
+        justify-content: space-between;
+      }
+      .navs {
+        height: 100%;
+        gap: 30px;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: -0.4px;
+        margin-right: 12px;
+      }
+      .navs > a:not(.brand) {
+        color: var(--dim);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+      }
+      .navs .on {
+        box-shadow: inset 0 -2px var(--mint);
+        color: var(--ink) !important;
+      }
+      .actions {
+        gap: 22px;
+        color: var(--mid);
+      }
+      .actions a,
+      .info {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+      }
+      .theme {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 7px;
+      }
+      .heading,
+      .tools,
+      .board-title,
+      .sheet-title {
+        justify-content: space-between;
+      }
+      .heading {
+        margin: 26px 0 19px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.9px;
+        line-height: 1.25;
+        font-weight: 630;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.38px;
+        font-weight: 600;
+      }
+      .meta {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        font: 12px var(--mono);
+        color: var(--dim);
+      }
+      .meta span + span {
+        border-left: 1px solid var(--line);
+        padding-left: 13px;
+      }
+      .meta b {
+        color: var(--mid);
+        font-weight: 500;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .hero {
+        padding: 20px 23px 14px;
+      }
+      .model {
+        gap: 10px;
+        font-weight: 550;
+        font-size: 15px;
+        letter-spacing: -0.2px;
+      }
+      .model small {
+        font: 11px var(--mono);
+        padding: 3px 6px;
+        border-radius: 5px;
+        color: var(--mid);
+        background: var(--track);
+      }
+      .tools {
+        gap: 12px;
+      }
+      .segment {
+        padding: 3px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        gap: 2px;
+      }
+      .segment button {
+        color: var(--dim);
+        font-size: 13px;
+        padding: 6px 16px;
+        font-weight: 500;
+        border-radius: 5px;
+      }
+      .segment button[aria-pressed="true"] {
+        color: var(--ink);
+        background: var(--active);
+        box-shadow: 0 1px 3px #0002;
+      }
+      .plot {
+        height: clamp(310px, 35vh, 425px);
+        position: relative;
+        margin: 12px 0 10px;
+      }
+      .plot svg {
+        overflow: visible;
+      }
+      .grid {
+        stroke: var(--grid);
+        stroke-dasharray: 3 4;
+      }
+      .tick {
+        fill: var(--dim);
+        font: 11.5px var(--mono);
+      }
+      .axis {
+        font:
+          12px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        fill: var(--mid);
+      }
+      .pt {
+        position: absolute;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        transform: translate(-16px, -50%);
+        text-align: left;
+        white-space: nowrap;
+      }
+      .pt.flip {
+        transform: translate(calc(-100% + 16px), -50%);
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+      .icon {
+        width: 30px;
+        height: 30px;
+        border: 1.5px solid var(--c);
+        border-radius: 8px;
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+        color: var(--c);
+        flex: none;
+      }
+      .pt .icon {
+        height: 32px;
+        width: 32px;
+        box-shadow: 0 0 0 4px var(--panel);
+      }
+      .pt strong {
+        display: block;
+        color: var(--c);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.15px;
+      }
+      .pt small {
+        color: var(--mid);
+        display: block;
+        font: 12px var(--mono);
+        margin-top: 3px;
+      }
+      .pt .lab {
+        padding: 3px 6px;
+        border-radius: 4px;
+        background: var(--panel);
+      }
+      .pt:hover .icon,
+      .pt:focus-visible .icon {
+        box-shadow:
+          0 0 0 4px var(--panel),
+          0 0 0 6px var(--c);
+      }
+      .key {
+        gap: 22px;
+        font-size: 12px;
+        color: var(--dim);
+        padding: 12px 0 0;
+        border-top: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .key span,
+      .key label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .key label {
+        cursor: pointer;
+      }
+      .key strong {
+        font-weight: 500;
+        color: var(--mid);
+      }
+      .key label:last-child {
+        margin-left: auto;
+      }
+      input {
+        accent-color: var(--mint);
+        margin: 0;
+      }
+      .swatch {
+        width: 11px;
+        height: 11px;
+        border: 1px solid var(--mid);
+        border-radius: 3px;
+      }
+      .small-dot {
+        height: 6px;
+        width: 6px;
+        background: var(--dim);
+        border-radius: 50%;
+      }
+      .lower {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 25px;
+        margin-top: 22px;
+      }
+      .menu {
+        padding-top: 9px;
+      }
+      .menu h3 {
+        color: var(--dim);
+        font-size: 11px;
+        letter-spacing: 1.1px;
+        font-weight: 550;
+        text-transform: uppercase;
+        padding: 0 12px 11px;
+      }
+      .menu button {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        text-align: left;
+        color: var(--mid);
+        padding: 11px 12px;
+        border-radius: 7px;
+        margin-bottom: 2px;
+        font-size: 13px;
+      }
+      .menu button[aria-pressed="true"] {
+        background: var(--track);
+        color: var(--ink);
+        font-weight: 550;
+      }
+      .menu button[aria-pressed="true"] svg {
+        color: var(--mint);
+      }
+      .menu button:hover {
+        background: var(--panel);
+      }
+      .board {
+        padding: 20px 24px 14px;
+      }
+      .board-title {
+        margin-bottom: 12px;
+      }
+      .info {
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr) 92px;
+        gap: 16px;
+        width: 100%;
+        height: 47px;
+        text-align: left;
+        border-radius: 6px;
+        font: 13px var(--mono);
+      }
+      .item:hover {
+        background: var(--track);
+      }
+      .agent {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font:
+          550 14px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      .agent .icon {
+        border: 0;
+        background: transparent;
+        width: 23px;
+        height: 23px;
+      }
+      .agent .icon svg {
+        width: 22px;
+        height: 22px;
+      }
+      .rail {
+        background: var(--track);
+        height: 12px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .rail i {
+        display: block;
+        height: 100%;
+        width: var(--w);
+        background: var(--c);
+        border-radius: 4px;
+      }
+      .num {
+        justify-self: end;
+        font-weight: 550;
+      }
+      .separate {
+        margin-top: 7px;
+        border-top: 1px dashed var(--line);
+        padding-top: 6px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--dim);
+        line-height: 1.55;
+      }
+      .board .note {
+        margin-top: 5px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 27px;
+        padding: 18px 0 36px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--dim);
+        font-size: 12px;
+        gap: 20px;
+      }
+      footer a,
+      .textlink {
+        color: var(--mint);
+      }
+      dialog {
+        color: var(--ink);
+        padding: 24px;
+        width: min(94vw, 640px);
+        max-height: 90vh;
+      }
+      dialog::backdrop {
+        background: #000a;
+        backdrop-filter: blur(4px);
+      }
+      .sheet-title h2 {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .close {
+        font-size: 23px;
+        color: var(--dim);
+      }
+      .sheet p {
+        color: var(--mid);
+        margin: 12px 0 16px;
+        line-height: 1.6;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 15px 0;
+        border-block: 1px solid var(--line);
+      }
+      .stats b {
+        display: block;
+        font: 600 17px var(--mono);
+        margin-top: 5px;
+      }
+      .stats span {
+        font-size: 12px;
+        color: var(--dim);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      td,
+      th {
+        text-align: right;
+        padding: 8px 0;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        color: var(--dim);
+        font-weight: 500;
+      }
+      tr {
+        border-bottom: 1px solid var(--line);
+      }
+      .sheet h3 {
+        margin: 20px 0 5px;
+        font-size: 14px;
+      }
+      .sheet a {
+        color: var(--mint);
+      }
+      @media (max-width: 900px) {
+        .navs {
+          gap: 17px;
+        }
+        .actions a {
+          font-size: 0;
+          gap: 0;
+        }
+        .actions {
+          gap: 15px;
+        }
+        .lower {
+          grid-template-columns: 165px minmax(0, 1fr);
+          gap: 14px;
+        }
+        .item {
+          grid-template-columns: 140px 1fr 70px;
+          gap: 10px;
+        }
+        .key {
+          gap: 10px;
+        }
+        .key label:last-child {
+          margin-left: 0;
+        }
+        .meta {
+          font-size: 11px;
+          gap: 7px;
+        }
+        .meta span + span {
+          padding-left: 7px;
+        }
+      }
+      @media (max-width: 740px) {
+        .navs > a:not(.brand) {
+          display: none;
+        }
+        .heading {
+          align-items: start;
+          flex-direction: column;
+          gap: 8px;
+          margin: 20px 0 15px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .hero {
+          padding: 14px 12px;
+        }
+        .model {
+          font-size: 13px;
+          gap: 6px;
+        }
+        .model small {
+          font-size: 10px;
+        }
+        .segment button {
+          font-size: 12px;
+          padding: 5px 9px;
+        }
+        .plot {
+          height: 356px;
+          margin: 8px 0 0;
+        }
+        .pt .icon {
+          width: 24px;
+          height: 24px;
+          border-radius: 6px;
+          box-shadow: 0 0 0 2px var(--panel);
+        }
+        .icon svg {
+          width: 17px;
+          height: 17px;
+        }
+        .pt {
+          transform: translate(-12px, -50%);
+          gap: 3px;
+        }
+        .pt.flip {
+          transform: translate(calc(-100% + 12px), -50%);
+        }
+        .pt .lab {
+          padding: 2px;
+        }
+        .pt strong {
+          font-size: 12px;
+        }
+        .pt small {
+          font-size: 10px;
+        }
+        .tick {
+          font-size: 10px;
+        }
+        .axis {
+          font-size: 11px;
+        }
+        .key {
+          font-size: 11px;
+          gap: 7px 12px;
+        }
+        .lower {
+          display: block;
+          margin-top: 12px;
+        }
+        .menu h3 {
+          display: none;
+        }
+        .menu {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px;
+          padding: 0 0 10px;
+        }
+        .menu button {
+          width: auto;
+          padding: 7px 8px;
+          font-size: 12px;
+          gap: 5px;
+        }
+        .menu svg {
+          display: none;
+        }
+        .board {
+          padding: 16px 12px;
+        }
+        .item {
+          grid-template-columns: 115px 1fr 58px;
+          font-size: 12px;
+          gap: 7px;
+          height: 43px;
+        }
+        .agent {
+          font-size: 12px;
+          gap: 5px;
+        }
+        .board-title h2 {
+          font-size: 15px;
+        }
+        .info {
+          font-size: 11px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .sheet {
+          padding: 15px;
+        }
+        .sheet table {
+          font-size: 11px;
+        }
+        footer {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 14px;
+          margin: 0;
+        }
+        .meta {
+          flex-wrap: wrap;
+        }
+        .navs {
+          gap: 0;
+        }
+        nav {
+          height: 53px;
+        }
+      }
+      @media (max-width: 740px) {
+        .navs button {
+          display: none;
+        }
+        .key > span:first-child {
+          display: none;
+        }
+        .key label:last-child {
+          order: 1;
+          margin-left: auto;
+        }
+        .key span {
+          order: 2;
+        }
+        .menu {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .menu button {
+          justify-content: center;
+          text-align: center;
+          background: var(--panel);
+          padding: 8px 2px;
+        }
+        .menu button[aria-pressed="true"] {
+          color: var(--mint);
+        }
+        .pt small {
+          font-size: 9.5px;
+        }
+      }
+      @media (max-width: 365px) {
+        .model {
+          font-size: 12px;
+        }
+        .model svg {
+          display: none;
+        }
+        .segment button {
+          padding: 5px 7px;
+        }
+        .pt strong {
+          font-size: 11px;
+        }
+      }
+      :root {
+        --bg: #101010;
+        --panel: #161616;
+        --line: #303030;
+        --track: #2b2b2b;
+        --grid: #303030;
+        --ink: #fafafa;
+        --mid: #d1d1d1;
+        --dim: #aaa;
+        --mint: #fff;
+        --active: #303030;
+        --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      }
+      :root.light {
+        --bg: #f8f8f7;
+        --panel: white;
+        --line: #dedede;
+        --track: #eee;
+        --grid: #ddd;
+        --ink: #141414;
+        --mid: #333;
+        --dim: #666;
+        --mint: #121212;
+        --active: #eee;
+      }
+      nav,
+      main,
+      footer {
+        width: calc(100% - 48px);
+        max-width: 1560px;
+      }
+      nav {
+        height: 55px;
+      }
+      .navs {
+        gap: 28px;
+      }
+      .brand {
+        margin: 0 8px 0 0;
+        letter-spacing: -0.3px;
+      }
+      .brand svg {
+        width: 29px;
+      }
+      .navs > a:not(.brand),
+      .navs button {
+        font-size: 14px;
+      }
+      .navs button {
+        color: var(--dim);
+      }
+      .navs .on {
+        box-shadow: inset 0 -2px var(--ink);
+      }
+      .actions {
+        gap: 19px;
+      }
+      .theme {
+        border-radius: 5px;
+      }
+      .heading {
+        margin: 22px 0 16px;
+      }
+      h1 {
+        font-size: 21px;
+        letter-spacing: -0.45px;
+        font-weight: 580;
+      }
+      .meta {
+        font:
+          13px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      .panel {
+        border-radius: 7px;
+      }
+      .hero {
+        padding: 14px 16px 12px;
+      }
+      .model {
+        font-size: 14px;
+        gap: 8px;
+        font-weight: 500;
+      }
+      .model small {
+        color: var(--mid);
+        border-radius: 3px;
+      }
+      .segment {
+        background: var(--panel);
+        padding: 0;
+        border-radius: 5px;
+        gap: 0;
+      }
+      .segment button {
+        padding: 6px 15px;
+        border-radius: 4px;
+      }
+      .plot {
+        height: clamp(355px, 39vh, 490px);
+        margin: 6px 0 0;
+      }
+      .axis,
+      .tick {
+        font: 12px var(--mono);
+      }
+      .grid {
+        stroke-dasharray: 2 4;
+      }
+      .pt {
+        gap: 6px;
+        transform: translate(-14px, -50%);
+      }
+      .pt.flip {
+        transform: translate(calc(-100% + 14px), -50%);
+      }
+      .pt .icon {
+        height: 28px;
+        width: 28px;
+        box-shadow: none;
+        border-radius: 8px;
+        border: 2px solid var(--c);
+      }
+      .pt strong {
+        font-size: 14px;
+        font-weight: 510;
+      }
+      .pt small {
+        margin-top: 1px;
+        color: var(--dim);
+        font-size: 11.5px;
+      }
+      .pt .lab {
+        padding: 1px 0;
+      }
+      .icon {
+        background: #090909;
+        color: white;
+      }
+      .icon svg {
+        width: 21px;
+        height: 21px;
+      }
+      .codex {
+        background: white;
+        color: #101010;
+      }
+      .hermes {
+        color: #ffce52;
+      }
+      .claude-code {
+        background: #e47547;
+      }
+      .omp {
+        color: #b563ff;
+      }
+      .pt:hover .lab {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .key {
+        border: 0;
+        padding: 3px 0 0;
+        font-size: 12px;
+      }
+      .lower {
+        margin-top: 24px;
+        grid-template-columns: 176px 1fr;
+        gap: 29px;
+      }
+      .menu {
+        padding: 0;
+      }
+      .menu button {
+        position: relative;
+        padding: 7px 11px;
+        color: var(--dim);
+        font-size: 14px;
+        margin: 4px 0;
+      }
+      .menu button[aria-pressed="true"] {
+        background: transparent;
+        font-weight: 500;
+      }
+      .menu button[aria-pressed="true"]:before {
+        position: absolute;
+        content: "";
+        left: 0;
+        width: 2px;
+        height: 16px;
+        background: var(--ink);
+      }
+      .menu svg {
+        display: none;
+      }
+      select {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        width: 100%;
+        padding: 12px 10px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+      .board {
+        padding: 14px 18px;
+      }
+      .board-title {
+        margin-bottom: 8px;
+      }
+      .board-title h2 {
+        font-size: 16px;
+        font-weight: 550;
+      }
+      .item {
+        height: 40px;
+        grid-template-columns: 205px 1fr 76px;
+        font-size: 14px;
+      }
+      .agent {
+        gap: 10px;
+        font-weight: 450;
+      }
+      .agent .icon {
+        background: #090909;
+        border-radius: 5px;
+      }
+      .agent .codex {
+        background: white;
+      }
+      .agent .claude-code {
+        background: #e47547;
+      }
+      .agent .icon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .agent em {
+        font: 12px var(--mono);
+        width: 26px;
+        color: var(--dim);
+        text-align: center;
+      }
+      .rail {
+        height: 15px;
+      }
+      .rail i,
+      .rail {
+        border-radius: 3px;
+      }
+      .num {
+        font-weight: 500;
+      }
+      .separate {
+        margin-top: 3px;
+        padding-top: 3px;
+      }
+      .board .note {
+        margin-top: 10px;
+      }
+      .parts {
+        display: flex;
+        gap: 2px;
+        border-radius: 4px;
+        overflow: hidden;
+        height: 12px;
+        margin: 14px 0 10px;
+      }
+      .partlabels {
+        display: flex;
+        justify-content: space-between;
+        font: 12px var(--mono);
+        gap: 7px;
+      }
+      .partlabels i {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 5px;
+        border-radius: 2px;
+      }
+      @media (max-width: 930px) {
+        .lower {
+          grid-template-columns: 145px 1fr;
+          gap: 14px;
+        }
+        .item {
+          grid-template-columns: 158px 1fr 70px;
+        }
+        .agent {
+          gap: 6px;
+        }
+        .navs {
+          gap: 15px;
+        }
+      }
+      @media (max-width: 740px) {
+        nav,
+        main,
+        footer {
+          width: calc(100% - 24px);
+        }
+        nav {
+          height: 50px;
+        }
+        .heading {
+          margin: 16px 0 12px;
+          gap: 7px;
+        }
+        .hero {
+          padding: 12px 10px;
+        }
+        .plot {
+          height: 365px;
+        }
+        .pt .icon {
+          width: 24px;
+          height: 24px;
+        }
+        .pt .lab strong {
+          font-size: 12px;
+        }
+        .pt .lab small,
+        .axis,
+        .tick {
+          font-size: 10px;
+        }
+        .pt {
+          transform: translate(-12px, -50%);
+          gap: 4px;
+        }
+        .pt.flip {
+          transform: translate(calc(-100% + 12px), -50%);
+        }
+        .segment button {
+          padding: 5px 9px;
+        }
+        .model {
+          font-size: 12px;
+          gap: 4px;
+        }
+        .key {
+          font-size: 11px;
+        }
+        .lower {
+          margin-top: 12px;
+        }
+        .menu {
+          gap: 5px;
+        }
+        .menu select {
+          grid-column: 1/-1;
+          margin: 0 0 2px;
+          padding: 9px;
+        }
+        .menu button {
+          font-size: 12px;
+          padding: 7px 0;
+          margin: 0;
+          background: var(--panel);
+        }
+        .menu button[aria-pressed="true"] {
+          background: var(--track);
+        }
+        .menu button[aria-pressed="true"]:before,
+        .agent em {
+          display: none;
+        }
+        .board {
+          padding: 12px 10px;
+        }
+        .item {
+          grid-template-columns: 113px 1fr 57px;
+          font-size: 12px;
+          gap: 6px;
+        }
+        .agent {
+          gap: 4px;
+        }
+        .rail {
+          height: 11px;
+        }
+        .partlabels {
+          font-size: 10px;
+          flex-wrap: wrap;
+        }
+        .meta {
+          font-size: 12px;
+        }
+        .menu {
+          display: grid;
+        }
+        .key label:last-child {
+          margin-left: 0;
+        }
+        .navs button {
+          display: none;
+        }
+      }
+      html {
+        scroll-padding-top: 12px;
+      }
+      .section {
+        margin: 36px 0 0;
+      }
+      .section h2 {
+        font-weight: 570;
+        font-size: 19px;
+      }
+      .sectionTitle,
+      .legend,
+      .resources,
+      .duration {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .sectionTitle {
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .legend {
+        font-size: 12px;
+        color: var(--dim);
+        gap: 7px;
+      }
+      .legend i {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-left: 10px;
+      }
+      .pad {
+        padding: 10px 18px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .section .note {
+        margin: 9px 0 0;
+        font-size: 13px;
+      }
+      .sectionTitle .note {
+        margin: 0;
+      }
+      .section table {
+        white-space: nowrap;
+        border-spacing: 0;
+      }
+      .section td,
+      .section th {
+        padding: 12px 10px;
+        font-size: 14px;
+      }
+      .section th {
+        font-size: 13px;
+      }
+      .section table tr:last-child {
+        border-bottom: 0;
+      }
+      .section table td:not(:first-child) {
+        font: 13px var(--mono);
+      }
+      .section table .agent {
+        font-size: 14px;
+      }
+      .section table tr.sep {
+        border-top: 1px dashed var(--dim);
+      }
+      #matrix td:not(:first-child),
+      #matrix th:not(:first-child) {
+        text-align: center;
+        padding: 5px 6px;
+      }
+      #matrix .agent {
+        justify-content: center;
+      }
+      #matrix td:first-child {
+        width: 28%;
+      }
+      #matrix td button {
+        text-align: left;
+      }
+      #matrix td button:hover,
+      .resources a:hover {
+        text-decoration: underline;
+      }
+      #matrix td button small {
+        display: block;
+        color: var(--dim);
+        font-size: 12px;
+        margin-top: 3px;
+      }
+      #matrix b,
+      .legend b {
+        border-radius: 4px;
+        font: 12px var(--mono);
+        padding: 4px 6px;
+      }
+      #matrix b {
+        display: block;
+        font-size: 13px;
+        padding: 11px;
+      }
+      .p2 {
+        background: #14362c;
+        color: #87dfbb;
+      }
+      .p1 {
+        background: #3b3020;
+        color: #f6c979;
+      }
+      .p0 {
+        background: #422328;
+        color: #fba1a8;
+      }
+      .light .p2 {
+        background: #def6eb;
+        color: #165744;
+      }
+      .light .p1 {
+        background: #fff1d4;
+        color: #7c4904;
+      }
+      .light .p0 {
+        background: #ffe2e2;
+        color: #92212e;
+      }
+      .startup {
+        background: #f1bd69;
+      }
+      .modelTime {
+        background: #59b7e4;
+      }
+      .other {
+        background: #a695e6;
+      }
+      .duration {
+        display: grid;
+        grid-template-columns: 165px 1fr 100px;
+        gap: 16px;
+        padding: 12px 6px;
+        width: 100%;
+        text-align: left;
+      }
+      .duration:hover {
+        background: var(--track);
+      }
+      .duration strong {
+        text-align: right;
+        font: 13px var(--mono);
+      }
+      .duration .rail {
+        display: flex;
+        height: 18px;
+        overflow: hidden;
+      }
+      .duration .rail span {
+        height: 100%;
+      }
+      .duration small {
+        display: block;
+        color: var(--dim);
+        margin-top: 5px;
+        font-size: 12px;
+      }
+      .duration.sep {
+        border-top: 1px dashed var(--line);
+      }
+      .reading {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin: 20px 0;
+      }
+      .reading h3 {
+        font-size: 15px;
+        font-weight: 540;
+      }
+      #about p {
+        color: var(--mid);
+        line-height: 1.65;
+        margin: 8px 0 12px;
+      }
+      details {
+        padding: 15px 0;
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .resources {
+        gap: 12px 24px;
+        margin: 15px 0;
+      }
+      .resources a,
+      details a {
+        color: var(--mint);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: var(--dim);
+      }
+      @media (max-width: 800px) {
+        .reading {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .section {
+          margin-top: 25px;
+        }
+        .section h2 {
+          font-size: 17px;
+        }
+        .pad {
+          padding: 7px;
+        }
+        .legend {
+          font-size: 11px;
+          gap: 4px;
+        }
+        .legend i {
+          margin-left: 3px;
+        }
+        .section td,
+        .section th {
+          padding: 9px 5px;
+        }
+        .duration {
+          grid-template-columns: 1fr auto;
+          gap: 6px;
+          padding: 10px 4px;
+        }
+        .duration > div {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .duration strong {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .duration small {
+          font-size: 11px;
+        }
+        .section table td:first-child,
+        .section table th:first-child {
+          position: sticky;
+          left: 0;
+          background: var(--panel);
+          z-index: 1;
+          white-space: normal;
+          min-width: 124px;
+        }
+        .section table .agent {
+          font-size: 12px;
+        }
+        .section .note {
+          font-size: 12px;
+        }
+        #matrix td button small {
+          display: none;
+        }
+        #matrix th .agent {
+          font-size: 10px;
+          display: grid;
+          justify-items: center;
+        }
+        #matrix th .icon {
+          display: none;
+        }
+        #matrix td:not(:first-child),
+        #matrix th:not(:first-child) {
+          padding: 3px 2px;
+          white-space: normal;
+        }
+        #matrix b {
+          padding: 7px 2px;
+          font-size: 11px;
+        }
+        #matrix td:first-child,
+        #matrix th:first-child {
+          font-size: 11px;
+          min-width: 65px;
+          width: 24%;
+        }
+        #matrix th {
+          font-size: 10px;
+        }
+        #matrix th .agent {
+          display: block;
+          line-height: 1.2;
+        }
+        .section table td:not(:first-child) {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="navs">
+          <a class="brand" href="#top"
+            ><svg width="30" height="30" viewBox="0 0 30 30">
+              <rect width="30" height="30" fill="#ffffff" rx="8" />
+              <path d="M6 21l6-12h4l-6 12zm7 0 6-12h4l-6 12zm7 0 2-4h3l-2 4z" fill="#101415" /></svg
+            >Agent Overhead Bench</a
+          ><a class="on" href="#top">Comparison</a><a href="#metrics">Breakdown</a><a href="#tasks">Tasks</a
+          ><a href="#setup">Versions</a><a href="#about">Methodology</a>
+        </div>
+        <div class="actions">
+          <a id="github" aria-label="GitHub" href="https://github.com/Tom910/agent-overhead-bench"
+            ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.6 4.6 0 0 1 7 6.7a4 4 0 0 1 .1-3s1-.3 3.1 1.1a11 11 0 0 1 5.8 0C18 3.4 19 3.7 19 3.7a4 4 0 0 1 .1 3A4.6 4.6 0 0 1 20.4 10c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.1V22c0 .3.2.6.8.5A11 11 0 0 0 12 1"
+              /></svg
+            >GitHub</a
+          ><button class="theme" aria-label="Switch color theme" onclick="theme()"></button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <noscript
+        ><style>
+          .hero,
+          .lower,
+          #tasks,
+          #timing,
+          #setup {
+            display: none;
+          }
+        </style>
+        <h1>DeepSeek V4.1 Flash 1214</h1>
+        <table>
+          <tr>
+            <th>CLI</th>
+            <th>Passed</th>
+            <th>Mean cost</th>
+            <th>Median time</th>
+          </tr>
+          STATIC_ROWS
+        </table>
+        <p>
+          Claude Code ran separately with web search off. Enable JavaScript for the interactive charts.
+        </p></noscript
+      >
+      <div class="heading">
+        <h1>Agent comparison</h1>
+        <div class="meta">
+          <span><b>5</b> CLIs</span><span><b>8</b> tasks</span><span><b>80</b> runs</span
+          ><span>Dec 2026 · High effort</span>
+        </div>
+      </div>
+      <section class="panel hero">
+        <div class="tools">
+          <div class="model">
+            <svg width="24" height="21" viewBox="0 0 28 23">
+              <path
+                fill="#588cff"
+                d="M1 6Q5 5 11 10Q15 4 21 9Q20 3 27 2L25 7L28 9Q25 11 22 11Q22 20 13 21Q3 21 1 6Z"
+              />
+              <circle cx="17" cy="11" r="1.4" fill="white" /></svg
+            >DeepSeek V4.1 Flash <small>1214</small>
+          </div>
+          <div class="segment" id="axis"></div>
+        </div>
+        <div id="plot" class="plot" aria-label="Pass rate by cost or time"></div>
+        <div class="key">
+          <span>Select an agent for run details and cost breakdown</span
+          ><label
+            ><input type="checkbox" id="claude" checked onchange="render()" />Claude Code † &nbsp;·&nbsp; Separate
+            runs with web search off</label
+          >
+        </div>
+      </section>
+      <section class="lower" id="metrics">
+        <aside class="menu">
+          <select id="task" aria-label="Task for breakdown" onchange="board()"></select>
+          <div id="choices" style="display: contents"></div>
+        </aside>
+        <div class="panel board">
+          <div class="board-title">
+            <h2 id="metric"></h2>
+            <span class="info" id="direction"></span>
+          </div>
+          <div id="bars"></div>
+          <p class="note" id="explain"></p>
+        </div>
+      </section>
+      <section id="tasks" class="section">
+        <div class="sectionTitle">
+          <h2>Results by task</h2>
+          <span class="legend"
+            ><b class="p2">2/2</b> Both passed <b class="p1">1/2</b> One passed <b class="p0">0/2</b> Neither
+            passed</span
+          >
+        </div>
+        <div class="panel pad scroll"><table id="matrix"></table></div>
+        <p class="note">
+          Select a task name to compare its cost, time and tokens above. Each cell shows two attempts. † Claude
+          Code ran in a separate session.
+        </p>
+      </section>
+      <section class="section" id="timing">
+        <div class="sectionTitle">
+          <h2>Where the time goes</h2>
+          <span class="legend"
+            ><i class="startup"></i>Startup <i class="modelTime"></i>Model requests <i class="other"></i>Tools and
+            CLI</span
+          >
+        </div>
+        <div class="panel pad" id="timeline"></div>
+        <p class="note">
+          Mean elapsed time per run, including failures. Overlapping requests count once. Tool activity overlaps
+          with CLI work, so the two share one segment. Setup and verification are excluded.
+        </p>
+      </section>
+      <section class="section" id="setup">
+        <div class="sectionTitle">
+          <h2>Versions and usage</h2>
+          <span class="note">16 graded runs per CLI · High reasoning effort requested</span>
+        </div>
+        <div class="panel pad scroll"><table id="versions"></table></div>
+        <p class="note">
+          Request counts include successful model calls. Costs use fixed prices per million tokens. Uncached input
+          costs $0.15, cached input $0.003 and output $0.60. Actual charges can vary.
+        </p>
+      </section>
+      <section class="section" id="about">
+        <h2>How to interpret these results</h2>
+        <div class="reading">
+          <article>
+            <h3>What stayed the same?</h3>
+            <p>
+              Each CLI got the same eight reviewed DeepSWE tasks, repository revisions and native verifiers on one
+              Linux host. Each task ran twice. A single additional pass changes the overall rate by 6.25 percentage
+              points.
+            </p>
+          </article>
+          <article>
+            <h3>What changed between runs?</h3>
+            <p>
+              Codex ran in the first batch. Claude Code ran alone with web search disabled. We then reran Pi,
+              Hermes and OMP together with high effort set by the proxy, including startup probes. Host load and
+              cache state varied.
+            </p>
+          </article>
+          <article>
+            <h3>What does high effort mean?</h3>
+            <p>
+              We checked the outgoing setting for each successful model request. The APIs use different fields. A
+              matching setting does not guarantee equal reasoning work. The data measures these CLI configurations
+              on this small task set.
+            </p>
+          </article>
+        </div>
+        <details>
+          <summary>Why did Codex cost more than in October?</summary>
+          <p>
+            Across 16 runs, Codex made 1,743 requests, up from 1,023 in October. Uncached input rose from 1.40M to
+            11.81M tokens. Output rose from 1.18M to 2.79M. At the same reference rates, total cost rose from $1.235
+            to $4.101.
+          </p>
+          <p>
+            In 59 requests, Codex sent over 50,000 uncached tokens per request. Those uncached tokens alone cost
+            $1.43. The model and CLI versions both changed. The records cannot explain why cache reuse fell.
+            <a href="https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-10-24"
+              >October evidence ↗</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Which attempts are excluded?</summary>
+          <p>
+            We kept failed grades. We excluded four early setup failures, one interrupted Claude Code attempt on
+            Ink and three stopped starts that used the earlier proxy. The replacement runs have full grades. Costs
+            cover the 80 graded runs only. The
+            <a href="https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-12-14"
+              >earlier December collection</a
+            >
+            retains the previous settings.
+          </p>
+        </details>
+        <div class="resources">
+          <a href="explorer.html">Full report and comparisons ↗</a><a href="data/analysis.json">Run data</a
+          ><a href="data/claude-analysis.json">Claude Code data</a><a href="data/effort.json">Effort records</a
+          ><a href="data/summary.json">Verifier records</a
+          ><a href="data/claude-summary.json">Claude Code grades</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Reference prices · Two runs per task · Linux ·
+        <button class="textlink" onclick="method()">Methodology</button></span
+      ><a href="https://github.com/Tom910/agent-overhead-bench/tree/main/evidence/linux-results-2026-12-16"
+        >View data and verification records ↗</a
+      >
+    </footer>
+    <dialog id="sheet" aria-label="Run details" class="panel sheet"></dialog>
+    <script>
+      const agents = DATA_HERE;
+      const $ = (id) => document.getElementById(id),
+        svg = (p, s = 20) =>
+          '<svg aria-hidden="true" width="' +
+          s +
+          '" height="' +
+          s +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+          p +
+          "</svg>",
+        path = (d) => '<path d="' + d + '"/>',
+        rays = (n, r) =>
+          Array.from(
+            { length: n },
+            (_, i) => '<path transform="rotate(' + (360 * i) / n + ' 12 12)" d="M12 2V' + r + '"/>',
+          ).join("");
+      const brands = {
+        pi: [
+          "Pi",
+          "#ff68ad",
+          "#b82665",
+          '<path fill="currentColor" stroke="none" d="M2 5h20v4h-3v11h-5V9H9v8H7v3H2v-4h3V9H2z"/>',
+        ],
+        codex: [
+          "Codex",
+          "#37d7b0",
+          "#00755d",
+          Array.from(
+            { length: 6 },
+            (_, i) =>
+              '<path transform="rotate(' +
+              60 * i +
+              ' 12 12)" d="M12 8L6.8 11v5.5a5.1 5.1 0 0 0 9.5 2.6" stroke-width="1.5"/>',
+          ).join(""),
+        ],
+        hermes: [
+          "Hermes Agent",
+          "#ffcf46",
+          "#945900",
+          '<path fill="currentColor" stroke="none" d="M2 3l6 3 4-3 4 3 6-3-2 7-3-1-5 3-5-3-3 1zM5 11l5 3v6l-5-3zm14 0-5 3v6l5-3zM11 13h2v9h-2z"/>',
+        ],
+        omp: [
+          "OMP",
+          "#bd78ff",
+          "#6a43ca",
+          '<text x="2" y="20" font-size="24" font-family="Georgia" stroke="none" fill="currentColor" font-weight="bold">π</text>',
+        ],
+        "claude-code": ["Claude Code †", "#ff9065", "#ad4716", rays(13, 12)],
+      };
+      let axisKey = "cost",
+        metricKey = "rate",
+        light = false;
+      agents.forEach((a) => {
+        a.row = a.entries[0];
+        a.name = brands[a.id][0];
+        a.extra = a.id === "claude-code";
+      });
+      const color = (a) => brands[a.id][light ? 2 : 1],
+        icon = (a) =>
+          '<span class="icon ' + a.id + '" style="--c:' + color(a) + '">' + svg(brands[a.id][3], 22) + "</span>",
+        visible = () => agents.filter((a) => !a.extra || $("claude").checked);
+      const pct = (x) => +x.toFixed(1) + "%",
+        money = (x) => "$" + x.toFixed(3),
+        minutes = (x) => x.toFixed(1) + " min",
+        tokens = (x) => x.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 });
+      const metrics = {
+        rate: [
+          "Pass rate",
+          pct,
+          "M12 2a10 10 0 1 0 .01 0M8 12l3 3 5-6",
+          "Each CLI ran each task twice. One run changes the pass rate by 6.25 percentage points.",
+        ],
+        cost: [
+          "Cost per task",
+          money,
+          "M12 2v20M18 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6",
+          "Mean cost at reference prices. Includes failed runs.",
+        ],
+        time: [
+          "Median time",
+          minutes,
+          "M12 2a10 10 0 1 0 .01 0M12 6v6l4 2",
+          "Elapsed agent time, excluding setup and verification.",
+        ],
+        cache: [
+          "Cache reuse",
+          pct,
+          "M3 6l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4",
+          "Median share of input tokens served from cache per run.",
+        ],
+        input: [
+          "Input tokens",
+          tokens,
+          "M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5",
+          "Median input tokens per run, including cached tokens.",
+        ],
+        output: ["Output tokens", tokens, "M12 15V3M7 8l5-5 5 5M3 16v5h18v-5", "Median output tokens per run."],
+      };
+      function chart() {
+        $("axis").innerHTML = ["cost", "time"]
+          .map(
+            (k) =>
+              '<button aria-pressed="' +
+              (axisKey === k) +
+              '" data-axis="' +
+              k +
+              '">' +
+              (k === "cost" ? "Cost" : "Time") +
+              "</button>",
+          )
+          .join("");
+        $("axis").onclick = (e) => {
+          if (e.target.dataset.axis) {
+            axisKey = e.target.dataset.axis;
+            chart();
+          }
+        };
+        const plot = $("plot"),
+          w = plot.clientWidth,
+          h = plot.clientHeight,
+          m = innerWidth <= 740,
+          t = axisKey === "time",
+          l = m ? 36 : 84,
+          r = w - (m ? 12 : 22),
+          b = h - 54,
+          x = (v) => l + ((r - l) * Math.log(v / (t ? 3.6 : 0.043))) / Math.log(t ? 3.5 : 7.9),
+          y = (v) => b - ((v - 65) * (b - 15)) / 26;
+        let lines = "",
+          points = "";
+        const line = (x1, y1, x2, y2, attr = 'class="grid"') =>
+            (lines += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" ' + attr + "/>"),
+          label = (a, d, str, cls = "tick", anchor = "middle") =>
+            (lines +=
+              '<text class="' +
+              cls +
+              '" x="' +
+              a +
+              '" y="' +
+              d +
+              '" text-anchor="' +
+              anchor +
+              '">' +
+              str +
+              "</text>");
+        for (let p = 70; p <= 90; p += 5) {
+          line(l, y(p), r, y(p));
+          label(l - 10, y(p) + 4, p + "%", "tick", "end");
+        }
+        for (let v of t
+          ? m
+            ? [4, 6, 8, 12]
+            : [4, 5, 6, 8, 10, 12]
+          : m
+            ? [0.05, 0.09, 0.16, 0.3]
+            : [0.05, 0.07, 0.1, 0.14, 0.2, 0.3]) {
+          line(x(v), 15, x(v), b);
+          label(x(v), b + 20, t ? v + "m" : "$" + v.toFixed(2));
+        }
+        line(l, 15, l, b, 'stroke="#777"');
+        line(l, b, r, b, 'stroke="#777"');
+        label((l + r) / 2, h - 6, (t ? "Median time (min)" : "Average cost per task") + " · log scale", "axis");
+        if (!m)
+          lines +=
+            '<text class="axis" transform="translate(17 ' +
+            b / 2 +
+            ') rotate(-90)" text-anchor="middle">Pass rate</text>';
+        else label(l, 10, "Pass rate", "axis", "start");
+        const all = visible().sort((a, b) => a.row[axisKey] - b.row[axisKey]);
+        for (const a of all) {
+          const row = a.row,
+            c = color(a),
+            cx = x(row[axisKey]),
+            cy = y(row.rate),
+            pair = all.filter((o) => o.row.rate === row.rate),
+            shared = pair.length > 1,
+            left = pair[0] === a;
+          const shift = shared && (m || x(pair[0].row[axisKey]) - l < 160);
+          const flip = shared ? !shift && left : cx > (l + r) / 2;
+          const py = cy + (shift ? (left ? -21 : 21) : 0);
+          if (shift) {
+            line(cx, cy, cx, py, 'stroke="' + c + '"');
+            lines += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + c + '"/>';
+          }
+          points +=
+            '<button class="pt ' +
+            (flip ? "flip" : "") +
+            '" style="left:' +
+            cx +
+            "px;top:" +
+            py +
+            "px;--c:" +
+            c +
+            '" onclick="detail(' +
+            agents.indexOf(a) +
+            ')">' +
+            icon(a) +
+            '<span class="lab"><strong>' +
+            a.name +
+            "</strong><small>" +
+            pct(row.rate) +
+            " · " +
+            metrics[axisKey][1](row[axisKey]) +
+            "</small></span></button>";
+        }
+        plot.innerHTML = '<svg width="' + w + '" height="' + h + '">' + lines + "</svg>" + points;
+      }
+      const tasks = [
+        "All tasks",
+        "cattrs",
+        "Happy DOM",
+        "Ink",
+        "psd-tools",
+        "SuperJSON",
+        "Textual",
+        "TOMLKit",
+        "True Myth",
+      ];
+      $("task").innerHTML = tasks.map((n) => "<option>" + n + "</option>").join("");
+      function board() {
+        const j = $("task").selectedIndex;
+        const k = metricKey,
+          [name, fmt, , note] = metrics[k],
+          high = ["rate", "cache"].includes(k);
+        $("choices").innerHTML = Object.entries(metrics)
+          .map(
+            ([key, [title, , d]]) =>
+              '<button aria-pressed="' +
+              (k === key) +
+              '" onclick="metricKey=\'' +
+              key +
+              "';board()\">" +
+              svg(path(d), 16) +
+              title +
+              "</button>",
+          )
+          .join("");
+        $("metric").textContent = name;
+        $("direction").textContent =
+          (j ? tasks[j] : "All tasks") + "  ·  " + (high ? "High to low" : "Low to high");
+        $("explain").textContent = j && k === "rate" ? "Two runs per CLI on " + tasks[j] + "." : note;
+        const list = visible(),
+          max = high ? 100 : Math.max(...list.map((a) => a.entries[j][k]));
+        $("bars").innerHTML = list
+          .sort(
+            (a, b) => Number(a.extra) - Number(b.extra) || (high ? -1 : 1) * (a.entries[j][k] - b.entries[j][k]),
+          )
+          .map((a, i) => {
+            const btn =
+              '<button class="item" style="--c:' +
+              color(a) +
+              '" onclick="detail(' +
+              agents.indexOf(a) +
+              ')"><span class="agent"><em>' +
+              (a.extra ? "†" : "0" + (1 + list.findIndex((o) => o.entries[j][k] === a.entries[j][k]))) +
+              "</em>" +
+              icon(a) +
+              a.name +
+              '</span><span class="rail"><i style="--w:' +
+              (100 * a.entries[j][k]) / (max || 1) +
+              '%"></i></span><span class="num">' +
+              fmt(a.entries[j][k]) +
+              "</span></button>";
+            return a.extra ? '<div class="separate">' + btn + "</div>" : btn;
+          })
+          .join("");
+      }
+      const sheet = $("sheet");
+      function modal(title, html) {
+        sheet.innerHTML =
+          '<div class="sheet-title"><h2>' +
+          title +
+          '</h2><button class="close" aria-label="Close" onclick="sheet.close()">×</button></div>' +
+          html;
+        sheet.showModal();
+      }
+      sheet.onclick = (e) => {
+        const b = sheet.getBoundingClientRect();
+        if (
+          e.target === sheet &&
+          (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+        )
+          sheet.close();
+      };
+      function breakdown(row) {
+        const colors = light ? ["#16836d", "#7150b3", "#bb6025"] : ["#53d9b0", "#af92fd", "#ffad61"];
+        return (
+          '<h3>Average cost per task · rounded estimates</h3><div class="parts">' +
+          row.split
+            .map((v, i) => '<i style="width:' + (v / row.cost) * 100 + "%;background:" + colors[i] + '"></i>')
+            .join("") +
+          '</div><div class="partlabels">' +
+          row.split
+            .map(
+              (v, i) =>
+                '<span><i style="background:' +
+                colors[i] +
+                '"></i>' +
+                ["Uncached input", "Cached input", "Output"][i] +
+                " " +
+                money(v) +
+                "</span>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function detail(i) {
+        const a = agents[i],
+          row = a.row;
+        modal(
+          icon(a) + a.name,
+          "<p>" +
+            a.version +
+            (a.extra ? " · Separate run with web search off." : "") +
+            '</p><div class="stats">' +
+            ["rate", "cost", "time", "cache"]
+              .map((k) => "<div><span>" + metrics[k][0] + "</span><b>" + metrics[k][1](row[k]) + "</b></div>")
+              .join("") +
+            "</div>" +
+            breakdown(row) +
+            "<h3>" +
+            row.passed +
+            " of " +
+            row.n +
+            " runs passed</h3><table><tr><th>Task</th><th>Passed</th><th>Cost</th><th>Time</th><th>Cache</th></tr>" +
+            a.entries
+              .slice(1)
+              .map(
+                (e, i) =>
+                  '<tr><td title="' +
+                  e.task +
+                  '">' +
+                  ["cattrs", "Happy DOM", "Ink", "psd-tools", "SuperJSON", "Textual", "TOMLKit", "True Myth"][i] +
+                  "</td><td>" +
+                  e.passed +
+                  "/" +
+                  e.n +
+                  "</td><td>" +
+                  money(e.cost) +
+                  "</td><td>" +
+                  minutes(e.time) +
+                  "</td><td>" +
+                  pct(e.cache) +
+                  "</td></tr>",
+              )
+              .join("") +
+            "</table><p>Mean time per run · " +
+            minutes(row.mean.model / 60000) +
+            " in model requests · " +
+            minutes(row.mean.other / 60000) +
+            " in tools and other work · " +
+            (row.mean.startup / 1000).toFixed(1) +
+            " s at startup.</p>",
+        );
+      }
+      function method() {
+        modal(
+          "How to read the chart",
+          '<p>Each CLI ran eight tasks twice on Linux with DeepSeek V4.1 Flash 1214. Claude Code ran separately with web search disabled.</p><p>Each large marker shows the pass rate for 16 runs and either mean cost per task or median agent time. The horizontal scale is logarithmic. Select a task in the breakdown to compare its two runs per CLI.</p><p>Costs use reference prices. Time excludes setup and verification. Failed runs count. This small sample measures overhead on these tasks. It cannot establish general coding ability.</p><a href="https://github.com/Tom910/agent-overhead-bench">Read the benchmark documentation ↗</a>',
+        );
+      }
+      const taskLabels = [
+        "Partial structuring recovery",
+        "Deterministic intersection observer",
+        "Grid box layout",
+        "Blend range API",
+        "Error stack serialization",
+        "RichLog follow state",
+        "Table converters",
+        "Iterable collection combinators",
+      ];
+      function inspectTask(i) {
+        $("task").selectedIndex = i;
+        board();
+        $("metrics").scrollIntoView();
+        $("task").focus({ preventScroll: true });
+      }
+      function sections() {
+        const list = visible(),
+          tag = (a) => '<span class="agent">' + icon(a) + a.name + "</span>";
+        $("matrix").innerHTML =
+          '<thead><tr><th scope="col">Task</th>' +
+          list.map((a) => '<th scope="col">' + tag(a) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          tasks
+            .slice(1)
+            .map(
+              (task, i) =>
+                '<tr><td><button onclick="inspectTask(' +
+                (i + 1) +
+                ')">' +
+                task +
+                "<small>" +
+                taskLabels[i] +
+                "</small></button></td>" +
+                list
+                  .map((a) => {
+                    const e = a.entries[i + 1];
+                    return '<td><b class="p' + e.passed + '">' + e.passed + "/" + e.n + "</b></td>";
+                  })
+                  .join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody>";
+        const max = Math.max(...list.map((a) => a.row.mean.total));
+        $("timeline").innerHTML = list
+          .map((a) => {
+            const m = a.row.mean;
+            const parts = ["startup", "model", "other"]
+              .map(
+                (k, i) =>
+                  '<span class="' +
+                  ["startup", "modelTime", "other"][i] +
+                  '" style="width:' +
+                  (100 * m[k]) / max +
+                  '%"></span>',
+              )
+              .join("");
+            return (
+              '<button class="duration ' +
+              (a.extra ? "sep" : "") +
+              '" onclick="detail(' +
+              agents.indexOf(a) +
+              ')">' +
+              tag(a) +
+              '<div><div class="rail">' +
+              parts +
+              "</div><small>" +
+              (m.startup / 1000).toFixed(1) +
+              " s startup · " +
+              minutes(m.model / 60000) +
+              " model · " +
+              minutes(m.other / 60000) +
+              " other</small></div><strong>" +
+              minutes(m.total / 60000) +
+              "</strong></button>"
+            );
+          })
+          .join("");
+        $("versions").innerHTML =
+          "<thead><tr>" +
+          ["Agent", "CLI version", "API", "Requests", "Median cache reuse", "Total cost"]
+            .map((v) => '<th scope="col">' + v + "</th>")
+            .join("") +
+          "</tr></thead><tbody>" +
+          list
+            .map(
+              (a) =>
+                '<tr class="' +
+                (a.extra ? "sep" : "") +
+                '"><td>' +
+                tag(a) +
+                "</td><td>" +
+                a.version.match(/[0-9]+[.][0-9]+[.][0-9]+/)[0] +
+                "</td><td>" +
+                (a.extra ? "Messages" : a.id === "codex" ? "Responses" : "Chat Completions") +
+                "</td><td>" +
+                a.row.requests.toLocaleString("en-US") +
+                "</td><td>" +
+                pct(a.row.cache) +
+                "</td><td>" +
+                money(a.row.total) +
+                "</td></tr>",
+            )
+            .join("") +
+          "</tbody>";
+      }
+      function render() {
+        chart();
+        board();
+        sections();
+      }
+      function theme() {
+        light = !light;
+        document.documentElement.classList.toggle("light", light);
+        init();
+      }
+      function init() {
+        document.querySelector(".theme").innerHTML = svg(
+          light ? path("M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z") : rays(8, 4) + '<circle cx="12" cy="12" r="4"/>',
+          17,
+        );
+        render();
+      }
+      addEventListener("resize", chart);
+      init();
+    </script>
+  </body>
+</html>

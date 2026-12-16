@@ -1,0 +1,22 @@
+{
+  "dataset": "linux-results-2026-12-16",
+  "official_release": false,
+  "exported": "2026-12-16T06:39:20.437Z",
+  "artifacts": {
+    "analysis.json": "sha256:3bdf80a7141d33ba079299ce0234c57f7986631f11017665a8ff10c6628a6e0e",
+    "summary.json": "sha256:47935721c392113568c507e700274305e62dc828225ce543bd1fc0632e9e60dd",
+    "claude-analysis.json": "sha256:c97bb6bda63336bbaaee13f279668a12165c2a90da54a6f617ab68801c23598d",
+    "claude-summary.json": "sha256:b6021a9f83b78eb11cc07fb1e8a2f1a21cedeecf18312a857c365454c52a51db",
+    "effort.json": "sha256:4272abf85355006ed71ed0ef469caffc6cbc044797464cea17f373977d193cb3",
+    "index.html": "sha256:b40c1ecfddd3e46c130f08b1156a22b938bce13851cfb40c46b2a4c51967cf07",
+    "report.json": "sha256:727e53557130711a2ec1f5acaea0f715f705c1cc2da0fdfe520a69a19ff1f7dc",
+    "README.md": "sha256:55a82dcf6e24010e4b40417aef58333b3163394d4b1946d70e822e3f4318347a",
+    "analysis.html": "sha256:2699d863b509e4f2271b35535bdb68c800be4227ab1147b08946498ee22f7cc2",
+    "report.html": "sha256:2699d863b509e4f2271b35535bdb68c800be4227ab1147b08946498ee22f7cc2",
+    "analysis.md": "sha256:e9aa997d52b1780636583a48ad1a20feb1c9177ca2abd618a2d1376330df4cdf",
+    "diagnostics.json": "sha256:674ab01da285e6dd824f2a21a58226706f920ba4d11d86c757e18af623b9500b",
+    "decision-cards.json": "sha256:7b682fb08750e4230687264f06b54b67f8e6a43756ede88f1335fcdc576f21c3",
+    "comparison.json": "sha256:18b6a66db1f8e36e1c73b705253bc6c2d025b429e4274e14fd7e7b64832a229d"
+  },
+  "site_index_sha256": "sha256:c3883de8aadbc3e277dd9c737d8d77b3ff22620a19a29f546aa9a3665dee2ec7"
+}

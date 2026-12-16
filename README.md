@@ -15,26 +15,26 @@ Official v1 results are unpublished until the v1 dataset ships.
 
 Collection is complete for the four-CLI comparison on `deepseek/deepseek-v4.1-flash-1214` (64/64 attempts).
 
-Four CLIs each ran eight tasks twice on one Linux host. Runs overlapped, so host load and provider cache state varied. The verifier recorded 54 passes and 10 failures.
+Each CLI ran eight tasks twice on one Linux host. All successful model requests specified high effort. Codex ran in the original batch. Pi, Hermes and OMP ran together in a later batch with effort fixed by the proxy. Host load and cache state varied. The verifier recorded 50 passes and 14 failures.
 
 | CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | codex @ codex-cli 0.177.4 | 14/16 | 87.5% | $0.256 | 10.0 min | 95.6% |
-| hermes @ Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077 | 13/16 | 81.3% | $0.058 | 4.8 min | 97.4% |
-| omp @ omp/19.6.1 | 12/16 | 75.0% | $0.065 | 5.1 min | 98.1% |
-| pi @ 1.10.0 | 15/16 | 93.8% | $0.051 | 4.3 min | 97.7% |
+| hermes @ Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077 | 12/16 | 75.0% | $0.052 | 4.8 min | 96.6% |
+| omp @ omp/19.6.1 | 11/16 | 68.8% | $0.060 | 5.1 min | 98.1% |
+| pi @ 1.10.0 | 13/16 | 81.3% | $0.055 | 5.2 min | 97.9% |
 
-Reference cost for the 64 runs was **$6.884**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the interactive comparison. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
+Reference cost for the 64 runs was **$6.772**. This estimate is not actual billing. Provider prices vary by UTC window. The full explorer includes a baseline for each metric. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
 
 ### Claude Code · separate series
 
-Claude Code ran later, by itself, with web search disabled. Its results are separate from the four-CLI comparison. The 16 graded runs had a total reference cost of **$1.130**. The credit guard stopped the first Ink attempt before grading. Its replacement is included. The incomplete attempt is outside the total.
+Claude Code ran alone between the two batches, with web search disabled. Its results are separate from the four-CLI comparison. The 16 graded runs had a total reference cost of **$1.130**. The credit guard stopped the first Ink attempt before grading. Its replacement is included. The incomplete attempt is outside the total.
 
 | CLI | Native passes | Pass rate | Mean cost per task | Median time | Median cache rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | claude-code @ 2.1.347 (Claude Code) | 12/16 | 75.0% | $0.071 | 4.2 min | 94.0% |
 
-[Evidence and reproduction](evidence/linux-results-2026-12-14/README.md) · [Detailed analysis](evidence/linux-results-2026-12-14/analysis.md) · [September mixed-host snapshot](evidence/nonclaude-results-2026-09-14/README.md)
+[Evidence and reproduction](evidence/linux-results-2026-12-16/README.md) · [Detailed analysis](evidence/linux-results-2026-12-16/analysis.md) · [September mixed-host snapshot](evidence/nonclaude-results-2026-09-14/README.md)
 <!-- CURRENT-CAMPAIGN:END -->
 
 ## Earlier local fixture pilot

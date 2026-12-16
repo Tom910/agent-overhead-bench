@@ -10,17 +10,18 @@ import type { CurrentCampaign } from "./current-campaign.js";
 import { MODEL_1214, REFERENCE_1214_BOOK } from "./reference-pricing.js";
 import { buildValidityDiagnostics } from "./validity-diagnostics.js";
 
-export const FLASH_DATASET = "linux-results-2026-12-14";
+export const FLASH_DATASET = "linux-results-2026-12-16";
 const primaryVersions = new Map([
   ["codex", "codex-cli 0.177.4"], ["pi", "1.10.0"], ["omp", "omp/19.6.1"],
   ["hermes", "Hermes Agent v1.0.4 (2026.9.24) · upstream 3158e077"],
 ]);
 const claudeVersions = new Map([["claude-code", "2.1.347 (Claude Code)"]]);
 const approved = {
+  "analysis.json": "sha256:3bdf80a7141d33ba079299ce0234c57f7986631f11017665a8ff10c6628a6e0e",
+  "summary.json": "sha256:47935721c392113568c507e700274305e62dc828225ce543bd1fc0632e9e60dd",
   "claude-analysis.json": "sha256:c97bb6bda63336bbaaee13f279668a12165c2a90da54a6f617ab68801c23598d",
   "claude-summary.json": "sha256:b6021a9f83b78eb11cc07fb1e8a2f1a21cedeecf18312a857c365454c52a51db",
-  "analysis.json": "sha256:d98bbb2a77a38919d96cf06c53de2dd891185778417dd1e8de51b2952cba339f",
-  "summary.json": "sha256:f84f5d96085203fb9d1c6596887fc455c0950b417ba1ffaa10ce7936cc7a657c",
+  "effort.json": "sha256:4272abf85355006ed71ed0ef469caffc6cbc044797464cea17f373977d193cb3"
 };
 type Slot = { run_id: string; harness: string; version: string; task: string; rep: number; outcome: string;
   run_sha256: string; events_sha256: string; native_sha256: string; reward: number; requests: number;
@@ -79,6 +80,19 @@ export function checkFlashSlots(data: AnalysisExport, summary: Summary, primary?
   return group;
 }
 
+export function checkEffort(records: Record<string, {effort:string; parameter:string; successful_requests:number;
+    upstream_sha256:string;events_sha256:string;reasoning_output:number}>, attempts: AnalysisExport["attempts"]) {
+  check(Object.keys(records).length === attempts.length, "effort record count differs");
+  for (const a of attempts) {
+    const entry = records[a.run_id];
+    const key = a.harness === "codex" ? "reasoning.effort" : a.harness === "claude-code" ? "output_config.effort" : "reasoning_effort";
+    check(entry?.effort === "high" && entry.parameter === key && entry.events_sha256 === a.hashes.events &&
+      /^sha256:[a-f0-9]{64}$/.test(entry.upstream_sha256) && entry.successful_requests === a.request_summary.n_success &&
+      entry.successful_requests > 0 && Number.isSafeInteger(entry.reasoning_output) && entry.reasoning_output >= 0 &&
+      entry.reasoning_output <= (a.request_summary.cumulative_output ?? -1), "effort mismatch for " + a.run_id);
+  }
+}
+
 export function readFlashFile(dir: string, name: string): Buffer {
   const path = join(dir, name), stat = lstatSync(path);
   check(stat.isFile() && stat.size < 32 * 1024 * 1024, "invalid file " + name);
@@ -100,6 +114,7 @@ export function loadFlash(root: string, pointer: Record<string, unknown>, mode: 
     const separate = replayAnalysis(source("claude-analysis.json"));
     const claudeSummary: Summary = source("claude-summary.json");
     checkFlashSlots(separate, claudeSummary, analysis);
+    checkEffort(source("effort.json"), [...analysis.attempts,...separate.attempts]);
     const collection = buildCollectionLedger({ selected: analysis.attempts, superseded: [], interrupted: [],
       selected_dataset: FLASH_DATASET, prior_dataset: null, rates: group.rates });
     const diagnostics = buildValidityDiagnostics({ dataset: FLASH_DATASET, analysis_sha256, attempts: analysis.attempts,
@@ -107,7 +122,7 @@ export function loadFlash(root: string, pointer: Record<string, unknown>, mode: 
     if (mode === "stored") check(readFlashFile(dir, "diagnostics.json").toString() === snapshotJson(diagnostics), "stale diagnostics");
     return { dataset: FLASH_DATASET, analysis_sha256, analysis, diagnostics, groups: [group],
       evidence: { audit: null, audit_dataset: null, conditions: null, conditions_dataset: null },
-      publication: { separate, exported: claudeSummary.as_of, replacementNote: "", collectionNote: "", provenance: {},
+      publication: { separate, exported: summary.as_of, replacementNote: "", collectionNote: "", provenance: {},
         artifacts: { ...approved }, evidenceHashes: {} } };
   } catch (error) {
     if (error instanceof ConfigError) throw error;
