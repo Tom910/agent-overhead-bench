@@ -76,7 +76,7 @@ ${schedule} The verifier recorded ${passed} passes and ${attempts.length - passe
 
 ${markdownTable(rows)}
 
-Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. The full explorer includes a baseline for each metric. The table includes failed runs. ${limits}
+Reference cost for the 64 runs was **$${total.toFixed(3)}**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the full explorer. The table includes failed runs. ${limits}
 
 ### Claude Code · separate series
 

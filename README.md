@@ -24,7 +24,7 @@ Each CLI ran eight tasks twice on one Linux host. All successful model requests 
 | omp @ omp/19.6.1 | 11/16 | 68.8% | $0.060 | 5.1 min | 98.1% |
 | pi @ 1.10.0 | 13/16 | 81.3% | $0.055 | 5.2 min | 97.9% |
 
-Reference cost for the 64 runs was **$6.772**. This estimate is not actual billing. Provider prices vary by UTC window. The full explorer includes a baseline for each metric. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
+Reference cost for the 64 runs was **$6.772**. This estimate is not actual billing. Provider prices vary by UTC window. Each column has its own baseline in the full explorer. The table includes failed runs. Time outside model calls includes CLI work and tools. Partial tool visibility prevents a clean split. The sample contains eight distinct tasks.
 
 ### Claude Code · separate series
 
