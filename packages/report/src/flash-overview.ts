@@ -62,7 +62,61 @@ export function overviewSeries(
   });
 }
 
-export function renderFlashOverview(series: ReturnType<typeof overviewSeries>) {
+import type { PublishedReport } from "./report-document.js";
+import type { pairwiseConfidence } from "./comparison-confidence.js";
+import { snapshotHash } from "./current-1017-snapshot.js";
+
+const archives = [
+  ["10-24", "4e19f8c042e0cf4eccaea847b222131079b425fe0d29a382b8cf03e4170c0bd6"],
+  ["12-14", "d7795f912deb76e1dadc12bceea9fda2f9f8faf115ebfd0e8f0289e4484a348d"],
+] as const;
+
+function requestTrace(a: AnalysisExport["attempts"][number]) {
+  if (!a.timing || !a.requests.length) throw new ConfigError("Missing timeline");
+  return {
+    pass: a.outcome === "completed",
+    ms: a.timing.end_to_end,
+    start: a.timing.startup,
+    requests: a.requests.map((r) => [
+      r.t_start_ms,
+      r.t_end_ms,
+      r.wait_ms,
+      r.input_tokens,
+      r.cached_input_tokens,
+      r.output_tokens,
+      r.cost_usd,
+      r.status,
+    ]),
+  };
+}
+
+export function renderFlashOverview(
+  series: ReturnType<typeof overviewSeries>,
+  attempts: AnalysisExport["attempts"],
+  pairs: ReturnType<typeof pairwiseConfidence>,
+  report: PublishedReport,
+) {
+  const traces: Record<string, ReturnType<typeof requestTrace>> = {};
+  for (const a of attempts) {
+    const j = series.find((s) => s.id === a.harness)?.entries.findIndex((e) => e.task === a.task);
+    const key = [a.harness, j, a.rep].join("/");
+    if (!j || j < 1 || traces[key] || ![0, 1].includes(a.rep)) throw new ConfigError("Invalid timeline slot");
+    traces[key] = requestTrace(a);
+  }
+  if (Object.keys(traces).length !== 80) throw new ConfigError("Incomplete timeline collection");
+  const previous = archives.map(([date, hash]) => {
+    const bytes = readFileSync(
+      new URL("../../../evidence/linux-results-2026-" + date + "/report.json", import.meta.url),
+    );
+    if (snapshotHash(bytes) !== "sha256:" + hash) throw new ConfigError("Historical report changed: " + date);
+    return JSON.parse(bytes.toString()) as PublishedReport;
+  });
+  const history = [...previous, report].map((p) =>
+    p.panels
+      .flatMap((panel) => panel.views[0]!.rows)
+      .filter((r) => series.some((a) => a.id === r.harness))
+      .map((r) => [r.harness, r.version, r.passes, r.selected, r.cost.value, r.time.median! / 60000]),
+  );
   const template = readFileSync(new URL("./flash-overview.html", import.meta.url), "utf8");
   const rows = series.map((a) => {
     const row = a.entries[0]!;
@@ -70,5 +124,6 @@ export function renderFlashOverview(series: ReturnType<typeof overviewSeries>) {
   });
   return template
     .replace("STATIC_ROWS", () => rows.join(""))
+    .replace("EXPLORER_DATA", () => JSON.stringify({ traces, history, pairs }).replaceAll("<", "\\u003c"))
     .replace("DATA_HERE", () => JSON.stringify(series).replaceAll("<", "\\u003c"));
 }

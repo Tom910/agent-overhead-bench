@@ -99,10 +99,11 @@ The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The
 `;
   const rates = report.panels[0]!.rates;
   if (!rates) throw new ConfigError("Missing reference prices");
+  const pairwise = pairwiseConfidence(attempts);
   const site = renderFlashOverview([
     ...overviewSeries(report.panels[0]!.views, analysis, rates),
     ...overviewSeries(separate.views, publication.separate, rates),
-  ]);
+  ], [...attempts, ...publication.separate.attempts], pairwise, report);
   const details = renderAnalysisHtml(analysis, presentation);
   const outputs = new Map<string, string>([
     ["index.html", renderPublishedReport(report, { downloadPrefix: "" })],
@@ -111,7 +112,7 @@ The reviewed DeepSWE adapter preserves the upstream swe-bench-ultra lineage. The
     ["analysis.md", renderAnalysisMarkdown(analysis, presentation)],
     ["diagnostics.json", snapshotJson(diagnostics)], ["decision-cards.json", snapshotJson(buildDecisionSiteData([c]))],
     ["comparison.json", snapshotJson({ schema_version: 1, dataset: c.dataset, analysis_sha256: c.analysis_sha256,
-      method: CONFIDENCE_METHOD, pairwise: pairwiseConfidence(attempts), ...c.evidence })],
+      method: CONFIDENCE_METHOD, pairwise, ...c.evidence })],
   ]);
   const artifacts = { ...publication.artifacts, ...Object.fromEntries([...outputs].map(([name, bytes]) => [name, snapshotHash(bytes)])) };
   outputs.set("provenance.json", snapshotJson({ dataset: c.dataset, official_release: false, exported: publication.exported,

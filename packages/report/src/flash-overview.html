@@ -9,7 +9,10 @@
     />
     <link rel="canonical" href="https://tom910.github.io/agent-overhead-bench/" />
     <meta property="og:title" content="Agent Overhead Bench · Five CLIs on DeepSeek V4.1 Flash" />
-    <meta property="og:description" content="80 graded runs across eight tasks. See where coding agents spend time and tokens at high reasoning effort." />
+    <meta
+      property="og:description"
+      content="80 graded runs across eight tasks. See where coding agents spend time and tokens at high reasoning effort."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tom910.github.io/agent-overhead-bench/" />
     <title>Agent Overhead Bench · DeepSeek V4.1 Flash 1214</title>
@@ -1462,6 +1465,554 @@
           font-size: 11px;
         }
       }
+      :root {
+        --bg: #0c0e10;
+        --panel: #141619;
+        --line: #2c3034;
+        --track: #25292d;
+        --grid: #303438;
+        --dim: #a3a9b2;
+        --accent: #ffb45f;
+        --cached: #436b88;
+        --fresh: #78d7ff;
+        --wait: #f6b35c;
+        --receive: #69d8ad;
+        --p0: #63bcfa;
+        --p1: #af92ff;
+        --p2: #ffc172;
+      }
+      :root.light {
+        --accent: #a35000;
+        --cached: #96c4e4;
+        --fresh: #056fa8;
+        --receive: #167756;
+        --wait: #ac6212;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        background: var(--bg);
+      }
+      html {
+        scroll-padding-top: 75px;
+      }
+      nav,
+      main,
+      footer {
+        width: 94%;
+        max-width: 1490px;
+      }
+      .brand svg rect {
+        fill: var(--accent);
+      }
+      .navs .on {
+        box-shadow: inset 0 -2px var(--accent);
+      }
+      .heading {
+        margin: 24px 0 17px;
+      }
+      h1 {
+        font-size: 25px;
+        letter-spacing: -0.9px;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: minmax(0, 1.95fr) minmax(375px, 1fr);
+        gap: 16px;
+      }
+      .panel {
+        border-radius: 12px;
+      }
+      .hero {
+        padding: 18px 19px 12px;
+        display: flex;
+        flex-direction: column;
+      }
+      .plot {
+        flex: 1;
+        min-height: 355px;
+      }
+      .dash {
+        width: 25px;
+        border-top: 2px dashed var(--accent);
+      }
+      .pt strong {
+        font-size: 15px;
+      }
+      .pt small {
+        font-size: 12px;
+        color: var(--mid);
+      }
+      .pt .lab {
+        padding: 1px 3px;
+      }
+      .spread,
+      .controls,
+      #pickers,
+      .costline,
+      .costline > span:nth-child(2) {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .spread {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .compare,
+      .trace,
+      #insights article {
+        padding: 20px 22px;
+      }
+      .compare h2,
+      .trace h2,
+      #insights h2 {
+        font-size: 18px;
+        font-weight: 560;
+        letter-spacing: -0.5px;
+      }
+      .minor,
+      #swap {
+        font-size: 13px;
+        color: var(--mid);
+        white-space: nowrap;
+      }
+      .minor:hover,
+      #swap:hover {
+        color: var(--accent);
+      }
+      .duo select,
+      .trace select {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        font-size: 13px;
+        background: var(--bg);
+        padding: 9px;
+        border-radius: 7px;
+      }
+      #pickers {
+        margin: 17px 0 8px;
+      }
+      #pickers select {
+        flex: 1;
+        font-weight: 550;
+      }
+      #swap {
+        font-size: 20px;
+        padding: 0 5px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 1fr;
+        align-items: center;
+        height: 42px;
+        text-align: center;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .pair b {
+        font: 500 14px var(--mono);
+        color: var(--ink);
+        text-align: left;
+        position: relative;
+        padding-bottom: 7px;
+      }
+      .pair b:last-child {
+        text-align: right;
+      }
+      .pair b:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px;
+        width: var(--bar);
+        background: var(--tone);
+        left: 0;
+      }
+      .pair b:last-child:after {
+        left: auto;
+        right: 0;
+      }
+      .finding {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 14px;
+        line-height: 1.5;
+        color: var(--mid);
+        font-size: 14px;
+      }
+      .finding strong {
+        color: var(--ink);
+        font-weight: 590;
+      }
+      .uncertainty,
+      #runInfo {
+        font-size: 12px;
+        color: var(--dim);
+        line-height: 1.55;
+        margin-top: 6px;
+      }
+      .trace,
+      #insights {
+        margin-top: 16px;
+      }
+      .trace .spread:nth-child(2) {
+        margin: 17px 0 4px;
+      }
+      .trace .legend i:first-child,
+      #costKey i:first-child {
+        margin: 0;
+      }
+      #keys i:nth-child(1) {
+        background: var(--cached);
+      }
+      #keys i:nth-child(2) {
+        background: var(--fresh);
+      }
+      #keys i:nth-child(3) {
+        background: var(--wait);
+      }
+      #keys i:nth-child(4) {
+        background: var(--receive);
+      }
+      #wave {
+        position: relative;
+        cursor: crosshair;
+        background: repeating-linear-gradient(to bottom, transparent 0 33px, var(--grid) 34px);
+        touch-action: pan-y;
+      }
+      #wave svg {
+        width: 100%;
+        height: 142px;
+      }
+      #cursor {
+        position: absolute;
+        top: 0;
+        height: 142px;
+        border-left: 1px solid var(--ink);
+        pointer-events: none;
+      }
+      #cursor:before {
+        content: "";
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        background: var(--ink);
+        transform: translateX(-4px);
+      }
+      #ticks {
+        display: flex;
+        justify-content: space-between;
+        font: 11px var(--mono);
+        color: var(--dim);
+        background: var(--panel);
+        padding-top: 4px;
+      }
+      #scrub {
+        opacity: 0;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        pointer-events: none;
+      }
+      #wave:focus-within {
+        outline: 2px solid var(--accent);
+      }
+      #readout {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+        color: var(--dim);
+        font-size: 12px;
+      }
+      #readout b {
+        display: block;
+        margin-top: 5px;
+        color: var(--ink);
+        font: 500 14px var(--mono);
+      }
+      #insights {
+        grid-template-columns: 1fr 1fr;
+      }
+      #costKey {
+        margin: 16px 0;
+      }
+      #costKey i:nth-child(1) {
+        background: var(--p0);
+      }
+      #costKey i:nth-child(2) {
+        background: var(--p1);
+      }
+      #costKey i:nth-child(3) {
+        background: var(--p2);
+      }
+      .costline {
+        width: 100%;
+        font: 13px var(--mono);
+        height: 34px;
+      }
+      .costline > span:first-child {
+        width: 112px;
+        text-align: left;
+        font:
+          13px -apple-system,
+          sans-serif;
+      }
+      .costline > span:nth-child(2) {
+        flex: 1;
+        gap: 0;
+        background: var(--track);
+        overflow: hidden;
+        border-radius: 4px;
+        height: 13px;
+      }
+      .costline i {
+        height: 100%;
+      }
+      #pastdata {
+        margin: 12px 0;
+      }
+      #pastdata td {
+        font: 12px var(--mono);
+        padding: 11px 0;
+      }
+      @media (max-width: 1080px) {
+        .duo {
+          grid-template-columns: minmax(0, 1.6fr) 355px;
+        }
+        .navs {
+          gap: 14px;
+        }
+        .compare,
+        .trace,
+        #insights article {
+          padding: 16px;
+        }
+        .pt strong {
+          font-size: 13px;
+        }
+        .pt small {
+          font-size: 11px;
+        }
+        .navs a[href="#setup"] {
+          display: none;
+        }
+      }
+      @media (max-width: 925px) {
+        .duo,
+        #insights {
+          grid-template-columns: 1fr;
+        }
+        .key {
+          gap: 8px;
+        }
+        .key label:last-child {
+          margin-left: auto;
+        }
+        #readout {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .navs a[href="#about"] {
+          display: none;
+        }
+      }
+      @media (max-width: 740px) {
+        .heading {
+          margin: 14px 0;
+        }
+        .hero {
+          padding: 13px 10px;
+        }
+        .plot {
+          min-height: 330px;
+        }
+        .pt strong {
+          font-size: 12px;
+        }
+        .pt small {
+          font-size: 10px;
+        }
+        .key label:last-child {
+          margin: 0;
+        }
+        .compare,
+        .trace,
+        #insights article {
+          padding: 14px;
+        }
+        .controls {
+          width: 100%;
+          gap: 5px;
+        }
+        .trace select {
+          padding: 7px 2px;
+          font-size: 11px;
+          flex: 1;
+        }
+        .trace select:nth-child(3) {
+          max-width: 64px;
+        }
+        .controls .minor {
+          font-size: 11px;
+        }
+        .legend {
+          flex-wrap: wrap;
+        }
+        #readout b {
+          font-size: 11px;
+        }
+        #readout {
+          font-size: 11px;
+          gap: 9px 4px;
+        }
+        .pair {
+          height: 38px;
+        }
+        .pair b {
+          font-size: 13px;
+        }
+        .costline > span:first-child {
+          width: 86px;
+          font-size: 11px;
+        }
+        #pastdata td,
+        #pastdata th {
+          font-size: 10px;
+        }
+        .compare h2,
+        .trace h2,
+        #insights h2 {
+          font-size: 16px;
+        }
+        .model {
+          font-size: 12px;
+        }
+        .trace .spread:nth-child(2) .note {
+          display: none;
+        }
+        h1 {
+          font-size: 22px;
+        }
+      }
+      .duo > * {
+        min-width: 0;
+      }
+      .plot > svg {
+        position: absolute;
+        inset: 0;
+      }
+      #pricing {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 8px 0 14px;
+        align-items: end;
+      }
+      #pricing label {
+        flex: 1;
+        font-size: 11px;
+        color: var(--dim);
+      }
+      #pricing input {
+        display: block;
+        margin-top: 5px;
+        padding: 6px;
+        width: 100%;
+        min-width: 60px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        font: 13px var(--mono);
+      }
+      #pricing button {
+        padding: 5px;
+      }
+      #keys i:first-child {
+        margin-left: 0;
+      }
+      #costKey i:first-child {
+        margin-left: 0;
+      }
+      #trace .legend {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 740px) {
+        .key > span:first-child {
+          display: flex;
+        }
+        .key label:last-child {
+          order: 3;
+        }
+        .key > span {
+          order: 1;
+        }
+        .key {
+          gap: 4px;
+        }
+        .key label {
+          font-size: 10px;
+        }
+        .plot {
+          min-height: 315px;
+          height: 315px;
+        }
+        .trace .legend {
+          gap: 4px;
+          font-size: 10px;
+        }
+        .trace .legend i {
+          margin-left: 2px;
+        }
+        .trace select {
+          flex: auto;
+        }
+        .pair span {
+          font-size: 12px;
+        }
+        #readout div:first-child b {
+          white-space: nowrap;
+        }
+      }
+      .peak {
+        position: absolute;
+        left: 1px;
+        top: 0;
+        font: 11px var(--mono);
+        color: var(--dim);
+        background: var(--panel);
+        padding: 1px 5px 1px 0;
+      }
+      @media (max-width: 380px) {
+        #keys {
+          display: grid;
+          grid-template-columns: 10px auto 10px auto;
+          gap: 4px 6px;
+        }
+        #keys i {
+          margin: 0;
+        }
+        .controls {
+          display: grid;
+          grid-template-columns: 1fr 1fr 60px;
+        }
+        .controls .minor {
+          grid-column: 3;
+          grid-row: 2;
+        }
+        .trace .spread:nth-child(2) {
+          margin-top: 2px;
+        }
+        .controls select {
+          width: 100%;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1473,8 +2024,8 @@
               <rect width="30" height="30" fill="#ffffff" rx="8" />
               <path d="M6 21l6-12h4l-6 12zm7 0 6-12h4l-6 12zm7 0 2-4h3l-2 4z" fill="#101415" /></svg
             >Agent Overhead Bench</a
-          ><a class="on" href="#top">Comparison</a><a href="#metrics">Breakdown</a><a href="#tasks">Tasks</a
-          ><a href="#setup">Versions</a><a href="#about">Methodology</a>
+          ><a class="on" href="#top">Comparison</a><a href="#trace">Timeline</a><a href="#metrics">Metrics</a
+          ><a href="#tasks">Tasks</a><a href="#setup">Versions</a><a href="#about">Methodology</a>
         </div>
         <div class="actions">
           <a id="github" aria-label="GitHub" href="https://github.com/Tom910/agent-overhead-bench"
@@ -1490,6 +2041,8 @@
     <main>
       <noscript
         ><style>
+          .duo,
+          #trace,
           .hero,
           .lower,
           #tasks,
@@ -1513,33 +2066,67 @@
         </p></noscript
       >
       <div class="heading">
-        <h1>Agent comparison</h1>
+        <h1>Five agents, one model</h1>
         <div class="meta">
           <span><b>5</b> CLIs</span><span><b>8</b> tasks</span><span><b>80</b> runs</span
           ><span>Dec 2026 · High effort</span>
         </div>
       </div>
-      <section class="panel hero">
-        <div class="tools">
-          <div class="model">
-            <svg width="24" height="21" viewBox="0 0 28 23">
-              <path
-                fill="#588cff"
-                d="M1 6Q5 5 11 10Q15 4 21 9Q20 3 27 2L25 7L28 9Q25 11 22 11Q22 20 13 21Q3 21 1 6Z"
-              />
-              <circle cx="17" cy="11" r="1.4" fill="white" /></svg
-            >DeepSeek V4.1 Flash <small>1214</small>
+      <div class="duo">
+        <section class="panel hero">
+          <div class="tools">
+            <div class="model">
+              <svg width="24" height="21" viewBox="0 0 28 23">
+                <path
+                  fill="#588cff"
+                  d="M1 6Q5 5 11 10Q15 4 21 9Q20 3 27 2L25 7L28 9Q25 11 22 11Q22 20 13 21Q3 21 1 6Z"
+                />
+                <circle cx="17" cy="11" r="1.4" fill="white" /></svg
+              >DeepSeek V4.1 Flash <small>1214</small>
+            </div>
+            <div class="segment" id="axis"></div>
           </div>
-          <div class="segment" id="axis"></div>
+          <div id="plot" class="plot" aria-label="Pass rate by cost or time"></div>
+          <div class="key">
+            <span><i class="dash"></i>Observed frontier</span
+            ><label
+              ><input type="checkbox" id="claude" checked onchange="render()" />Claude Code † &nbsp;·&nbsp;
+              Separate runs with web search off</label
+            >
+          </div>
+        </section>
+        <aside class="panel compare" id="compare">
+          <div class="spread">
+            <h2>Head to head</h2>
+            <button id="copy" class="minor">Copy link ↗</button>
+          </div>
+          <div id="pickers"></div>
+          <div id="match"></div>
+        </aside>
+      </div>
+      <section class="panel trace" id="trace">
+        <div class="spread">
+          <div>
+            <h2>Request timeline</h2>
+            <p id="runInfo"></p>
+          </div>
+          <div class="controls">
+            <select aria-label="Agent" id="tool"></select
+            ><select aria-label="Task" id="job"></select
+            ><select aria-label="Run" id="rep">
+              <option value="0">Run 1</option>
+              <option value="1">Run 2</option></select
+            ><button id="csv" class="minor">CSV ↓</button>
+          </div>
         </div>
-        <div id="plot" class="plot" aria-label="Pass rate by cost or time"></div>
-        <div class="key">
-          <span>Select an agent for run details and cost breakdown</span
-          ><label
-            ><input type="checkbox" id="claude" checked onchange="render()" />Claude Code † &nbsp;·&nbsp; Separate
-            runs with web search off</label
-          >
+        <div class="spread">
+          <div class="legend" id="keys">
+            <i></i>Cached input<i></i>Uncached input<i></i>Waiting<i></i>Receiving
+          </div>
+          <span class="note">Select a request or use the arrow keys</span>
         </div>
+        <div id="wave"></div>
+        <div id="readout"></div>
       </section>
       <section class="lower" id="metrics">
         <aside class="menu">
@@ -1583,6 +2170,7 @@
           with CLI work, so the two share one segment. Setup and verification are excluded.
         </p>
       </section>
+      <section id="insights" class="duo"></section>
       <section class="section" id="setup">
         <div class="sectionTitle">
           <h2>Versions and usage</h2>
@@ -1626,8 +2214,8 @@
           <summary>Why did Codex cost more than in October?</summary>
           <p>
             Across 16 runs, Codex made 1,743 requests, up from 1,023 in October. Uncached input rose from 1.40M to
-            11.81M tokens. Output rose from 1.18M to 2.79M. At the same reference rates, total cost rose from $1.235
-            to $4.101.
+            11.81M tokens. Output rose from 1.18M to 2.79M. At the same reference rates, total cost rose from
+            $1.235 to $4.101.
           </p>
           <p>
             In 59 requests, Codex sent over 50,000 uncached tokens per request. Those uncached tokens alone cost
@@ -1787,9 +2375,9 @@
         const plot = $("plot"),
           w = plot.clientWidth,
           h = plot.clientHeight,
-          m = innerWidth <= 740,
+          m = w < 600,
           t = axisKey === "time",
-          l = m ? 36 : 84,
+          l = m ? 36 : 64,
           r = w - (m ? 12 : 22),
           b = h - 54,
           x = (v) => l + ((r - l) * Math.log(v / (t ? 3.6 : 0.043))) / Math.log(t ? 3.5 : 7.9),
@@ -1835,6 +2423,14 @@
             ') rotate(-90)" text-anchor="middle">Pass rate</text>';
         else label(l, 10, "Pass rate", "axis", "start");
         const all = visible().sort((a, b) => a.row[axisKey] - b.row[axisKey]);
+        let best = -Infinity;
+        const efficient = all.filter((a) => !a.extra && a.row.rate > best && (best = a.row.rate));
+        const pathD = efficient.map((a, i) => (i ? "L" : "M") + x(a.row[axisKey]) + "," + y(a.row.rate)).join(" ");
+        lines +=
+          '<path d="' +
+          pathD +
+          '" stroke="var(--accent)" fill="none" stroke-width="1.7" stroke-dasharray="5 4" opacity=".9"/>';
+
         for (const a of all) {
           const row = a.row,
             c = color(a),
@@ -2139,6 +2735,7 @@
         chart();
         board();
         sections();
+        refresh();
       }
       function theme() {
         light = !light;
@@ -2152,6 +2749,348 @@
         );
         render();
       }
+      const dataset = EXPLORER_DATA;
+      const agent = (id) => agents.find((a) => a.id === id),
+        params = new URLSearchParams(location.search);
+      const option = (id, name) => '<option value="' + id + '">' + name + "</option>";
+      function pick(id, choices, initial) {
+        const el = $(id),
+          selected = params.get(id) || initial;
+        el.innerHTML = choices.map((pair) => option(...pair)).join("");
+        el.value = choices.some(([k]) => String(k) === selected) ? selected : initial;
+      }
+      const choices = agents.map((a) => [a.id, a.name]);
+      $("pickers").innerHTML =
+        '<select id="a" aria-label="First agent"></select><button id="swap" aria-label="Swap agents">⇄</button><select id="b" aria-label="Second agent"></select>';
+      pick("a", choices, "codex");
+      pick("b", choices, "pi");
+      pick("tool", choices, "codex");
+      pick(
+        "job",
+        tasks.slice(1).map((t, i) => [i + 1, t]),
+        "7",
+      );
+      $("rep").value = params.get("rep") === "0" ? "0" : "1";
+      function pairing() {
+        const a = agent($("a").value),
+          b = agent($("b").value);
+        if (a === b) {
+          $("b").value = agents.find((x) => x !== a).id;
+          return pairing();
+        }
+        for (const [key, v] of [
+          ["a", a],
+          ["b", b],
+        ]) {
+          $(key).style.color = color(v);
+          for (const op of $(key).options) op.disabled = op.value === (v === a ? b : a).id;
+        }
+        const A = a.row,
+          B = b.row,
+          p = dataset.pairs.find((p) => [a.id, b.id].includes(p.left) && [a.id, b.id].includes(p.right));
+        const ties = a.entries.slice(1).filter((e, i) => e.passed === b.entries[i + 1].passed).length;
+        const interval = p ? (p.left === a.id ? p.interval : p.interval.map((x) => -x).reverse()) : null;
+        let content = "";
+        for (const [label, k, fmt] of [
+          ["Passed", "passed", (x) => x + "/16"],
+          ["Mean cost", "cost", money],
+          ["Median time", "time", minutes],
+          ["Requests", "requests", (x) => x.toLocaleString("en-US")],
+          ["Cache reuse", "cache", pct],
+        ]) {
+          const max = Math.max(A[k], B[k]);
+          const side = (v, c) => '<b style="--tone:' + c + ";--bar:" + (v / max) * 100 + '%">' + fmt(v) + "</b>";
+          content +=
+            '<div class="pair">' +
+            side(A[k], color(a)) +
+            "<span>" +
+            label +
+            "</span>" +
+            side(B[k], color(b)) +
+            "</div>";
+        }
+        const expensive = A.cost > B.cost ? a : b,
+          other = expensive === a ? b : a;
+        $("match").innerHTML =
+          content +
+          '<div class="finding"><strong>' +
+          expensive.name +
+          " cost " +
+          (expensive.row.cost / other.row.cost).toFixed(1) +
+          "× as much as " +
+          other.name +
+          ".</strong> They tied on " +
+          ties +
+          ' of 8 tasks.</div><p class="uncertainty">' +
+          (interval
+            ? "Pass rate gap · " +
+              a.name +
+              " minus " +
+              b.name +
+              "<br>95% interval " +
+              interval.join(" to ") +
+              " percentage points · " +
+              p.interpretation
+            : "Claude Code ran separately. No paired interval is available.") +
+          "</p>";
+      }
+      $("swap").onclick = () => {
+        const x = $("a").value;
+        $("a").value = $("b").value;
+        $("b").value = x;
+        pairing();
+      };
+      $("a").onchange = $("b").onchange = pairing;
+      const localPreview = location.protocol === "file:";
+      const copyLabel = localPreview ? "Copy summary" : "Copy link ↗";
+      $("copy").textContent = copyLabel;
+      $("copy").onclick = async () => {
+        const url = new URL(location.href);
+        for (const id of ["a", "b", "tool", "job", "rep"]) url.searchParams.set(id, $(id).value);
+        url.hash = "compare";
+        const value = localPreview
+          ? [
+              $("a").selectedOptions[0].text +
+                " vs " +
+                $("b").selectedOptions[0].text +
+                " · DeepSeek V4.1 Flash 1214",
+              ...Array.from(
+                document.querySelectorAll(".pair"),
+                (p) =>
+                  p.children[1].textContent +
+                  "  " +
+                  p.children[0].textContent +
+                  " vs " +
+                  p.children[2].textContent,
+              ),
+              document.querySelector(".finding").innerText,
+              document.querySelector(".uncertainty").innerText,
+              "https://tom910.github.io/agent-overhead-bench/",
+            ].join("\n")
+          : url.href;
+        try {
+          await navigator.clipboard.writeText(value);
+          $("copy").textContent = "Copied ✓";
+          setTimeout(() => ($("copy").textContent = copyLabel), 1500);
+        } catch {
+          prompt(copyLabel, value);
+        }
+      };
+      const sec = (n) => (n == null ? "—" : (n / 1000).toFixed(2) + " s"),
+        clock = (n) => Math.floor(n / 60000) + ":" + String(Math.floor(n / 1000) % 60).padStart(2, "0");
+      function timeline() {
+        const run = dataset.traces[[$("tool").value, $("job").value, $("rep").value].join("/")],
+          rs = run.requests;
+        const max = Math.max(...rs.map((q) => q[3])),
+          total = run.ms,
+          W = 1100,
+          X = (n) => ((run.start + n) / total) * W;
+        let cost = 0,
+          rects = "",
+          bars = "";
+        const sums = rs.map((q) => (cost += q[6] || 0));
+        const rect = (x, y, w, h, c) =>
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          Math.max(0, w) +
+          '" height="' +
+          h +
+          '" fill="var(--' +
+          c +
+          ')"/>';
+        rs.forEach(([start, end, wait, input, cached], i) => {
+          const x = X(start),
+            w = X(end) - x,
+            delay = (wait / total) * W;
+          rects += rect(x, 119, delay, 17, "wait") + rect(x + delay, 119, w - delay, 17, "receive");
+          const h = (input / max) * 94,
+            c = (cached / max) * 94;
+          const width = Math.max(0.7, (i + 1 === rs.length ? w : X(rs[i + 1][0]) - x) - 0.6);
+          bars += rect(x, 108 - c, width, c, "cached") + rect(x, 108 - h, width, h - c, "fresh");
+        });
+        $("runInfo").textContent =
+          (run.pass ? "Passed" : "Failed") +
+          "  ·  " +
+          rs.length +
+          " requests  ·  " +
+          clock(total) +
+          " elapsed  ·  " +
+          money(cost) +
+          " total";
+        $("wave").innerHTML =
+          '<svg viewBox="0 0 1100 142" preserveAspectRatio="none" aria-hidden="true">' +
+          bars +
+          rects +
+          '</svg><div id="cursor"></div><div id="ticks">' +
+          [0, 1, 2, 3, 4].map((i) => "<span>" + clock((total * i) / 4) + "</span>").join("") +
+          '</div><input id="scrub" type="range" aria-label="Inspect request" min="0" max="' +
+          (rs.length - 1) +
+          '">';
+        $("wave").insertAdjacentHTML(
+          "beforeend",
+          '<small class="peak">Peak input ' + tokens(max) + " tokens</small>",
+        );
+        const scrub = $("scrub");
+        function select(i) {
+          const [start, end, wait, input, cached, out, price, status] = rs[i];
+          scrub.value = i;
+          $("cursor").style.left = X(start) / 11 + "%";
+          $("readout").innerHTML = [
+            ["Request", "#" + (i + 1) + " / " + rs.length],
+            ["Started", clock(start + run.start)],
+            ["Waiting", sec(wait)],
+            ["Receiving", wait == null ? "—" : sec(end - start - wait)],
+            ["Input", input == null ? "—" : input.toLocaleString("en-US")],
+            ["Cached", input ? pct((cached / input) * 100) : "—"],
+            ["Output", out ?? "—"],
+            ["Cost so far", money(sums[i])],
+          ]
+            .map(([k, v]) => "<div>" + k + "<b>" + v + "</b></div>")
+            .join("");
+          scrub.setAttribute("aria-valuetext", "Request " + (i + 1) + " at " + clock(start + run.start));
+        }
+        scrub.oninput = () => select(+scrub.value);
+        $("wave").onpointermove = (e) => {
+          if (e.pointerType === "mouse" || e.buttons) point(e);
+        };
+        $("wave").onpointerdown = point;
+        function point(e) {
+          const box = $("wave").getBoundingClientRect(),
+            target = ((e.clientX - box.left) / box.width) * total - run.start;
+          select(
+            Math.max(
+              0,
+              rs.findLastIndex((r) => r[0] <= target),
+            ),
+          );
+        }
+        select(rs.reduce((n, r, i) => (r[6] > rs[n][6] ? i : n), 0));
+        $("csv").onclick = () => {
+          const csv =
+            "start_ms,end_ms,wait_ms,input,cached,output,cost_usd,status\n" +
+            rs.map((r) => r.join(",")).join("\n");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+          a.download = $("tool").value + "-" + tasks[$("job").value] + "-" + (+$("rep").value + 1) + ".csv";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        };
+      }
+      for (const id of ["tool", "job", "rep"]) $(id).onchange = timeline;
+      function insights() {
+        const highest = Math.max(...agents.map((a) => a.row.cost));
+        $("insights").innerHTML =
+          '<article class="panel"><h2>Cost per task</h2><div class="legend" id="costKey"><i></i>Uncached input<i></i>Cached input<i></i>Output</div>' +
+          visible()
+            .map(
+              (a) =>
+                '<button class="costline" onclick="detail(' +
+                agents.indexOf(a) +
+                ')"><span>' +
+                a.name +
+                "</span><span>" +
+                a.row.split
+                  .map(
+                    (v, j) =>
+                      '<i title="' +
+                      money(v) +
+                      '" style="background:var(--p' +
+                      j +
+                      ");width:" +
+                      (v / highest) * 100 +
+                      '%"></i>',
+                  )
+                  .join("") +
+                "</span>" +
+                money(a.row.cost) +
+                "</button>",
+            )
+            .join("") +
+          '</article><article class="panel"><div class="spread"><h2>Snapshot history</h2><select id="past" aria-label="Historical agent">' +
+          choices
+            .filter(([k]) => k !== "claude-code")
+            .map((v) => option(...v))
+            .join("") +
+          '</select></div><table id="pastdata"></table><p class="note">October used Flash 1017. December used 1214. The two December sets reuse Codex runs. Versions, effort and host load varied.</p></article>';
+        $("past").onchange = () => {
+          $("pastdata").innerHTML =
+            "<tr><th>2026</th><th>Version</th><th>Passed</th><th>Cost</th><th>Time</th></tr>" +
+            dataset.history
+              .map((h, i) => {
+                const row = h.find((x) => x[0] === $("past").value);
+                return (
+                  "<tr><td>" +
+                  ["Oct 24", "Dec 14", "Dec 16"][i] +
+                  "</td>" +
+                  (row
+                    ? "<td>" +
+                      row[1].match(/\d+\.\d+\.\d+/)[0] +
+                      "</td><td>" +
+                      row[2] +
+                      "/" +
+                      row[3] +
+                      "</td><td>" +
+                      money(row[4]) +
+                      "</td><td>" +
+                      minutes(row[5]) +
+                      "</td>"
+                    : '<td colspan="4">No run</td>') +
+                  "</tr>"
+                );
+              })
+              .join("");
+        };
+        $("past").onchange();
+      }
+      function refresh() {
+        pairing();
+        timeline();
+        insights();
+        priceControls();
+      }
+      const basePrices = [0.15, 0.003, 0.6];
+      function priceControls() {
+        const container = $("costKey").parentNode;
+        container.insertAdjacentHTML(
+          "beforeend",
+          '<p class="note">Adjust USD per million tokens for this chart only.</p><form id="pricing">' +
+            ["Uncached", "Cached", "Output"]
+              .map(
+                (k, i) =>
+                  "<label>" +
+                  k +
+                  '<input type="number" min="0" max="10000" step="any" required value="' +
+                  basePrices[i] +
+                  '"></label>',
+              )
+              .join("") +
+            '<button type="reset" class="minor">Reset</button></form>',
+        );
+        const form = $("pricing"),
+          fields = [...form.querySelectorAll("input")];
+        const recalc = () => {
+          if (!form.checkValidity()) return;
+          const values = visible().map((a) =>
+            a.row.split.map((v, i) => (v * fields[i].valueAsNumber) / basePrices[i]),
+          );
+          const sums = values.map((row) => row.reduce((a, b) => a + b, 0)),
+            max = Math.max(...sums) || 1;
+          container.querySelectorAll(".costline").forEach((row, i) => {
+            row.lastChild.textContent = money(sums[i]);
+            row.querySelectorAll("i").forEach((bar, j) => {
+              bar.style.width = (values[i][j] / max) * 100 + "%";
+              bar.title = money(values[i][j]);
+            });
+          });
+        };
+        form.oninput = recalc;
+        form.onreset = () => setTimeout(recalc, 0);
+        form.onsubmit = (e) => e.preventDefault();
+      }
+
       addEventListener("resize", chart);
       init();
     </script>

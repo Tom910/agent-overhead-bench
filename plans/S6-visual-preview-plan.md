@@ -17,3 +17,14 @@ Claude window, the reused Codex window and the batch of three rerun tools.
 Read the existing validated views and price book, bind the new page in
 provenance and include a static fallback. Require high effort evidence for
 each successful model request. No changes to grading or run.json.
+
+## V4 local review
+Reuse the high-effort snapshot and the existing task-paired intervals. Add an
+observed frontier for the four comparable tools, pair comparison, a selectable
+request trace, reference cost components and historical context. Use existing
+sanitized request fields only. Test desktop and mobile without deploying.
+
+## V4 publication
+Build the approved preview from both validated series, pairwise confidence
+results and digest-checked historical reports. Verify all 80 traces and the
+deployed files. Keep the snapshot tag immutable and prepare Show HN copy.

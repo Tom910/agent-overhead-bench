@@ -81,5 +81,14 @@ it("keeps the detailed explorer and reconciled dashboard available offline", asy
   expect(site).toContain("explorer.html");
   expect(site).not.toContain("DATA_HERE");
   expect(site).not.toContain("STATIC_ROWS");
+  expect(site).not.toContain("EXPLORER_DATA");
+  const embedded = JSON.parse(site.match(/const dataset = (.*);/)![1]!);
+  expect(Object.keys(embedded.traces)).toHaveLength(80);
+  expect(embedded.history).toHaveLength(3);
+  expect(embedded.pairs).toEqual(read("comparison.json").pairwise);
+  expect(embedded.traces["codex/7/1"].requests).toHaveLength(347);
+  const calls = Object.values(embedded.traces as Record<string, {requests: unknown[][]}>)
+    .flatMap(trace => trace.requests);
+  expect(calls.filter(r => r[6] !== null)).toHaveLength(4264);
   expect(outputs.get("index.html")).toContain("data-separate-scope");
 });
