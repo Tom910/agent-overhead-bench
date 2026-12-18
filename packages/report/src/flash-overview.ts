@@ -123,6 +123,10 @@ export function renderFlashOverview(
     return `<tr><th>${a.id}</th><td>${row.passed}/${row.n}</td><td>$${row.cost.toFixed(3)}</td><td>${row.time.toFixed(1)} min</td></tr>`;
   });
   return template
+    .replace(/LOGO:([a-z]+[.][a-z]+)/g, (_, domain: string) => {
+      const logo = readFileSync(new URL(`./logos/${domain}.png`, import.meta.url));
+      return "data:image/png;base64," + logo.toString("base64");
+    })
     .replace("STATIC_ROWS", () => rows.join(""))
     .replace("EXPLORER_DATA", () => JSON.stringify({ traces, history, pairs }).replaceAll("<", "\\u003c"))
     .replace("DATA_HERE", () => JSON.stringify(series).replaceAll("<", "\\u003c"));

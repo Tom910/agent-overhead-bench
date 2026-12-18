@@ -28,3 +28,8 @@ sanitized request fields only. Test desktop and mobile without deploying.
 Build the approved preview from both validated series, pairwise confidence
 results and digest-checked historical reports. Verify all 80 traces and the
 deployed files. Keep the snapshot tag immutable and prepare Show HN copy.
+
+## Logo refresh
+Use the six corresponding FrontierHarness PNGs for the five agents and
+the model. Keep chart rings, text labels and standalone offline rendering.
+Verify PNG loading across chart, table and run dialogs in both themes.

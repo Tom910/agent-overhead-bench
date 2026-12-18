@@ -81,6 +81,8 @@ it("keeps the detailed explorer and reconciled dashboard available offline", asy
   expect(site).toContain("explorer.html");
   expect(site).not.toContain("DATA_HERE");
   expect(site).not.toContain("STATIC_ROWS");
+  expect(site).not.toContain("LOGO:");
+  expect(new Set(site.match(/data:image\/png;base64,[A-Za-z0-9+/=]+/g)).size).toBe(6);
   expect(site).not.toContain("EXPLORER_DATA");
   const embedded = JSON.parse(site.match(/const dataset = (.*);/)![1]!);
   expect(Object.keys(embedded.traces)).toHaveLength(80);

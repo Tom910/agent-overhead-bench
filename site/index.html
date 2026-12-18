@@ -433,10 +433,6 @@
         width: 23px;
         height: 23px;
       }
-      .agent .icon svg {
-        width: 22px;
-        height: 22px;
-      }
       .rail {
         background: var(--track);
         height: 12px;
@@ -619,10 +615,6 @@
           border-radius: 6px;
           box-shadow: 0 0 0 2px var(--panel);
         }
-        .icon svg {
-          width: 17px;
-          height: 17px;
-        }
         .pt {
           transform: translate(-12px, -50%);
           gap: 3px;
@@ -752,7 +744,7 @@
         .model {
           font-size: 12px;
         }
-        .model svg {
+        .model img {
           display: none;
         }
         .segment button {
@@ -899,25 +891,10 @@
         padding: 1px 0;
       }
       .icon {
-        background: #090909;
-        color: white;
+        overflow: hidden;
       }
-      .icon svg {
-        width: 21px;
-        height: 21px;
-      }
-      .codex {
+      .codex, .hermes {
         background: white;
-        color: #101010;
-      }
-      .hermes {
-        color: #ffce52;
-      }
-      .claude-code {
-        background: #e47547;
-      }
-      .omp {
-        color: #b563ff;
       }
       .pt:hover .lab {
         text-decoration: underline;
@@ -992,18 +969,7 @@
         font-weight: 450;
       }
       .agent .icon {
-        background: #090909;
         border-radius: 5px;
-      }
-      .agent .codex {
-        background: white;
-      }
-      .agent .claude-code {
-        background: #e47547;
-      }
-      .agent .icon svg {
-        width: 18px;
-        height: 18px;
       }
       .agent em {
         font: 12px var(--mono);
@@ -2076,13 +2042,8 @@
         <section class="panel hero">
           <div class="tools">
             <div class="model">
-              <svg width="24" height="21" viewBox="0 0 28 23">
-                <path
-                  fill="#588cff"
-                  d="M1 6Q5 5 11 10Q15 4 21 9Q20 3 27 2L25 7L28 9Q25 11 22 11Q22 20 13 21Q3 21 1 6Z"
-                />
-                <circle cx="17" cy="11" r="1.4" fill="white" /></svg
-              >DeepSeek V4.1 Flash <small>1214</small>
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAJFBMVEVHcExNa/5Na/5Nav1Na/5Na/5Na/5Na/5Na/5Na/5Na/5Na/5wJ/S4AAAAC3RSTlMAx94TQvSsdluSJwUKMW4AAAIOSURBVFiF7VZJgsQgCHTB/f//najRAGI6mTlOc0pUyqIAVamvfe2l2T/6xJLfOUMypRQz/01Jn51yhghw7ATelWoO5tTxcx9ETqY7HSvHB2IdKx2GAOgfTBFMXwtCG/BUFT8+rZbcsQIqnUOAIQcAyO6HRcagR2Vj8k2kdIW3s6n83MRPMqWED/u3KM6o7RhwKNxMZjY2MinIZHYTzGBHNBJxbqxL6flwT/ID/8GBlUpX5wmBiUCiPdUVC3CLcCXQ9QzWFnloEVWM8bPAQv9PXn+kkqaOuK39ZHfUp3e3CC5atwDUfXFPLkXhQljGMIAruL/U2tYVHRizyADw/5JYH456zxQBGECgAMoSEqaup8lSDMArbqhog2rzuOMNBzALAC4Y3RkiJcnh3NgK530qzAEFQUTXRRCBRcG63q07CTGQJtEZK0sl6+JIdxY5qHChg7BszYPaHrWcrt5SWE+gZqzsxoUjASiptxa9rIzbTDrvYVnVMy5fvGnxF274k4JeZ9R64IkJP7vvkiEWPYjyE09+IBjGruZP5+v7TgCyzYiiBxUIv73SeBt9MuzanW+Jqxpkmeg2AVEYt+qF4NL2nTYRTMjWJoqHo9AbGXY3XF8fcUlKvV+Nn7yTtk4paDS5VXL3zmpEbA7H3eWM9lv/ynR3u+1YP4Twrx7ZwO5HE96/0SHq0xL85oX/tX9oPzfJQBauYBFiAAAAAElFTkSuQmCC" width="24" height="24" alt="" />
+              DeepSeek V4.1 Flash <small>1214</small>
             </div>
             <div class="segment" id="axis"></div>
           </div>
@@ -2272,37 +2233,11 @@
             (_, i) => '<path transform="rotate(' + (360 * i) / n + ' 12 12)" d="M12 2V' + r + '"/>',
           ).join("");
       const brands = {
-        pi: [
-          "Pi",
-          "#ff68ad",
-          "#b82665",
-          '<path fill="currentColor" stroke="none" d="M2 5h20v4h-3v11h-5V9H9v8H7v3H2v-4h3V9H2z"/>',
-        ],
-        codex: [
-          "Codex",
-          "#37d7b0",
-          "#00755d",
-          Array.from(
-            { length: 6 },
-            (_, i) =>
-              '<path transform="rotate(' +
-              60 * i +
-              ' 12 12)" d="M12 8L6.8 11v5.5a5.1 5.1 0 0 0 9.5 2.6" stroke-width="1.5"/>',
-          ).join(""),
-        ],
-        hermes: [
-          "Hermes Agent",
-          "#ffcf46",
-          "#945900",
-          '<path fill="currentColor" stroke="none" d="M2 3l6 3 4-3 4 3 6-3-2 7-3-1-5 3-5-3-3 1zM5 11l5 3v6l-5-3zm14 0-5 3v6l5-3zM11 13h2v9h-2z"/>',
-        ],
-        omp: [
-          "OMP",
-          "#bd78ff",
-          "#6a43ca",
-          '<text x="2" y="20" font-size="24" font-family="Georgia" stroke="none" fill="currentColor" font-weight="bold">π</text>',
-        ],
-        "claude-code": ["Claude Code †", "#ff9065", "#ad4716", rays(13, 12)],
+        pi: ["Pi", "#ff68ad", "#b82665", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAQlBMVEUJCQv///8AAADf39+9vb2Hh4csLC38/Pxra2sAAAWdnZ2vr6/ExMTi4uKgoKBQUFCmpqZ3d3fo6Oi3t7fV1dZ+fn9BbG0nAAAA4klEQVRYhe3X0Q6DIAwF0IIoKKJOt///1em0JovIKE2WuHEf9jB2z8saQkEs0dZUQEplrH5VYfnopJQ1DajnSodAL2lljOxXILW/CiCa5P4sNAI0oz8LGiwPsGB4gIGK+P+9pyaOzwUiQ4npt644y3iLEKQT5yljgCIDPwWMasuUCEz7ACcCCn+dgSsD3jn4fLf5RnmvKfxmPBe8AJ7tQJGBvwHuj3JLIqAOc0sGDmcZ+BbgYgAXAPCR5YYjMOBZG7rTAvce6b13rbCf++yFg73ysJcu9trHXzz5qy9/+Wat/0/RewrVshz27wAAAABJRU5ErkJggg=="],
+        codex: ["Codex", "#37d7b0", "#00755d", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAY1BMVEX///8AAACYmJj5+fnz8/P29vaOjo4YGBjQ0NDDw8Pl5eXX19dQUFDLy8t1dXWfn5+tra0uLi47Ozu2trZfX19oaGhLS0s0NDQmJiaHh4dubm4gICBGRkbt7e0KCgoSEhJ+fn57FpRlAAACjUlEQVRYhe1WW4OyIBB1Ak0EL3kpM63+/6/8mAGR6kPdfdqHzsPGKnPmdhiMoi+++OPgaZ7L35tXJyB0v+MQN3Ao2M/tS213SoTMK4Wrqhjrc1tNu+0rgEdj19nZi4Xvs8+009gFc0fTizI55bsIdNizvXhoK5XSOh/1ugmbOUiAyoZCFVi86tQg2yY4ANAve2LQlf+qAai3zKfkCK3dDPC0ucxi0Jxi3f6KZom1bzPn+GbsOBj2EHgNM8HB+ZIjPVTE1gGs6Ir1AGfZzwT0LC4oFfxzZSSxFT0NWitRdPQJKiugSb+DexPlAGnQPqcEmUeQYkqXbMlE6QjCp0uLlvsEbDAKdrUkUUJQz5NONfIJEGVJ2dst9DBYA2HS8wlQBrGvJ95qaYbaUJnoFoLOhp7p3kFta5cADHsJlleUzWBib4N9aEx6/yegqXDA9RQUY260xx5wzD8ISoaCOuM/Q0iMzGaHZ1hN5SuBdp6dTI4iOFdae9qpc/UHAQbFTQ6BsaIniaIFp86FCPjbkPBQuBZJLJqyopXqnSA42PTO0TafpiGOYV7MDbAE+cpsjedT60phpPxCUCwz9wOT2T3r1pQCBuYTZGtDCQeyWnQr8X4c5WsRx7UDnaJM6V7spojTaaZ6OQKGvS6C9hheE9mTOHj1mAmO4mLlGEBs6Xn3OklcBLBuT2I0FdbDrLfNkrXNJHEHKgyxTB/rnWTQ04Tv4HbYvOLHN5mVnletii1zKqO3TfTLIMGBs+NmxSSgbqgQKUriMjd961ZzkFTru7rgT+/y4f3qneSDXZePmnr2L+6b97KHuHm2Z3UVNd1FjRTJ6f1L4eex3PZ9Hr0jsxSnX7h3HPqDN3j+v/jir+AfWRkZ4tp3YAUAAAAASUVORK5CYII="],
+        hermes: ["Hermes Agent", "#ffcf46", "#945900", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAPFBMVEVzc3Pn5+ccHBszMzMBAQH///8AAAAYGBgLCwscHBxLS0vGxsbX19dfX19+fn7z8/OgoKCysrKGhoaSkpIgp1CAAAAACnRSTlP9////ff//gICA//OAVQAABGdJREFUWIWll4uWnCAMQANUuiXh/f//2gRQAZ1te8rZs6MOXPNOBn7Af60f8Cse/7HUF/xUn76MmIJ3zodM/w6IRDml4uxYgO+CfgBQShnba1U6ESa9IV4BebxXB/lK+QuBfwXI2t6rypOy3n4PIGeX5eTbcN36PwGS3ZcWzS8tLHwLiP5xnDVnQtTnrU7fAJTZT2vtq5eX5v5Ae4v4EaBMe89N8c5mMaoccSKMNiGpED8BjNO6ndKDYUhsZsHwf7SWTVlEm/QBUCoTjE38KvBOGOnIKpJxSkKqpphTjCyQia8AQiJvTMrVGeRHThIgskLGuiL+0Zg0uMTo/ArI/KFqbW+jopTsihGaI8SVirXjS8cAH18AlChGRVB9CRokgkz1tQ5rdDNa/muGohcAeO0L6OGD0+1mXJRDEQe0k7BgQHkBaDf5z27xbD00J8hzPWJrA9Dlu+7AjaCT9m6A9VBpBdRL7H4grAC2CHuAwabvCw8AbAeSXm61JAmf1q4D3ANwZdE4CHUFdN3ZGONefQaMK1pFuFXpn/hZhVFHfbeCeRCGii9GPBd5KLaqI0EpIe+EISDsADo3tNJbsTifh7NXXYYO5hFIvlmqUE+U3EpRV3TIMOLktJHaAapJB1jbKRLRi4V4AQIi+UkH3AFcj0wSo41UKxyvQJMEdrjYd5XqA8AZn9Em0+I8YoYS6MUGLRjtHUprVVY2lO4gzmw1jLg7cujwCkBrpkztK34A0Bsg28f528GbI9MbILFt9hacd8AQwb8BqlUYt2Hi6qx6Beg3ANgY9xa+F6crHegF4Cwbf7Ph5sVWFScjrAAu+Rj6ZHLaYrehVIYugnsC+G2eG5yBSQ1c9Ze6IlkhUsQHgPPBqoQHTmr0PL8tKScF4Ec6LAARN6h1lmqVxuAsQasyeVTWBdC2TePG5YSibgmGQqh7TRiAPgS2+WadYboT6JpQWmltgNCN0AHU63yY/HsCesyco9M16VjM3QgdUHoKzO6Z7Gr9FUy3N5D1TQoHwIdrs+wnTuZcId9hkGEHEErL9QPgzGWCeeUB4CKVt/M2ZjFXyQ3A013oe/UauNRtQE+4kSrsj+SjABScRbfs25pnHW7P+eVChqOaLkEYhbOWtUlbsO8dzqIYJRyg1c9mg96Asmixpi88ClJbukV4OkyXgDVE5BxoVlgaPSxNbwK0/+wJPyLRW5e6q+rcDOvh1TuhUThw8gBcU/aUNrbyZJm5bOCjRfeV2JPxSibsfSvOJohovKYRDM61YdmFU0dNYoUpG8lRXGcldhN3Kw4iFwqbHZCUwlJ6j7TJSWWe09k6EGEnKyJVUSCTwrudkpFMlARxcQV09dMUNO5g/7KYMgVODVAn1038KGkVCh2zybR1dCiltJ2LteKR3obR1B+/2u5O5NhLKJ360GuRYLXc2QMfgLsPmNrV9px4e7cBNw0Y64/v4UbIPKy2ccenAx4tV10/hBnwBeFe47zj4V3rwg+8haJ92Fc5L+DrN9ijZSiX90rqAAAAAElFTkSuQmCC"],
+        omp: ["OMP", "#bd78ff", "#6a43ca", "data:image/png;base64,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"],
+        "claude-code": ["Claude Code †", "#ff9065", "#ad4716", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAG1BMVEXZdlbabEjacU/aZ0H+9/X67ejil4Hruavy0som81XtAAAD70lEQVRYhe1W2ZIbIQzUwQD//8XR0RKMvZWqVN5SYe0xYNRqtWSxRP/HPzvkL83nmjeE/CEer/GMzb2ce/4WQT4+aT4+Dh2D+71HcdsDIwlQFHTbYsnn6QhL2rMI5V+MJylInFSbjinH+Is6AavXvANgcUI7ADzwnDgpbfa14SeTAiep4VMgj7EVjA+CrRxfDj9eT/G2lwOof6/bpmPlwTBqj60NcwTOSUFDUs+puRVdA+Ke4NNt8+G1V5KZAxRiOkyOsk89RcCAkJGEivyRe7DcmV2osMYwI2BCGbgUgbjYEIRu7tiPh2GUpZ9zQHtNRA3hqP98ZAUlYRM8KMRETZXR6NSBl/yFplkAY8PjMCx9PHWeAN9YWsI1/9bD1woOz1SjHhQ0zFwIm1g9FPMmfjPoGnLX7AzM1jWcATaeo9mVChG5ZpTZMgOaDvA4AI2YugCgXihtJg1HFkbGO4NCwORYepy9AXoVE46Ia+yePWnPzKrKN/FbiphoOv8YM0yZ5trPnnSJ9z30RQJU7Pcwd8jjvwh9aeCfHEPA7ZvE3r6T5ezF9smA51rT+oX9pNRj9Nr5Gk+oa71mHrYOYH55AhoMt8H9gDCevSalhlwAOdH11Bg/SejGaYsw82GVkWv2fmdRrLVtgMtLghmhxeCTRDAotIgdjy8RPDKLzYJbU5ODm1I/Cick4Z9q4UFPMKQ+CAYsHUkWI30q6PVz0midkTuEsM9nArFymq8bxfRTWvsBhkZRc7EP2+Ru75U/fnmXo/UIFyfKcYG1IAuIws2jBp/uIvMDIQiqKNyFfmFWLFQ2upq67bJWsFzN7T1tKZcjBGuv+zcQ2mfv1OhIj6NMvxkGAYErTQzNqCHdf5bjNiLRRr0/GVh0VI1/OzQPyvmgCoDbv7mPe8hMvZimUtyJ6nfFRhkerxcDoxO3uqudN6L1ZKPB0ScNaD6JwDcNugOyHJHGZ6TaZmbo1DL1Vl5RQm3QWbi2YsQN41DO2qWPi3FZFawXB4Twac5+LOtmJZEw9GBCJn4N+rSW1NIzFkzCoSIIm9F82Qvx54jbCWa7GYcqYavv4y8AKQEq36AiiGbqRRVYHYLWnh2F/YkFbL7pAkD5PO0o1QxesYqG+B624YdVTmR6IwWAkwK3eEqeVsRMZ8V6shF7UU9ysauTKkdK6k14iJ4KfJ2LaukPwcGD5AwUW3p0BOP8BjYdQ3tKm2BQ6OlKy+IDNtp9ByK4IghIuAtaqiIGK22sWtUWgUudOPeKd776IrHO9/XBYHB0w0KOa+1ItF3VuhggAG5w1ZJaLyB9vzEhPfMGLrlBUy/fxwlkI7jk17365qL3Ny8SNn4BI7siq1gJmlgAAAAASUVORK5CYII="],
       };
       let axisKey = "cost",
         metricKey = "rate",
@@ -2314,7 +2249,7 @@
       });
       const color = (a) => brands[a.id][light ? 2 : 1],
         icon = (a) =>
-          '<span class="icon ' + a.id + '" style="--c:' + color(a) + '">' + svg(brands[a.id][3], 22) + "</span>",
+          '<img class="icon ' + a.id + '" style="--c:' + color(a) + '" src="' + brands[a.id][3] + '" alt="">',
         visible = () => agents.filter((a) => !a.extra || $("claude").checked);
       const pct = (x) => +x.toFixed(1) + "%",
         money = (x) => "$" + x.toFixed(3),

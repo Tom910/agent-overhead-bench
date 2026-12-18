@@ -433,10 +433,6 @@
         width: 23px;
         height: 23px;
       }
-      .agent .icon svg {
-        width: 22px;
-        height: 22px;
-      }
       .rail {
         background: var(--track);
         height: 12px;
@@ -619,10 +615,6 @@
           border-radius: 6px;
           box-shadow: 0 0 0 2px var(--panel);
         }
-        .icon svg {
-          width: 17px;
-          height: 17px;
-        }
         .pt {
           transform: translate(-12px, -50%);
           gap: 3px;
@@ -752,7 +744,7 @@
         .model {
           font-size: 12px;
         }
-        .model svg {
+        .model img {
           display: none;
         }
         .segment button {
@@ -899,25 +891,10 @@
         padding: 1px 0;
       }
       .icon {
-        background: #090909;
-        color: white;
+        overflow: hidden;
       }
-      .icon svg {
-        width: 21px;
-        height: 21px;
-      }
-      .codex {
+      .codex, .hermes {
         background: white;
-        color: #101010;
-      }
-      .hermes {
-        color: #ffce52;
-      }
-      .claude-code {
-        background: #e47547;
-      }
-      .omp {
-        color: #b563ff;
       }
       .pt:hover .lab {
         text-decoration: underline;
@@ -992,18 +969,7 @@
         font-weight: 450;
       }
       .agent .icon {
-        background: #090909;
         border-radius: 5px;
-      }
-      .agent .codex {
-        background: white;
-      }
-      .agent .claude-code {
-        background: #e47547;
-      }
-      .agent .icon svg {
-        width: 18px;
-        height: 18px;
       }
       .agent em {
         font: 12px var(--mono);
@@ -2076,13 +2042,8 @@
         <section class="panel hero">
           <div class="tools">
             <div class="model">
-              <svg width="24" height="21" viewBox="0 0 28 23">
-                <path
-                  fill="#588cff"
-                  d="M1 6Q5 5 11 10Q15 4 21 9Q20 3 27 2L25 7L28 9Q25 11 22 11Q22 20 13 21Q3 21 1 6Z"
-                />
-                <circle cx="17" cy="11" r="1.4" fill="white" /></svg
-              >DeepSeek V4.1 Flash <small>1214</small>
+              <img src="LOGO:deepseek.com" width="24" height="24" alt="" />
+              DeepSeek V4.1 Flash <small>1214</small>
             </div>
             <div class="segment" id="axis"></div>
           </div>
@@ -2272,37 +2233,11 @@
             (_, i) => '<path transform="rotate(' + (360 * i) / n + ' 12 12)" d="M12 2V' + r + '"/>',
           ).join("");
       const brands = {
-        pi: [
-          "Pi",
-          "#ff68ad",
-          "#b82665",
-          '<path fill="currentColor" stroke="none" d="M2 5h20v4h-3v11h-5V9H9v8H7v3H2v-4h3V9H2z"/>',
-        ],
-        codex: [
-          "Codex",
-          "#37d7b0",
-          "#00755d",
-          Array.from(
-            { length: 6 },
-            (_, i) =>
-              '<path transform="rotate(' +
-              60 * i +
-              ' 12 12)" d="M12 8L6.8 11v5.5a5.1 5.1 0 0 0 9.5 2.6" stroke-width="1.5"/>',
-          ).join(""),
-        ],
-        hermes: [
-          "Hermes Agent",
-          "#ffcf46",
-          "#945900",
-          '<path fill="currentColor" stroke="none" d="M2 3l6 3 4-3 4 3 6-3-2 7-3-1-5 3-5-3-3 1zM5 11l5 3v6l-5-3zm14 0-5 3v6l5-3zM11 13h2v9h-2z"/>',
-        ],
-        omp: [
-          "OMP",
-          "#bd78ff",
-          "#6a43ca",
-          '<text x="2" y="20" font-size="24" font-family="Georgia" stroke="none" fill="currentColor" font-weight="bold">π</text>',
-        ],
-        "claude-code": ["Claude Code †", "#ff9065", "#ad4716", rays(13, 12)],
+        pi: ["Pi", "#ff68ad", "#b82665", "LOGO:pi.dev"],
+        codex: ["Codex", "#37d7b0", "#00755d", "LOGO:openai.com"],
+        hermes: ["Hermes Agent", "#ffcf46", "#945900", "LOGO:nousresearch.com"],
+        omp: ["OMP", "#bd78ff", "#6a43ca", "LOGO:omp.sh"],
+        "claude-code": ["Claude Code †", "#ff9065", "#ad4716", "LOGO:claude.ai"],
       };
       let axisKey = "cost",
         metricKey = "rate",
@@ -2314,7 +2249,7 @@
       });
       const color = (a) => brands[a.id][light ? 2 : 1],
         icon = (a) =>
-          '<span class="icon ' + a.id + '" style="--c:' + color(a) + '">' + svg(brands[a.id][3], 22) + "</span>",
+          '<img class="icon ' + a.id + '" style="--c:' + color(a) + '" src="' + brands[a.id][3] + '" alt="">',
         visible = () => agents.filter((a) => !a.extra || $("claude").checked);
       const pct = (x) => +x.toFixed(1) + "%",
         money = (x) => "$" + x.toFixed(3),
